@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Magazine · Saikiran Chepuri</title>
+<meta name="description" content="Open a project by Saikiran Chepuri as a 3D magazine and turn its pages.">
+<link rel="icon" type="image/png" href="/assets/icon.png">
+<meta name="theme-color" content="#EDEDEA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..800;1,300..800&display=swap">
+<link rel="stylesheet" href="reader.css?v=1227b">
+<link rel="modulepreload" href="../assets/vendor/three.bundle.js">
+</head>
+<body>
+<header class="bar">
+  <a href="../#best" id="back">&#8592; All projects</a>
+  <h1 id="name"></h1>
+  <a href="../" id="project">See the project</a>
+</header>
+<main>
+  <canvas id="view" tabindex="0" role="img"></canvas>
+  <p class="hint" id="hint">Drag a page to turn it. Drag outside to look around.</p>
+  <div class="flat" id="flat" hidden></div>
+</main>
+<nav class="foot" id="foot" aria-label="Pages" hidden>
+  <button type="button" id="prev" aria-label="Previous page">&#8592;</button>
+  <input type="range" id="slide" min="0" step="1" value="0" aria-label="Page">
+  <span id="where" aria-live="polite"></span>
+  <button type="button" id="next" aria-label="Next page">&#8594;</button>
+  <button type="button" id="zoom" class="word" aria-pressed="false">Zoom in</button>
+  <a id="more" class="word" href="#"></a>
+</nav>
+<script type="module" src="reader.js?v=1227b"></script>
+</body>
+</html>

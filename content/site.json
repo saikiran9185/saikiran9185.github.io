@@ -1,17 +1,29 @@
 {
   "site": {
     "name": "Saikiran Chepuri",
-    "headline": "I make 3D and motion work, Telugu type, packaging, and the tools I need to make them.",
-    "intro": "B.Design student in New Delhi. Most of my tools are open source.",
-    "bestTitle": "Best work",
+    "headline": "I design packaging and brands that start from a story.",
+    "intro": "Final-year B.Des student in New Delhi, looking for a graduation project from January to June 2027. When I can't find the design tool I need, I build it.",
+    "bestTitle": "Projects",
     "wallTitle": "All work",
     "aboutTitle": "About",
-    "about": "I work across 3D and motion, type and packaging. When the tool I need doesn't exist, I build it, then I share it so other designers can use it too.",
+    "about": "I take one idea from its story to a finished object: the research, the brand, the pack, the 3D and the film. When the tool I need doesn't exist, I build it, then I share it so other designers can use it too.",
     "email": "saikiran9185@gmail.com",
     "links": [
       {
         "label": "GitHub",
         "url": "https://github.com/saikiran9185"
+      },
+      {
+        "label": "Behance",
+        "url": "https://www.behance.net/chepurikiran"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/saikiran-chepuri-749a7230b/"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/saikiran_chepuri/"
       }
     ],
     "skills": [
@@ -23,17 +35,49 @@
       "Swift",
       "Python",
       "TypeScript"
-    ]
+    ],
+    "toolsTitle": "Tools I built",
+    "cv": "media/Saikiran_Chepuri_CV.pdf",
+    "experienceTitle": "Experience",
+    "experience": [
+      {
+        "when": "Oct 2026",
+        "role": "Visual Head",
+        "place": "Synesthesia 3.0, USDI design fest",
+        "text": "Led the identity in a team of four: posters, wayfinding, ID cards, certificates and stickers."
+      },
+      {
+        "when": "2026",
+        "role": "Co-author",
+        "place": "SADEA Angan Symposium",
+        "text": "Paper with Nanki Nath on drawing Telugu letters for public signs."
+      },
+      {
+        "when": "2025",
+        "role": "Freelance brand designer",
+        "place": "Curry & Beans",
+        "text": "Logo and brand system for a food and drink brand, from brief to delivery."
+      },
+      {
+        "when": "2022 to 2027",
+        "role": "B.Des, Interaction Design",
+        "place": "USDI, GGSIPU, New Delhi",
+        "text": "Final year. My graduation project starts in January 2027."
+      }
+    ],
+    "closing": "Need a designer from January to June 2027?",
+    "closingAction": "Write to me",
+    "bestNote": "Each project has a magazine. Open it and turn the pages in 3D."
   },
   "theme": {
-    "mode": "system",
+    "mode": "light",
     "colors": {
       "light": {
-        "bg": "#EEEFEC",
+        "bg": "#FFFFFF",
         "fg": "#16171A",
-        "muted": "#62666D",
-        "line": "#D5D7D2",
-        "tile": "#E1E3DE",
+        "muted": "#5F6368",
+        "line": "#D9D9D5",
+        "tile": "#F1F1EE",
         "accent": "#C8006E"
       },
       "dark": {
@@ -71,14 +115,703 @@
     "Identity",
     "Tools"
   ],
+  "stage": {
+    "id": "lota-spray",
+    "model": "media/lota-spray/spray.glb",
+    "still": "media/lota-spray/bottle.webp",
+    "alt": "Lota Spray, a white hair-oil bottle with a slanted spray head",
+    "bg": "#D69A45",
+    "fg": "#121315",
+    "steps": [
+      {
+        "title": "Lota Spray",
+        "text": "A hair-oil bottle you hold by the neck, like a brass lota."
+      },
+      {
+        "title": "A neck you can close your hand around",
+        "text": "It is 34 mm wide. The bottle today grips like a 56 mm tube, and with oily hands 10 of 11 people slipped."
+      },
+      {
+        "title": "Seven parts in the head",
+        "text": "Each one is drawn to be 3D printed. The ring breaks on the first twist, so you know if the bottle was opened."
+      },
+      {
+        "title": "Read how it was made",
+        "links": [
+          {
+            "label": "Open the magazine",
+            "url": "magazine/?p=lota-spray"
+          },
+          {
+            "label": "See the project",
+            "url": "#lota-spray"
+          }
+        ]
+      }
+    ],
+    "parts": [
+      {
+        "id": "button",
+        "label": "Button"
+      },
+      {
+        "id": "shell",
+        "label": "Cap"
+      },
+      {
+        "id": "ring",
+        "label": "Tamper ring"
+      },
+      {
+        "id": "collar",
+        "label": "Collar"
+      },
+      {
+        "id": "stem",
+        "label": "Stem"
+      },
+      {
+        "id": "spring",
+        "label": "Spring"
+      },
+      {
+        "id": "insert",
+        "label": "Pump insert"
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "lota-spray",
+      "pages": 12,
+      "ext": "webp",
+      "photo": "media/lota-spray/bottle.webp",
+      "fit": "object",
+      "bg": "#D69A45",
+      "v": 12272
+    },
+    {
+      "id": "ruby",
+      "pages": 12,
+      "ext": "webp",
+      "photo": "media/ruby/box.jpg",
+      "bg": "#2A1410",
+      "v": 12272
+    },
+    {
+      "id": "real-juice",
+      "pages": 10,
+      "ext": "webp",
+      "photo": "media/real-juice/trio.jpg",
+      "bg": "#FFB3BF",
+      "v": 12272
+    },
+    {
+      "id": "salt-pepper",
+      "pages": 8,
+      "ext": "webp",
+      "photo": "media/salt-pepper/sealed.jpg",
+      "pos": "38% 50%",
+      "bg": "#BFC0BD",
+      "v": 12272
+    },
+    {
+      "id": "synesthesia",
+      "pages": 12,
+      "ext": "webp",
+      "photo": "media/synesthesia/t-shirt.jpg",
+      "bg": "#00C6B4",
+      "v": 12272
+    },
+    {
+      "id": "pramaan",
+      "pages": 10,
+      "ext": "webp",
+      "photo": "media/pramaan/cover-phones.webp",
+      "fit": "bottom",
+      "bg": "#433270",
+      "v": 12272
+    },
+    {
+      "id": "telugu-type",
+      "pages": 8,
+      "ext": "webp",
+      "bg": "#C8006E",
+      "v": 12272
+    },
+    {
+      "id": "dielineforge",
+      "pages": 8,
+      "ext": "webp",
+      "photo": "media/dielineforge/app.jpg",
+      "bg": "#E4E4E0",
+      "v": 12272
+    }
+  ],
   "best": [
-    "dielineforge",
-    "pramaan",
+    "ruby",
+    "lota-spray",
     "synesthesia",
-    "telugu-type",
-    "filter-nodes"
+    "pramaan",
+    "telugu-type"
+  ],
+  "tools": [
+    "dielineforge",
+    "filter-nodes",
+    "glassforge",
+    "teleprompter",
+    "jbl-control",
+    "telugu-affinity",
+    "fxhub",
+    "wastewise"
   ],
   "projects": [
+    {
+      "id": "ruby",
+      "title": "RUBY",
+      "year": 2026,
+      "cats": [
+        "Packaging",
+        "Identity",
+        "3D & Motion"
+      ],
+      "one": "A dark chocolate range told as one Aztec legend, in five bars.",
+      "role": "Concept, identity, lettering, packaging, 3D and film",
+      "tools": "Illustrator, VectorCraft, Blender, EffectCraft",
+      "style": {
+        "display": "EB Garamond",
+        "weight": 600,
+        "bg": "#1E0E0B",
+        "fg": "#F3E6D3",
+        "muted": "#C9AF9C",
+        "line": "#4A2C22",
+        "accent": "#F9D340",
+        "head": "#F9D340"
+      },
+      "cover": {
+        "src": "media/ruby/lineup.jpg",
+        "bg": "#2A1410",
+        "fg": "#F9D340"
+      },
+      "tiles": [
+        {
+          "type": "image",
+          "src": "media/ruby/box.jpg",
+          "w": 1600,
+          "h": 1200,
+          "caption": "Gift box"
+        },
+        {
+          "type": "image",
+          "src": "media/ruby/bars.jpg",
+          "w": 1600,
+          "h": 1200,
+          "caption": "Five bars"
+        },
+        {
+          "type": "image",
+          "src": "media/ruby/open.jpg",
+          "w": 1600,
+          "h": 1200,
+          "caption": "The box, open"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "title": "The gift of the gods, now in your hands",
+          "body": "Chocolate was sacred to the Aztecs. RUBY turns that into a story you collect: five flavours are five acts, and each act belongs to one god. Put the boxes side by side and they read from left to right.",
+          "big": true
+        },
+        {
+          "type": "swatches",
+          "items": [
+            {
+              "bg": "#3B1F14",
+              "fg": "#F9D340",
+              "title": "The Drought",
+              "sub": "Tlaloc\nRoasted Flavours"
+            },
+            {
+              "bg": "#0B4A3D",
+              "fg": "#F9D340",
+              "title": "The Gift",
+              "sub": "Quetzalcoatl\nSweet Bitterness"
+            },
+            {
+              "bg": "#1F2A6B",
+              "fg": "#F9D340",
+              "title": "The Celebration",
+              "sub": "Xipe Totec\nFruity and Nutty"
+            },
+            {
+              "bg": "#8C3511",
+              "fg": "#F9D340",
+              "title": "The Theft",
+              "sub": "Huitzilopochtli\nDarkness of Orange"
+            },
+            {
+              "bg": "#4A2156",
+              "fg": "#F9D340",
+              "title": "The Return",
+              "sub": "Chalchiuhtlicue\nEncash the Cashews"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/ruby/bars.jpg",
+          "w": 1600,
+          "h": 900,
+          "caption": "The five cartons. 3D render.",
+          "bleed": true
+        },
+        {
+          "type": "text",
+          "title": "Only the colour and the god change",
+          "body": "One yellow wordmark sits on five deep grounds. The palette started from a photo of a Thai amulet board. The gods are traced from reference illustrations and recoloured for each box.",
+          "big": true
+        },
+        {
+          "type": "image",
+          "src": "media/ruby/logo.jpg",
+          "w": 1101,
+          "h": 1035,
+          "caption": "One wordmark, five grounds."
+        },
+        {
+          "type": "text",
+          "title": "Every letter is an Aztec symbol",
+          "body": "I drew a full A to Z for the range. Each letter was sketched, outlined, then filled solid with carved grooves.",
+          "big": true
+        },
+        {
+          "type": "image",
+          "src": "media/ruby/alphabet.jpg",
+          "w": 1900,
+          "h": 481,
+          "caption": "The display alphabet, with the outline and solid versions of one letter."
+        },
+        {
+          "type": "text",
+          "title": "The gift box is a temple",
+          "body": "It is called Teocalli, house of the gods. Lift the stepped roof and five walls fall open, one act on each, with the bars standing in the middle like treasure.",
+          "big": true
+        },
+        {
+          "type": "video",
+          "src": "media/ruby/opening.mp4",
+          "poster": "media/ruby/box.jpg",
+          "w": 1280,
+          "h": 960,
+          "caption": "The box opening. 3D animation."
+        },
+        {
+          "type": "grid",
+          "items": [
+            {
+              "src": "media/ruby/roof.jpg",
+              "span": 3,
+              "caption": "Roof lifted"
+            },
+            {
+              "src": "media/ruby/walls.jpg",
+              "span": 3,
+              "caption": "Walls opening"
+            }
+          ],
+          "caption": "",
+          "tall": true
+        },
+        {
+          "type": "image",
+          "src": "media/ruby/inside.jpg",
+          "w": 1600,
+          "h": 1200,
+          "caption": "Inside: five bars, a story booklet, a sticker sheet, a coin and a gift tag."
+        },
+        {
+          "type": "text",
+          "title": "Drawn to be made",
+          "body": "Each carton is one sheet of 300 gsm board, 210 × 95 × 12 mm, with a straight tuck end. The gift box is about 300 mm tall. Student project for Packaging Design at USDI, GGSIPU, 2026. Faculty: Dr. Nanki Nath and Ms. Apoorva Singh.",
+          "big": true
+        }
+      ]
+    },
+    {
+      "id": "lota-spray",
+      "title": "Lota Spray",
+      "year": 2026,
+      "cats": [
+        "Packaging",
+        "3D & Motion"
+      ],
+      "one": "A hair-oil bottle you hold by the neck, like a brass lota.",
+      "role": "Research, form, 3D modelling, prototype",
+      "tools": "Grip study, sketching, Blender, 3D printing",
+      "style": {
+        "bg": "#121315",
+        "fg": "#F1F2EF",
+        "muted": "#A9ADB3",
+        "line": "#34363A",
+        "accent": "#D69A45"
+      },
+      "cover": {
+        "src": "media/lota-spray/bottle.webp",
+        "bg": "#D69A45",
+        "fg": "#121315"
+      },
+      "tiles": [
+        {
+          "type": "image",
+          "src": "media/lota-spray/bottle-tile.jpg",
+          "w": 960,
+          "h": 1500,
+          "caption": "Final form"
+        },
+        {
+          "type": "image",
+          "src": "media/lota-spray/evolution.jpg",
+          "w": 2000,
+          "h": 780,
+          "caption": "60+ models",
+          "bg": "#121315"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "title": "With oily hands, 10 of 11 people slipped",
+          "body": "I started with the 300 ml Parachute bottle that many Indian homes use. I measured 12 hands, asked people to hold the bottle with oil on their palm, and had them rate six tube sizes.",
+          "big": true
+        },
+        {
+          "type": "grid",
+          "items": [
+            {
+              "src": "media/lota-spray/test-1.jpg",
+              "span": 2,
+              "caption": "Measuring a hand"
+            },
+            {
+              "src": "media/lota-spray/test-2.jpg",
+              "span": 2,
+              "caption": "Holding a test tube"
+            },
+            {
+              "src": "media/lota-spray/test-3.jpg",
+              "span": 2,
+              "caption": "Grip test"
+            }
+          ],
+          "caption": "The grip test."
+        },
+        {
+          "type": "bars",
+          "items": [
+            {
+              "label": "30 mm",
+              "n": 3.17
+            },
+            {
+              "label": "35 mm",
+              "n": 3.42
+            },
+            {
+              "label": "40 mm",
+              "n": 4
+            },
+            {
+              "label": "45 mm",
+              "n": 4.25,
+              "hot": true
+            },
+            {
+              "label": "50 mm",
+              "n": 3.92
+            },
+            {
+              "label": "55 mm",
+              "n": 2.67
+            }
+          ],
+          "caption": "Comfort rating by tube size, from 1 to 5. Twelve people. The bottle today grips like a 56 mm tube."
+        },
+        {
+          "type": "text",
+          "title": "Then why is the neck 34 mm?",
+          "body": "My 12 testers were men, and they liked 45 mm best. Published hand data gives about 30 mm for small women and 39 mm for large men. At 34 mm, all of them can close a hand around the neck.",
+          "big": true
+        },
+        {
+          "type": "text",
+          "title": "Hold it like a lota",
+          "body": "People have carried the brass lota by its neck for generations. In 1958 Charles and Ray Eames praised it in their India Report. Here the lip became the spray head, the neck became the grip, and the belly holds the oil.",
+          "big": true
+        },
+        {
+          "type": "grid",
+          "items": [
+            {
+              "src": "media/lota-spray/lota.webp",
+              "span": 2,
+              "caption": "Brass lota, 3D model",
+              "fit": "contain",
+              "bg": "#1C1D20"
+            },
+            {
+              "src": "media/lota-spray/sketch-body.jpg",
+              "span": 2,
+              "caption": "Sketch 10, the body"
+            },
+            {
+              "src": "media/lota-spray/sketch-cap.jpg",
+              "span": 2,
+              "caption": "Sketch of the slanted cap"
+            }
+          ],
+          "caption": "The lota, and the two sketches that set the shape."
+        },
+        {
+          "type": "image",
+          "src": "media/lota-spray/evolution.jpg",
+          "w": 2000,
+          "h": 780,
+          "caption": "More than 60 models in Blender before the final one.",
+          "bleed": true,
+          "bg": "#121315"
+        },
+        {
+          "type": "text",
+          "title": "One press, one spray",
+          "body": "The slanted button shows your finger where to press and points the mist away from your hand. A small ring breaks on the first twist, so you know if it was opened.",
+          "big": true
+        },
+        {
+          "type": "grid",
+          "items": [
+            {
+              "src": "media/lota-spray/head.webp",
+              "span": 4,
+              "caption": "Spray head",
+              "fit": "bottom",
+              "bg": "#D69A45"
+            },
+            {
+              "src": "media/lota-spray/parts.webp",
+              "span": 2,
+              "caption": "Seven printed parts",
+              "fit": "contain",
+              "bg": "#1C1D20"
+            }
+          ],
+          "caption": "The spray head and its seven printed parts."
+        },
+        {
+          "type": "versus",
+          "la": "Bottle today",
+          "lb": "Lota Spray",
+          "items": [
+            {
+              "label": "Grip",
+              "a": "56 mm, too wide to close a hand around",
+              "b": "34 mm neck"
+            },
+            {
+              "label": "Dose",
+              "a": "Pours",
+              "b": "One spray for each press"
+            },
+            {
+              "label": "Drips",
+              "a": "Down the side",
+              "b": "Leaves only through the nozzle"
+            },
+            {
+              "label": "After use",
+              "a": "Thrown away",
+              "b": "Kept and refilled"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "What comes next",
+          "body": "The prototype is the bottle and seven spray-head parts, designed for a Bambu A1 printer. The next step is a test with 10 people who use hair oil every day. Student project for Packaging Design at USDI, GGSIPU, 2026. A concept, not made for or with Parachute.",
+          "big": true
+        }
+      ]
+    },
+    {
+      "id": "real-juice",
+      "title": "Réal, re-packed",
+      "year": 2026,
+      "cats": [
+        "Packaging",
+        "3D & Motion"
+      ],
+      "one": "A juice carton you open with one thumb.",
+      "role": "Research, cap design, graphics, 3D",
+      "tools": "Illustrator, Blender",
+      "style": {
+        "bg": "#FFF4EC",
+        "fg": "#2B1410",
+        "muted": "#7A5148",
+        "line": "#F0D5C5",
+        "accent": "#C2331F"
+      },
+      "tiles": [
+        {
+          "type": "image",
+          "src": "media/real-juice/trio.jpg",
+          "w": 1600,
+          "h": 1200,
+          "caption": "Three of ten flavours"
+        },
+        {
+          "type": "image",
+          "src": "media/real-juice/hero.jpg",
+          "w": 1280,
+          "h": 1600,
+          "caption": "Pomegranate"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "title": "Four things were broken",
+          "body": "On almost every carton I picked up, the corner by the cap tears, the cap is small and hard to twist, the date is hidden, and the look has not changed in years. Eleven people answered three short surveys.",
+          "big": true
+        },
+        {
+          "type": "image",
+          "src": "media/real-juice/hero.jpg",
+          "w": 1280,
+          "h": 1600,
+          "caption": "Pomegranate carton. 3D render."
+        },
+        {
+          "type": "text",
+          "title": "The idea that failed",
+          "body": "My first answer was a carry handle. People scored it 2 out of 5, and neither person I asked would buy it. The lesson was to stop adding parts and fix the cap.",
+          "big": true
+        },
+        {
+          "type": "image",
+          "src": "media/real-juice/steps.jpg",
+          "w": 1600,
+          "h": 667,
+          "caption": "Tear the tab, flip, pour, snap shut. The new cap sits flat on the carton."
+        },
+        {
+          "type": "text",
+          "title": "Ten flavours, one carton",
+          "body": "Each flavour gets one fruit drawing on the orange people already know. The shape, the cap and the date box stay in the same place on every pack.",
+          "big": true
+        },
+        {
+          "type": "image",
+          "src": "media/real-juice/row.jpg",
+          "w": 1600,
+          "h": 650,
+          "caption": "The full range. 3D render.",
+          "bleed": true
+        },
+        {
+          "type": "text",
+          "title": "About this project",
+          "body": "Student project for Packaging Design at USDI, GGSIPU, 2026. A concept, not made for or with Dabur, who own the Réal brand.",
+          "big": true
+        }
+      ]
+    },
+    {
+      "id": "salt-pepper",
+      "title": "Salt & Pepper",
+      "year": 2026,
+      "cats": [
+        "Packaging",
+        "Identity"
+      ],
+      "one": "A spice brand that gives salt a face, a mood and a voice.",
+      "role": "Brand, characters, packaging, 3D",
+      "tools": "Illustrator, Blender",
+      "style": {
+        "bg": "#F8F8F3",
+        "fg": "#1E1E1E",
+        "muted": "#5E5E58",
+        "line": "#D8D8D1",
+        "accent": "#1E1E1E"
+      },
+      "tiles": [
+        {
+          "type": "image",
+          "src": "media/salt-pepper/sealed.jpg",
+          "w": 1600,
+          "h": 900,
+          "caption": "The Salt and The Pepper"
+        },
+        {
+          "type": "image",
+          "src": "media/salt-pepper/comic.jpg",
+          "w": 1600,
+          "h": 900,
+          "caption": "Comic sleeves"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "title": "Nobody thinks about salt until the dal tastes flat",
+          "body": "So the pack does the talking. Every carton is a character with a mood, a line and a small comic you read as you turn it in your hand.",
+          "big": true
+        },
+        {
+          "type": "image",
+          "src": "media/salt-pepper/comic.jpg",
+          "w": 1600,
+          "h": 900,
+          "caption": "A comic runs around each sleeve. 3D render.",
+          "bleed": true
+        },
+        {
+          "type": "text",
+          "title": "Same die, only the ink flips",
+          "body": "Salt is black ink on white board. Pepper is the same art, white on black. Both use one die and two inks.",
+          "big": true
+        },
+        {
+          "type": "image",
+          "src": "media/salt-pepper/front.jpg",
+          "w": 1600,
+          "h": 900,
+          "caption": "Pull the tab, tear the strip, lift the lid and shake."
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "n": 35,
+              "label": "expressions drawn before the characters"
+            },
+            {
+              "n": 81,
+              "label": "shaker holes"
+            },
+            {
+              "n": 6,
+              "label": "salts to collect"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "About this project",
+          "body": "Student project for Packaging Design at USDI, GGSIPU, 2026.",
+          "big": true
+        }
+      ]
+    },
     {
       "id": "dielineforge",
       "title": "DielineForge",
@@ -188,7 +921,7 @@
       "cats": [
         "UX"
       ],
-      "one": "Proof you can keep: verifying genuine Bidriware for artisans, sellers and buyers.",
+      "one": "Proof you can keep, for buyers and makers of real Bidriware.",
       "role": "UX and UI design",
       "tools": "Illustrator, ExtendScript",
       "style": {
@@ -343,7 +1076,13 @@
           "title": "Built with scripts",
           "body": "All 53 artboards are generated by ExtendScript. One file holds the tokens, one the components and Bidri motifs, and one each journey. Changing a token rebuilds every screen in both fidelities."
         }
-      ]
+      ],
+      "cover": {
+        "src": "media/pramaan/cover-phones.webp",
+        "bg": "#433270",
+        "fg": "#FFFFFF",
+        "fit": "bottom"
+      }
     },
     {
       "id": "synesthesia",
@@ -352,7 +1091,7 @@
       "cats": [
         "Identity"
       ],
-      "one": "Identity and print for the USDI design fest. I was Visual Head.",
+      "one": "A design fest in seven colours. I was Visual Head, in a team of four.",
       "role": "Visual Head",
       "tools": "Illustrator, Figma, After Effects",
       "style": {
@@ -374,10 +1113,9 @@
         },
         {
           "type": "image",
-          "src": "media/synesthesia/wordmark.png",
+          "src": "media/synesthesia/wordmark-3.jpg",
           "w": 1800,
-          "h": 556,
-          "bg": "#111113",
+          "h": 1013,
           "caption": "Wordmark"
         },
         {
@@ -386,26 +1124,48 @@
           "w": 1800,
           "h": 1012,
           "caption": "Event banner"
+        },
+        {
+          "type": "image",
+          "src": "media/synesthesia/id-cards.jpg",
+          "w": 1600,
+          "h": 1368,
+          "caption": "ID cards, mockup"
         }
       ],
       "blocks": [
         {
           "type": "text",
-          "title": "The fest",
-          "body": "Synesthesia is the design fest of the University School of Design and Innovation, held on 21 and 22 October 2026 under the line Feel the Unseen. As Visual Head I led the identity and the printed and digital pieces with the visual team."
+          "title": "Feel the Unseen",
+          "body": "Synesthesia is the design fest of the University School of Design and Innovation, held on 21 and 22 October 2026. As Visual Head I led the identity and the printed and digital pieces, in a team of four with Vansh Saha and two teammates.",
+          "big": true
         },
         {
           "type": "image",
-          "src": "media/synesthesia/poster.jpg",
-          "w": 919,
-          "h": 1300,
-          "caption": "Main poster."
+          "src": "media/synesthesia/tiles.jpg",
+          "w": 1900,
+          "h": 1069,
+          "caption": "Seven tiles. Each has a flower, an emotion and an event.",
+          "bleed": true
+        },
+        {
+          "type": "text",
+          "title": "One colour and one flower for each event",
+          "body": "The colour floods the poster and its flower becomes the pattern. The grid, border and wordmark stay the same, so all the posters read as one fest.",
+          "big": true
+        },
+        {
+          "type": "image",
+          "src": "media/synesthesia/posters.jpg",
+          "w": 1800,
+          "h": 1607,
+          "caption": "Seven event posters and the full line-up."
         },
         {
           "type": "stats",
           "items": [
             {
-              "n": 6,
+              "n": 7,
               "label": "events"
             },
             {
@@ -419,18 +1179,57 @@
           ]
         },
         {
-          "type": "image",
-          "src": "media/synesthesia/banner.jpg",
-          "w": 1800,
-          "h": 1012,
-          "caption": "Glass Workshop banner."
+          "type": "text",
+          "title": "From the screen to the road",
+          "body": "The ID card colour tells you who someone is. Outside, the Designo Imprints team painted the wordmark and a long strip of colour on the path to our entrance.",
+          "big": true
+        },
+        {
+          "type": "grid",
+          "items": [
+            {
+              "src": "media/synesthesia/id-cards.jpg",
+              "span": 4,
+              "caption": "ID cards"
+            },
+            {
+              "src": "media/synesthesia/road.jpg",
+              "span": 2,
+              "caption": "Painted path"
+            },
+            {
+              "src": "media/synesthesia/city-light.jpg",
+              "span": 2,
+              "caption": "Poster stand"
+            },
+            {
+              "src": "media/synesthesia/t-shirt.jpg",
+              "span": 2,
+              "caption": "T-shirt"
+            },
+            {
+              "src": "media/synesthesia/photo-frame.jpg",
+              "span": 2,
+              "caption": "Photo frame"
+            },
+            {
+              "src": "media/synesthesia/roll-up.jpg",
+              "span": 3,
+              "caption": "Roll-ups"
+            },
+            {
+              "src": "media/synesthesia/award.jpg",
+              "span": 3,
+              "caption": "Award"
+            }
+          ],
+          "caption": "The painted path is a photo. The rest are mockups and 3D renders."
         },
         {
           "type": "image",
-          "src": "media/synesthesia/wordmark.png",
+          "src": "media/synesthesia/wordmark-3.jpg",
           "w": 1800,
-          "h": 556,
-          "bg": "#111113",
+          "h": 1013,
           "caption": "Wordmark."
         },
         {
@@ -438,7 +1237,13 @@
           "title": "What we made",
           "body": "Posters, event banners, certificates, an A4 sticker sheet, merch, a promo teaser, and a sound-reactive logo studio that turns any video into GIFs, stickers and display pictures."
         }
-      ]
+      ],
+      "cover": {
+        "src": "media/synesthesia/cover.jpg",
+        "bg": "#1C1C21",
+        "fg": "#F1F1EE",
+        "fit": "fill"
+      }
     },
     {
       "id": "telugu-type",
@@ -504,7 +1309,13 @@
           "title": "Paper",
           "body": "Reframing the Grid: Practice-Based Letterform Development for Telugu Public Infrastructure. Written with Nanki Nath for the SADEA Angan Symposium 2026."
         }
-      ]
+      ],
+      "cover": {
+        "text": "తెలుగు",
+        "font": "Noto Sans Telugu",
+        "bg": "#C8006E",
+        "fg": "#FFFFFF"
+      }
     },
     {
       "id": "filter-nodes",
@@ -940,11 +1751,6 @@
       ],
       "blocks": [
         {
-          "type": "text",
-          "title": "From the post",
-          "body": "Hyderabad metro"
-        },
-        {
           "type": "gallery",
           "items": [
             {
@@ -993,7 +1799,7 @@
       "cats": [
         "Photography"
       ],
-      "one": "One Day Wasted Successfully",
+      "one": "A day walking around India Gate.",
       "role": "Photography",
       "tools": "Canon EOS M50, Lightroom",
       "links": [
@@ -1017,11 +1823,6 @@
         }
       ],
       "blocks": [
-        {
-          "type": "text",
-          "title": "From the post",
-          "body": "One Day Wasted Successfully"
-        },
         {
           "type": "gallery",
           "items": [
@@ -1066,7 +1867,7 @@
       "cats": [
         "Photography"
       ],
-      "one": "Moments from the Heart of Delhi ❤️",
+      "one": "People and streets of Chandni Chowk, 2024.",
       "role": "Photography",
       "tools": "Canon EOS M50, Lightroom",
       "links": [
@@ -1090,11 +1891,6 @@
         }
       ],
       "blocks": [
-        {
-          "type": "text",
-          "title": "From the post",
-          "body": "Moments from the Heart of Delhi ❤️"
-        },
         {
           "type": "gallery",
           "items": [
@@ -1139,7 +1935,7 @@
       "cats": [
         "Photography"
       ],
-      "one": "Merry Christmas 🎁",
+      "one": "Stalls and portraits at Christmas, 2024.",
       "role": "Photography",
       "tools": "Canon EOS M50, Lightroom",
       "links": [
@@ -1163,11 +1959,6 @@
         }
       ],
       "blocks": [
-        {
-          "type": "text",
-          "title": "From the post",
-          "body": "Merry Christmas 🎁"
-        },
         {
           "type": "gallery",
           "items": [
@@ -1207,7 +1998,7 @@
       "cats": [
         "Photography"
       ],
-      "one": "Vaikuntha Ekadashi At Home",
+      "one": "Garlands and a decorated bull at the festival.",
       "role": "Photography",
       "tools": "Canon EOS M50, Lightroom",
       "links": [
@@ -1231,11 +2022,6 @@
         }
       ],
       "blocks": [
-        {
-          "type": "text",
-          "title": "From the post",
-          "body": "Vaikuntha Ekadashi At Home"
-        },
         {
           "type": "gallery",
           "items": [
@@ -1270,7 +2056,7 @@
       "cats": [
         "Photography"
       ],
-      "one": "Flowers from my Home",
+      "one": "Close-ups of flowers at home.",
       "role": "Photography",
       "tools": "Canon EOS M50, Lightroom",
       "links": [
@@ -1294,11 +2080,6 @@
         }
       ],
       "blocks": [
-        {
-          "type": "text",
-          "title": "From the post",
-          "body": "Flowers from my Home"
-        },
         {
           "type": "gallery",
           "items": [
@@ -1357,11 +2138,6 @@
         }
       ],
       "blocks": [
-        {
-          "type": "text",
-          "title": "From the post",
-          "body": "Framing the unseen, capturing the in-between. 🚗🎭"
-        },
         {
           "type": "gallery",
           "items": [
@@ -1471,7 +2247,7 @@
       "cats": [
         "Photography"
       ],
-      "one": "Mid night warden photoshoot result",
+      "one": "The cat who guards the house at night.",
       "role": "Photography",
       "tools": "Canon EOS M50, Lightroom",
       "links": [
@@ -1495,11 +2271,6 @@
         }
       ],
       "blocks": [
-        {
-          "type": "text",
-          "title": "From the post",
-          "body": "Mid night warden photoshoot result"
-        },
         {
           "type": "gallery",
           "items": [
@@ -1569,11 +2340,6 @@
       ],
       "blocks": [
         {
-          "type": "text",
-          "title": "From the post",
-          "body": "I totally forgot to post it . so it's a random post for today ."
-        },
-        {
           "type": "gallery",
           "items": [
             {
@@ -1617,7 +2383,7 @@
       "cats": [
         "Photography"
       ],
-      "one": "Rain Check Vibes Photographers ,",
+      "one": "Rooftops, windows and quiet portraits.",
       "role": "Photography (with Kalpit Tyagi)",
       "tools": "Canon EOS M50, Lightroom",
       "links": [
@@ -1641,11 +2407,6 @@
         }
       ],
       "blocks": [
-        {
-          "type": "text",
-          "title": "From the post",
-          "body": "Rain Check Vibes\nPhotographers ,"
-        },
         {
           "type": "gallery",
           "items": [
@@ -1695,7 +2456,7 @@
       "cats": [
         "Photography"
       ],
-      "one": "🎨✨ Wandered through colors and stories at Lodhi Art District – Delhi’s most Instagrammable gem!",
+      "one": "Murals and passers-by in Delhi's Lodhi Art District.",
       "role": "Photography",
       "tools": "Canon EOS M50, Lightroom",
       "links": [
@@ -1719,11 +2480,6 @@
         }
       ],
       "blocks": [
-        {
-          "type": "text",
-          "title": "From the post",
-          "body": "🎨✨ Wandered through colors and stories at Lodhi Art District – Delhi’s most Instagrammable gem!\nEvery wall here speaks a different language, and I couldn’t resist capturing it through my lens. 📸💥\nSwipe through my favorite shots and let me know which one speaks to you the most! 🧡"
-        },
         {
           "type": "gallery",
           "items": [
@@ -1808,11 +2564,6 @@
       ],
       "blocks": [
         {
-          "type": "text",
-          "title": "From the post",
-          "body": "Where history whispers through arches and Delhi’s soul shines in every detail."
-        },
-        {
           "type": "gallery",
           "items": [
             {
@@ -1856,12 +2607,12 @@
     },
     {
       "id": "ig-blood-moon",
-      "title": "7·9·25 — Blood Moon",
+      "title": "Blood Moon",
       "year": 2025,
       "cats": [
         "Photography"
       ],
-      "one": "7•9•25 — the night the sky turned into a canvas of fire.",
+      "one": "The lunar eclipse of 7 September 2025.",
       "role": "Photography",
       "tools": "Canon EOS M50, Lightroom",
       "links": [
@@ -1885,11 +2636,6 @@
         }
       ],
       "blocks": [
-        {
-          "type": "text",
-          "title": "From the post",
-          "body": "7•9•25 — the night the sky turned into a canvas of fire. 🔥🌌"
-        },
         {
           "type": "gallery",
           "items": [
@@ -1929,7 +2675,7 @@
       "cats": [
         "Photography"
       ],
-      "one": "Amid the early morning rehearsals, the streets come alive with discipline, rhythm, and pride.",
+      "one": "Bands and soldiers rehearsing on a foggy morning.",
       "role": "Photography",
       "tools": "Canon EOS M50, Lightroom",
       "links": [
@@ -1953,11 +2699,6 @@
         }
       ],
       "blocks": [
-        {
-          "type": "text",
-          "title": "From the post",
-          "body": "Amid the early morning rehearsals, the streets come alive with discipline, rhythm, and pride.\nHands firmly holding instruments, hearts beating for the nation 🇮🇳\nThese moments from the Republic Day rehearsals reflect the spirit of unity, sacrifice, and dedication that defines India.\nNot a parade yet—but every step already carries history."
-        },
         {
           "type": "gallery",
           "items": [
@@ -2007,7 +2748,7 @@
     },
     {
       "id": "ig-red",
-      "title": "Red — Chandni Chowk",
+      "title": "Red, Chandni Chowk",
       "year": 2026,
       "cats": [
         "Photography"
@@ -2036,11 +2777,6 @@
         }
       ],
       "blocks": [
-        {
-          "type": "text",
-          "title": "From the post",
-          "body": "Red tones, old lanes, endless stories.\nChandni Chowk is breathing in motion."
-        },
         {
           "type": "gallery",
           "items": [
@@ -2164,11 +2900,6 @@
         }
       ],
       "blocks": [
-        {
-          "type": "text",
-          "title": "From the post",
-          "body": "Home"
-        },
         {
           "type": "gallery",
           "items": [

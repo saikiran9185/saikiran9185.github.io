@@ -1,0 +1,146 @@
+/* A 12-page magazine. 1u = 1% of the page width, so every page scales like print. */
+:root {
+  --pw: max(456px, min(calc(50vw - 24px), calc((100svh - 84px) * .7576)));
+  --u: calc(var(--pw) / 100);
+  --t: max(14px, calc(var(--u) * 2.75));
+  --ink: #121315; --paper: #F3F4F0; --brass: #D69A45; --red: #D93A1E;
+  --display: "Anybody", "Arial Narrow", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #C9CCC6; color: var(--ink); font: var(--t)/1.5 "Hanken Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+@media (prefers-color-scheme: dark) { body { background: #26282B; } .turn { color: #F1F2EF; } }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p, ol { margin: 0; padding: 0; }
+h2, h3, .big, .num, .write { font-family: var(--display); font-weight: 800; font-variation-settings: "wdth" 72; letter-spacing: -.02em; line-height: .94; text-wrap: balance; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.desk { min-height: 100svh; display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; overflow: hidden; padding-top: 16px; }
+
+.page { position: relative; overflow: hidden; background: var(--paper); width: var(--pw); height: calc(var(--pw) * 1.32); }
+.page[data-p]:not(.cover, .parts, .syn-a, .syn-b, .back, .lota-a, .lota-b)::after { content: attr(data-p); position: absolute; bottom: calc(var(--u) * 3); right: calc(var(--u) * 5); font-weight: 700; font-size: var(--t); }
+.page[data-p="6"]::after, .page[data-p="8"]::after { right: auto !important; left: calc(var(--u) * 5); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 5); }
+.note { font-size: max(13px, calc(var(--u) * 2.3)); }
+
+/* cover */
+.cover { background: var(--brass); }
+.mast { font-family: var(--display); font-weight: 800; font-variation-settings: "wdth" 100; letter-spacing: -.03em; line-height: .8; white-space: nowrap; font-size: calc(var(--u) * 20.3); }
+.cover .mast { position: absolute; left: 3.4%; top: calc(var(--u) * 4.4); }
+.issue { position: absolute; top: calc(var(--u) * 21.5); left: 4%; right: 4%; display: flex; justify-content: space-between; border-block: calc(var(--u) * .5) solid var(--ink); padding-block: calc(var(--u) * .9); font-weight: 700; font-size: max(12px, calc(var(--u) * 2.5)); }
+.cover .bottle { position: absolute; height: calc(var(--u) * 118); width: auto; max-width: none; right: calc(var(--u) * 5); top: calc(var(--u) * 31); }
+.lines { position: absolute; left: 4%; bottom: calc(var(--u) * 6); width: 47%; }
+.lines .big { font-size: calc(var(--u) * 10.6); }
+.lines p:not(.big) { font-weight: 600; margin: calc(var(--u) * 2) 0 calc(var(--u) * 6); max-width: 22ch; line-height: 1.3; }
+.lines p:last-child { margin-bottom: 0; }
+
+/* the parts of the spray head */
+.parts { background: var(--red); }
+.parts img { position: absolute; height: 90%; width: auto; max-width: none; left: 50%; top: 5%; transform: translateX(-50%); }
+
+/* contents */
+.contents { padding: calc(var(--u) * 7) calc(var(--u) * 6); }
+.contents h2 { font-size: calc(var(--u) * 15); }
+.contents ol { list-style: none; margin-top: calc(var(--u) * 6); border-top: calc(var(--u) * 1.6) solid var(--ink); }
+.contents li + li { border-top: 1px solid var(--ink); }
+.contents li a { display: grid; grid-template-columns: calc(var(--u) * 20) 1fr calc(var(--u) * 15); gap: calc(var(--u) * 3); align-items: start; text-decoration: none; padding-block: calc(var(--u) * 3); }
+.contents li b { font: 800 calc(var(--u) * 15)/.8 var(--display); font-variation-settings: "wdth" 70; }
+.contents li strong { display: block; font-size: calc(var(--t) * 1.35); line-height: 1.2; }
+.contents li img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.contents li a:hover strong { text-decoration: underline; }
+.ed { position: absolute; bottom: calc(var(--u) * 9); left: calc(var(--u) * 29); right: calc(var(--u) * 6); }
+
+/* Lota Spray: one bottle lies across both pages */
+.lota-a, .lota-b { background: var(--brass); }
+.lota-a h2 { padding: calc(var(--u) * 6); font-size: calc(var(--u) * 15.4); }
+.half { position: absolute; width: calc(var(--u) * 200); height: calc(var(--u) * 62); top: calc(var(--u) * 66); }
+.half::before { content: ""; position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 62); height: calc(var(--u) * 168); background: url(../../media/lota-spray/bottle.webp) center/contain no-repeat; transform: translate(-50%, -50%) rotate(90deg); }
+.half.left { left: 0; } .half.right { right: 0; }
+.lota-b .upright { display: none; }
+.lota-b .cols { position: absolute; left: calc(var(--u) * 6); right: calc(var(--u) * 6); top: calc(var(--u) * 7); font-weight: 500; }
+
+/* grip test */
+.test { display: flex; flex-direction: column; }
+.shots { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: calc(var(--u) * 1); height: calc(var(--u) * 58); flex: none; }
+.shots img { width: 100%; height: 100%; object-fit: cover; min-height: 0; } .shots img:first-child { grid-row: span 2; }
+.test h3 { font-size: calc(var(--u) * 8.4); margin: calc(var(--u) * 6) calc(var(--u) * 5) calc(var(--u) * 4); }
+.bars { margin-inline: calc(var(--u) * 5); display: grid; gap: calc(var(--u) * 1); font-weight: 600; }
+.bars div { display: grid; grid-template-columns: calc(var(--u) * 13) 1fr calc(var(--u) * 10); align-items: center; }
+.bars i { height: calc(var(--u) * 4.4); width: var(--w); background: var(--ink); } .bars .hot i { background: var(--red); } .bars b { text-align: right; }
+.test .note { margin: calc(var(--u) * 3) calc(var(--u) * 5); }
+
+/* 34 mm */
+.neck { padding: calc(var(--u) * 4) calc(var(--u) * 6); }
+.num { font-size: calc(var(--u) * 69); line-height: .78; letter-spacing: -.03em; white-space: nowrap; font-weight: 900; margin-top: calc(var(--u) * 3); }
+.num small { font-size: calc(var(--u) * 12); letter-spacing: 0; margin-left: calc(var(--u) * 2); }
+.neck img { position: absolute; width: calc(var(--u) * 40); right: calc(var(--u) * 6); top: calc(var(--u) * 57); }
+.neck .cols { position: absolute; left: calc(var(--u) * 6); right: calc(var(--u) * 6); bottom: calc(var(--u) * 10); border-top: calc(var(--u) * 1.6) solid var(--ink); padding-top: calc(var(--u) * 3); }
+
+/* models */
+.models { background: #0D0D0D; color: #F3F4F0; padding: calc(var(--u) * 6); }
+.models h2 { font-size: calc(var(--u) * 15.4); }
+.models img { position: absolute; left: 0; width: 100%; top: calc(var(--u) * 67); }
+.models p { position: absolute; left: calc(var(--u) * 6); right: 35%; bottom: calc(var(--u) * 10); }
+
+/* comparison */
+.final { background: var(--brass); }
+.final > img { height: calc(var(--u) * 62); margin: 0 auto; width: auto; padding-top: calc(var(--u) * 5); }
+.final table { width: calc(100% - var(--u) * 12); margin: calc(var(--u) * 5) calc(var(--u) * 6) 0; border-collapse: collapse; border-top: calc(var(--u) * 1.6) solid var(--ink); }
+.final th, .final td { text-align: left; vertical-align: top; padding: calc(var(--u) * 1.5) calc(var(--u) * 3) calc(var(--u) * 1.5) 0; border-bottom: 1px solid var(--ink); line-height: 1.3; font-weight: 500; }
+.final thead th, .final td:last-child { font-weight: 800; }
+.final .note { position: absolute; left: calc(var(--u) * 6); right: calc(var(--u) * 20); bottom: calc(var(--u) * 3); line-height: 1.35; }
+
+/* Synesthesia: seven bars run across the fold */
+.syn-a, .syn-b { background: #F3F4F0 url(../../media/synesthesia/cover.jpg) no-repeat; background-size: calc(var(--u) * 200) auto; background-position: 0 50%; }
+.syn-b { background-position: calc(var(--u) * -100) 50%; }
+.syn-a h2 { padding: calc(var(--u) * 5); font-size: calc(var(--u) * 20); }
+.syn-b p { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ink); color: #F3F4F0; padding: calc(var(--u) * 5) calc(var(--u) * 22) calc(var(--u) * 5) calc(var(--u) * 6); }
+
+/* back cover */
+.back { background: var(--ink); color: #F3F4F0; padding: calc(var(--u) * 7) calc(var(--u) * 6); }
+.back h2 { font-size: calc(var(--u) * 7.4); }
+.write { display: inline-block; margin-top: calc(var(--u) * 5); font-size: calc(var(--u) * 28); line-height: .84; text-decoration: none; color: var(--brass); }
+.write:hover, .write:focus-visible { color: #fff; }
+.back p { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 4); margin-top: calc(var(--u) * 7); }
+.back p a { padding-block: 6px; }
+.back .mast { font-size: calc(var(--u) * 19.5); position: absolute; bottom: calc(var(--u) * 6); left: 5.4%; margin: 0; }
+
+/* controls */
+.turn { display: flex; align-items: center; gap: 20px; height: 60px; font-size: 15px; }
+.turn button { font: inherit; font-weight: 700; color: inherit; background: none; border: 0; border-bottom: 2px solid currentColor; padding: 8px 0 4px; cursor: pointer; }
+.turn button:disabled { opacity: .35; cursor: default; }
+.turn span { min-width: 110px; text-align: center; font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 3px solid #1A5FFF; outline-offset: 3px; }
+
+/* the turning book */
+.js .book { position: relative; width: calc(var(--pw) * 2); height: calc(var(--pw) * 1.32); perspective: calc(var(--pw) * 5); transition: transform .9s cubic-bezier(.3, .1, .2, 1); }
+.js .book.shut-front { transform: translateX(-25%); } .js .book.shut-back { transform: translateX(25%); }
+.leaf { position: absolute; left: 50%; top: 0; width: 50%; height: 100%; transform-style: preserve-3d; transform-origin: 0 50%; transition: transform .9s cubic-bezier(.3, .1, .2, 1); }
+.leaf.turned { transform: rotateY(-180deg); }
+.leaf .page { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.leaf .page:nth-child(2) { transform: rotateY(180deg); }
+.leaf .page::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(90deg, rgb(0 0 0 / .2), transparent 7%); }
+.leaf .page:nth-child(2)::before { background: linear-gradient(270deg, rgb(0 0 0 / .2), transparent 7%); }
+.still .book, .still .leaf { transition: none; }
+
+/* phones and upright tablets: one page after another, in a plain scroll */
+@media (max-width: 999px) {
+  :root { --pw: min(100vw, 680px); --t: 16px; }
+  .desk { display: block; padding: 0; overflow: visible; }
+  .turn { display: none; }
+  .page { width: var(--pw); margin-inline: auto; height: auto; min-height: calc(var(--u) * 132); }
+  .contents, .neck, .models, .test, .final { padding-bottom: 56px; }
+  .ed, .neck .cols, .models p, .models img, .neck img, .final .note { position: static; }
+  .ed { margin-top: 28px; }
+  .contents li a { grid-template-columns: 72px 1fr 64px; }
+  .cols { grid-template-columns: 1fr; gap: 14px; }
+  .lota-a { min-height: 0; } .half { display: none; }
+  .lota-b .upright { display: block; height: calc(var(--u) * 120); margin: 0 auto; }
+  .lota-b .cols { position: static; padding: 24px calc(var(--u) * 6) 40px; }
+  .neck img { width: calc(var(--u) * 56); margin: 24px 0 28px auto; }
+  .models img { width: calc(var(--u) * 100); max-width: none; margin: 28px calc(var(--u) * -6); } .models p { max-width: 34ch; }
+  .bars div { grid-template-columns: 60px 1fr 48px; }
+  .final .note { margin: 20px calc(var(--u) * 6) 0; }
+  .syn-b p { padding: 24px calc(var(--u) * 6) 32px; }
+  .lines p:not(.big) { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .js .book, .leaf { transition: none; } }

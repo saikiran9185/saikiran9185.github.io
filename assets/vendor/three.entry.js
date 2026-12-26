@@ -1,0 +1,2 @@
+export { Scene, PerspectiveCamera, WebGLRenderer, Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, ShadowMaterial, PlaneGeometry, BoxGeometry, BufferGeometry, BufferAttribute, CanvasTexture, TextureLoader, Texture, Color, Vector3, Box3, PMREMGenerator, DirectionalLight, AmbientLight, NeutralToneMapping, NoToneMapping, SRGBColorSpace, PCFSoftShadowMap, PCFShadowMap, VSMShadowMap, FrontSide, BackSide, DoubleSide, LinearMipmapLinearFilter } from 'three';
+export { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
