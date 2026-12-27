@@ -2,13 +2,20 @@
    It owns the light studio, the tile, the words, the notes and the scrolling. A scene file (packs.js, bottle.js) only says what stands in it.
    Scrolling ON THE PICTURE goes one small step at a time and waits at every one.
    Scrolling on the words or the page colour goes to the next part. After the last part the page scrolls on as normal.
+   A scene with `free: true` never waits: its picture simply follows the scroll (Lota Spray).
+   A scene with `beside: true` has its words beside the object, so the object gets the whole height of the screen (Lota Spray).
+   A scene with `full: true` has no tile: the object fills the whole screen under centred words, and the page colour changes with it (`sky` from frame; `night` = it is dark now).
+
+   A scene with `swap: [a, b]` changes objects: between a and b on the timeline the old one leaves upwards with its words and the new one comes in from the left. The page only changes colour (`sky(k)`).
 
    A scene gives a plan: { rest: where each part rests on the timeline, edge: where the next part begins, cuts: when the tile moves to the
    next words (phones), build(kit) } and build returns:
-     frame(t, turn, narrow)  puts everything in place, returns how to look at it
+     frame(t, turn, narrow)  puts everything in place, returns how to look at it (`open` = 1 while it stands between the words of the title)
      enter(part, from)       a part begins
      step(part, dir)         one small step on the picture: how long it takes in ms, or 0 when there is none left
-     moving(), hurry()       is something still moving; jump to the end of it */
+     moving(), hurry()       is something still moving; jump to the end of it
+   In `tags`, [x, y, how visible, edge, [name, words]]: with an edge, the label is tied to its piece by a dot at that place and a line. The last one changes what it says.
+   `lift` = how far up each part's words stand, in studio units. */
 import {
   Scene, PerspectiveCamera, WebGLRenderer, Mesh, MeshBasicMaterial, ShadowMaterial, PlaneGeometry, BoxGeometry, BufferGeometry, BufferAttribute,
   Color, Vector3, PMREMGenerator, DirectionalLight, NeutralToneMapping, SRGBColorSpace, BackSide, PCFSoftShadowMap,
@@ -56,8 +63,9 @@ export async function run(el, cfg, reduced, root, plan) {
   box('#4a4a4a', 1, .2, 10, 8, -9.4, 0, 0);
   if (plan.bounce) box(plan.bounce, .45, 19, .2, 19, 0, -6.6, 0);      // a coloured ground shines back up a little
   scene.environment = new PMREMGenerator(renderer).fromScene(room, .03).texture;
-  scene.environmentIntensity = .82;
-  const key = new DirectionalLight('#ffffff', 1.5);
+  const [soft, hard] = plan.light || [.82, 1.5];
+  scene.environmentIntensity = soft;
+  const key = new DirectionalLight('#ffffff', hard);
   key.position.set(6, 24, 12); key.target.position.set(0, 2, 0);
   key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 10; key.shadow.bias = -.0006; key.shadow.normalBias = .02;
   Object.assign(key.shadow.camera, { left: -11, right: 11, top: 12, bottom: -10, near: 1, far: 60 });
@@ -68,14 +76,17 @@ export async function run(el, cfg, reduced, root, plan) {
   const small = Math.min(innerWidth, screen.width || innerWidth) < 760;      // phones: lighter textures
   const act = await plan.build({ el, cfg, scene, camera, renderer, small, wake: () => wake() });
 
-  let W = 1, H = 1, P = 1, narrow = false, tops = [], want = 0, now = 0, turn = 0, vel = 0, drag = null, running = false, seen = true;
+  let W = 1, H = 1, P = 1, narrow = false, gap = 0, tops = [], want = 0, now = 0, turn = 0, vel = 0, drag = null, running = false, seen = true;
   let part = 0, tile = { l: 0, t: 0, r: 0, b: 0 }, said = '', glide = null;
   const v = new Vector3(), fit = (h) => h / (2 * Math.tan(camera.fov * Math.PI / 360));
   function size() {
     W = canvas.clientWidth; H = canvas.clientHeight;
     if (!W || !H) return;
-    narrow = W < 760; P = Math.min(W, el.parentElement.clientWidth);        // P = the page width, the same for every block
-    tops = steps.map((x) => (narrow ? x.offsetTop + x.offsetHeight + 18 : 14));   // on phones the light tile starts under the words
+    narrow = W < 760; P = plan.full ? W : Math.min(W, el.parentElement.clientWidth);        // P = the page width, the same for every block
+    tops = steps.map((x, i) => (plan.beside && (!narrow || !i) ? 14 : narrow || plan.full ? x.offsetTop + x.offsetHeight + 18 : 14));   // on phones, and on a full screen, the picture starts under the words
+    // The title's two words leave a gap for the object (`beside`). How far that gap is from the middle of the screen: the object opens there.
+    const words = plan.beside && !narrow ? [...steps[0].querySelectorAll('h1 span')].map((x) => x.getBoundingClientRect()) : [], c = canvas.getBoundingClientRect();
+    gap = words.length === 2 ? (words[0].right + words[1].left) / 2 - (c.left + c.width / 2) : 0;
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.updateProjectionMatrix();
@@ -83,13 +94,33 @@ export async function run(el, cfg, reduced, root, plan) {
   const read = () => { const r = el.getBoundingClientRect(), p = pin.getBoundingClientRect(); want = clamp((p.top - r.top) / Math.max(1, r.height - p.height)) * LENGTH; };
   const place = (x, y, z) => { v.set(x, y, z).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; };
 
+  // The bar at the top turns black together with the page, until the 3D has scrolled away under it.
+  let dark = false;
+  const bar = () => root.parentElement.classList.toggle('night', dark && pin.getBoundingClientRect().bottom > stick() + 20);
+
   function draw() {
+    const [a, b] = plan.swap || [], k = plan.swap ? (now - a) / (b - a) : 0;
+    if (k <= 0 || k >= 1) { paint(now, 0, 0); return; }
+    // Two bottles at once: the old one leaves upwards with its words, the page changes colour, and the new one comes in from the left.
+    const up = ease(clamp(k / .74)) * H * 1.02, night = span(k, .3, .62), come = 1 - (1 - clamp((k - .36) / .64)) ** 2.2;
+    renderer.autoClear = false; renderer.clear();
+    const old = paint(a, 0, up); renderer.clearDepth();
+    const next = paint(b, (come - 1) * W * (narrow ? .95 : .62), 0);      // far enough to start outside the picture
+    renderer.autoClear = true;
+    steps.forEach((x, i) => {
+      const o = Math.max(old.at[i], next.at[i] * span(k, .66, .96)), going = old.at[i] > .02;
+      x.style.opacity = o; x.style.visibility = o < .02 ? 'hidden' : 'visible'; x.style.setProperty('--in', going ? 0 : 1 - o); x.style.setProperty('--lift', going ? `${(-up).toFixed(1)}px` : '0px');
+    });
+    stage.style.background = act.sky(night); dark = night > .5; bar();
+  }
+  // Draw one part, moved by `dx` to the right and `up` upwards.
+  function paint(t, dx, up) {
     // What the scene says: at = how visible each part's words are, hi/wi = the space to show, look/tilt = where the camera aims, talk = the note is on.
-    const s = act.frame(now, turn, narrow);
+    const s = act.frame(t, turn, narrow);
 
     // The light tile. It sits beside the words (under them on a phone) and opens to the full page width at the end.
-    const wide = narrow ? 0 : s.wide, x0 = (W - P) / 2;
-    const left = x0 + (narrow ? 0 : P * .46 * (1 - wide)), top = plan.cuts.reduce((y, [a, b], i) => mix(y, tops[i + 1], span(now, a, b)), tops[0]), foot = narrow ? 14 : 20;
+    const wide = plan.full ? 1 : narrow ? 0 : s.wide, x0 = (W - P) / 2;
+    const left = x0 + (narrow ? 0 : P * .46 * (1 - wide)), top = plan.cuts.reduce((y, [a, b], i) => mix(y, tops[i + 1], span(t, a, b)), tops[0]), foot = narrow ? 14 : 20;
     const tw = x0 + P - left, th = H - top - foot, clear = (narrow ? 34 : 46) * s.talk;      // room for the note under the object
     tile = { l: left, t: top, r: x0 + P, b: H - foot };
     for (const [n, x] of [['l', left], ['t', top], ['r', x0], ['b', foot]]) stage.style.setProperty(`--${n}`, `${x.toFixed(1)}px`);
@@ -98,24 +129,28 @@ export async function run(el, cfg, reduced, root, plan) {
     const view = Math.max(s.hi * H / (th - clear), s.wi * H / tw), dist = fit(view);
     camera.position.set(0, s.look + dist * Math.sin(s.tilt), dist * Math.cos(s.tilt));
     camera.lookAt(0, s.look, 0);
-    camera.setViewOffset(W, H, W / 2 - (left + tw / 2) + (s.push || 0) * tw, H / 2 - (top + (th - clear) / 2), W, H);
+    camera.setViewOffset(W, H, W / 2 - (left + tw / 2) + (s.push || 0) * tw - gap * (s.open || 0) - dx, H / 2 - (top + (th - clear) / 2) + up, W, H);
     floor.material.opacity = ground * (s.floor ?? 1);
+    if (s.sky) { stage.style.background = s.sky; dark = s.night; bar(); }
     renderer.render(scene, camera);
 
-    steps.forEach((x, i) => { x.style.opacity = s.at[i]; x.style.visibility = s.at[i] < .02 ? 'hidden' : 'visible'; x.style.setProperty('--in', 1 - s.at[i]); });
+    steps.forEach((x, i) => { x.style.opacity = s.at[i]; x.style.visibility = s.at[i] < .02 ? 'hidden' : 'visible'; x.style.setProperty('--in', s.lift?.[i] ? 0 : 1 - s.at[i]); if (s.lift) { x.style.setProperty('--lift', `${(-s.lift[i] * H / view).toFixed(1)}px`); } });
     // The two notes: what scrolling does on the picture, and what it does beside it.
     if (s.note) {
       const text = `${touchy ? 'Swipe' : 'Scroll'} here to ${s.note[0]}`, n = `${s.note[1]} of ${s.note[2]}`;
       if (said !== text + n) { said = text + n; note.innerHTML = ''; const a = document.createElement('span'), b = document.createElement('b'); a.textContent = text; b.textContent = n; note.append(a, b); }
     }
-    note.style.opacity = s.talk; noteOut.style.opacity = narrow ? 0 : Math.max(...s.at.slice(0, -1));
+    note.style.opacity = s.talk; noteOut.style.opacity = narrow || plan.free ? 0 : Math.max(...s.at.slice(0, -1));
     const below = {};                                                    // labels in one column never sit on each other
-    s.tags.forEach(([x, y, o], i) => {
+    s.tags.forEach(([x, y, o, edge, text], i) => {
+      if (text && tags[i].dataset.say !== text.join()) { tags[i].dataset.say = text.join(); tags[i].firstElementChild.textContent = text[0]; tags[i].lastElementChild.textContent = text[1]; }
       const [px] = place(x, s.look, 0), py = Math.max(place(0, y, 0)[1], below[x] ?? -1e4);
       if (o > .02) below[x] = py + tags[i].offsetHeight + 2;
       tags[i].style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) translate(${tags[i].classList.contains('l') ? '-100%' : '0'}, -50%)`;
+      if (edge !== undefined) { if (!tags[i].classList.contains('side')) tags[i].classList.add('tied'); tags[i].style.setProperty('--reach', `${Math.abs(px - place(edge, s.look, 0)[0]).toFixed(1)}px`); }
       tags[i].style.opacity = o; tags[i].style.visibility = o < .02 ? 'hidden' : 'visible';
     });
+    return s;
   }
   function tick() {
     if (!el.isConnected) { stop(); return; }
@@ -134,7 +169,7 @@ export async function run(el, cfg, reduced, root, plan) {
     const p = plan.edge.filter((x) => want >= x).length, from = part;
     if (p !== from) { part = p; act.enter(p, from); }
   }
-  const onScroll = () => { if (!el.isConnected) { stop(); return; } read(); if (glide && Math.abs(want - glide.b) > .02) glide = null; onPart(); if (seen) wake(); };
+  const onScroll = () => { if (!el.isConnected) { stop(); return; } read(); if (glide && Math.abs(want - glide.b) > .02) glide = null; onPart(); if (dark) bar(); if (seen) wake(); };
 
   /* One small step on the picture, one part beside it. The scroll position jumps to the new part at once and the drawing glides after it. */
   const stick = () => root.getBoundingClientRect().top + (parseFloat(getComputedStyle(pin).top) || 0);
@@ -183,8 +218,10 @@ export async function run(el, cfg, reduced, root, plan) {
     e.preventDefault(); drag = null; vel = 0;
     if (!swipe.done && Math.abs(dy) > 28 && performance.now() > busy && canGo(dir)) { swipe.done = true; busy = performance.now() + step(dir, swipe.inside); }
   }
-  pin.addEventListener('wheel', onWheel, { passive: false });
-  ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach((k) => pin.addEventListener(k, onTouch, { passive: false }));
+  if (!plan.free) {
+    pin.addEventListener('wheel', onWheel, { passive: false });
+    ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach((k) => pin.addEventListener(k, onTouch, { passive: false }));
+  }
 
   const onShow = () => { running = false; if (el.isConnected) { read(); wake(); } };
   const io = new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; if (seen) onScroll(); });

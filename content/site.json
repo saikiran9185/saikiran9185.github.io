@@ -69,10 +69,10 @@
     "closingAction": "Write to me",
     "bestNote": "Each project has a magazine. Open it and turn the pages in 3D.",
     "hero": {
-      "back": "media/lota-spray/lota-soft.webp",
-      "front": "media/lota-spray/bottle.webp",
+      "front": "media/lota-spray/front-bottle.webp",
       "open": "lota-spray",
-      "alt": "A brass lota, and in front of it Lota Spray, the white hair-oil bottle that started from it"
+      "alt": "Lota Spray, a white hair-oil bottle with a brass-gold spray cap, in front of the old brass lota it comes from",
+      "back": "media/lota-spray/front-lota.webp"
     }
   },
   "theme": {
@@ -456,30 +456,44 @@
       "role": "Research, form, 3D modelling, prototype",
       "tools": "Grip study, sketching, Blender, 3D printing",
       "style": {
-        "bg": "#121315",
-        "fg": "#F1F2EF",
-        "muted": "#A9ADB3",
-        "line": "#34363A",
-        "accent": "#D69A45"
+        "bg": "#D6D7DA",
+        "fg": "#16171A",
+        "muted": "#4C4D52",
+        "line": "#BFC0C5",
+        "accent": "#6F4D14"
       },
       "show": {
         "scene": "bottle",
         "model": "media/lota-spray/spray.glb",
         "still": "media/lota-spray/show-still.webp",
         "box": {
-          "desk": [7.4, 7],
-          "phone": [7.2, 6.6],
-          "x": -0.4546,
-          "y": 0.1221,
-          "w": 5.939,
-          "h": 5.626,
-          "objects": [[0.0926, 0.4122, 0.5811, 0.9511], [0.6316, 0, 0.9695, 0.9756]]
+          "desk": [
+            5.95,
+            2.6
+          ],
+          "phone": [
+            6.8,
+            2.6
+          ],
+          "x": -0.1383,
+          "y": -0.1907,
+          "w": 3.1175,
+          "h": 5.7112,
+          "objects": [
+            [
+              0.2204,
+              0.0007,
+              0.8683,
+              0.9677
+            ]
+          ],
+          "phoneY": -0.52
         },
-        "alt": "Lota Spray, a white hair-oil bottle with a slanted spray head, beside a brass lota",
+        "alt": "Lota Spray, a matte white hair-oil bottle with a polished gold spray cap",
         "tone": {
-          "tile": "#D69A45",
-          "ink": "#121315",
-          "soft": "#3B2809"
+          "tile": "#D6D7DA",
+          "ink": "#16171A",
+          "soft": "#45464B"
         },
         "steps": [
           {
@@ -487,17 +501,19 @@
             "body": "It is 34 mm wide. The bottle today grips like a 56 mm tube."
           },
           {
+            "title": "Wide at the belly",
+            "body": "The 300 ml of oil sits low, in the widest part."
+          },
+          {
             "title": "Press the slope",
-            "body": "It shows your finger where to press, and the mist goes away from your hand."
+            "body": "It shows your finger where to press, and the mist goes away from your hand.",
+            "dark": true,
+            "side": "r"
           },
           {
             "title": "Twist it open",
-            "body": "The ring snaps on the first twist, so you know if the bottle was opened.",
-            "live": true
-          },
-          {
-            "title": "Seven parts and a bottle",
-            "body": "Each one is drawn to be 3D printed. No glue needed."
+            "body": "Seven printed parts and a bottle. No glue.",
+            "dark": true
           }
         ],
         "marks": [
@@ -505,57 +521,77 @@
             "mm": 34,
             "label": "34 mm",
             "sub": "Lota Spray",
-            "side": "l"
+            "side": "r",
+            "along": [
+              {
+                "from": 0.5,
+                "sub": "The belly"
+              },
+              {
+                "from": 0.9,
+                "sub": "The base"
+              }
+            ]
           },
           {
             "mm": 56,
             "label": "56 mm",
-            "sub": "The bottle today",
-            "side": "r"
+            "sub": "Bottle today",
+            "side": "l"
           }
         ],
         "parts": [
           {
             "id": "button",
             "label": "Button",
-            "sub": "Goes down 2.5 mm, then springs back"
+            "sub": "You press this. It springs back.",
+            "dark": true
           },
           {
             "id": "shell",
             "label": "Cap",
-            "sub": "The slope shows where to press"
+            "sub": "Its slope shows where to press.",
+            "dark": true
           },
           {
             "id": "ring",
             "label": "Tamper ring",
-            "sub": "Snaps on the first twist"
+            "sub": "Snaps when first opened, so you know.",
+            "dark": true
           },
           {
             "id": "collar",
             "label": "Collar",
-            "sub": "Screws into the bottle"
+            "sub": "Screws the head onto the bottle.",
+            "dark": true
           },
           {
             "id": "stem",
             "label": "Stem",
-            "sub": "Takes the press down to the spring"
+            "sub": "Takes your press down to the spring.",
+            "dark": true
           },
           {
             "id": "spring",
             "label": "Spring",
-            "sub": "Pushes the button back up"
+            "sub": "Pushes the button back up.",
+            "dark": true
           },
           {
             "id": "insert",
             "label": "Pump insert",
-            "sub": "The seat the spring pushes against"
+            "sub": "Gives the spring a seat to push on.",
+            "dark": true
           },
           {
             "id": "bottle",
             "label": "Bottle",
-            "sub": "Kept and refilled, 300 ml"
+            "sub": "Kept and refilled, 300 ml.",
+            "dark": true
           }
-        ]
+        ],
+        "full": true,
+        "beside": true
       },
       "cover": {
         "src": "media/lota-spray/bottle.webp",
@@ -581,41 +617,181 @@
       ],
       "blocks": [
         {
-          "type": "text",
+          "type": "highlights",
+          "band": "white",
+          "title": "Get the highlights",
+          "items": [
+            {
+              "src": "media/lota-spray/hi-row.webp",
+              "phone": "media/lota-spray/hi-row-p.webp",
+              "alt": "Nine white bottles in a row, each turned a little more",
+              "text": "A 300 ml hair-oil bottle that you hold by the neck."
+            },
+            {
+              "src": "media/lota-spray/hi-hold.webp",
+              "phone": "media/lota-spray/hi-hold-p.webp",
+              "alt": "A hand holding the bottle by its neck",
+              "text": "The neck is 34 mm wide, so your hand closes all the way around it."
+            },
+            {
+              "src": "media/lota-spray/hi-press.webp",
+              "phone": "media/lota-spray/hi-press-p.webp",
+              "alt": "A finger presses the gold cap and mist comes out",
+              "text": "One press, one spray. No more oil running down the side."
+            },
+            {
+              "src": "media/lota-spray/hi-open.webp",
+              "phone": "media/lota-spray/hi-open-p.webp",
+              "alt": "A green bottle with its gold cap lifted off",
+              "text": "The head twists off, so you can fill it again."
+            },
+            {
+              "src": "media/lota-spray/hi-colour.webp",
+              "phone": "media/lota-spray/hi-colour-p.webp",
+              "alt": "Seven bottles in soft colours",
+              "text": "Seven soft colours."
+            }
+          ]
+        },
+        {
+          "type": "closer",
+          "band": "white",
+          "title": "Take a closer look",
+          "items": [
+            {
+              "label": "Colours",
+              "text": "White, or one of six pastels. The gold cap stays the same.",
+              "alt": "The bottle",
+              "colours": [
+                {
+                  "name": "White",
+                  "dot": "#E4E2DE",
+                  "src": "media/lota-spray/see-c-white.webp"
+                },
+                {
+                  "name": "Blue",
+                  "dot": "#BCD9EB",
+                  "src": "media/lota-spray/see-c-blue.webp"
+                },
+                {
+                  "name": "Green",
+                  "dot": "#BBD0B8",
+                  "src": "media/lota-spray/see-c-green.webp"
+                },
+                {
+                  "name": "Yellow",
+                  "dot": "#EDDA94",
+                  "src": "media/lota-spray/see-c-yellow.webp"
+                },
+                {
+                  "name": "Peach",
+                  "dot": "#E9B292",
+                  "src": "media/lota-spray/see-c-peach.webp"
+                },
+                {
+                  "name": "Pink",
+                  "dot": "#E5B2B9",
+                  "src": "media/lota-spray/see-c-pink.webp"
+                },
+                {
+                  "name": "Lilac",
+                  "dot": "#C6BADB",
+                  "src": "media/lota-spray/see-c-lilac.webp"
+                }
+              ]
+            },
+            {
+              "label": "Neck",
+              "text": "34 mm wide where you hold it. It flares at the top, so a wet hand stops there.",
+              "src": "media/lota-spray/see-neck.webp",
+              "alt": "The neck of the bottle, tilted"
+            },
+            {
+              "label": "Cap",
+              "text": "Its slope shows your finger where to press.",
+              "src": "media/lota-spray/see-head.webp",
+              "alt": "The gold cap from close"
+            },
+            {
+              "label": "Inside",
+              "text": "A dip tube brings the oil up. A spring pushes the button back.",
+              "src": "media/lota-spray/see-inside.webp",
+              "alt": "The bottle cut in half, with oil, tube and spring"
+            },
+            {
+              "label": "Parts",
+              "text": "Seven parts in the head and a bottle. All of it can be 3D printed, without glue.",
+              "src": "media/lota-spray/see-parts.webp",
+              "alt": "All parts of the bottle in a line, in orange"
+            }
+          ]
+        },
+        {
+          "type": "split",
+          "band": "grey",
           "title": "With oily hands, 10 of 11 people slipped",
-          "body": "I started with the 300 ml Parachute bottle that many Indian homes use. I measured 12 hands, asked people to hold a hair-oil bottle with oil on their palm, and had them rate six tube sizes.",
-          "big": true
+          "body": "I started with the 300 ml Parachute bottle that many Indian homes use. I measured 12 hands, asked people to hold a hair-oil bottle with oil on their palm, and found out why it slips."
+        },
+        {
+          "type": "reach",
+          "band": "grey",
+          "src": "media/lota-spray/xray.webp",
+          "hand": 177.5,
+          "alt": "X-ray of a hand. A bottle makes one turn beside it and leaves a line as long as the way around the bottle.",
+          "items": [
+            {
+              "mm": 56,
+              "label": "Bottle today",
+              "text": "The way around the bottle today. It is as long as a man’s whole hand, so the fingers can’t close, and oil does the rest."
+            },
+            {
+              "mm": 34,
+              "label": "Lota Spray",
+              "text": "The way around the Lota Spray neck. The fingers go all the way around and hold on."
+            }
+          ],
+          "caption": "One turn of the bottle, drawn at the scale of an average man’s hand, about 178 mm long."
         },
         {
           "type": "tally",
+          "band": "grey",
           "title": "What goes wrong today",
           "items": [
             {
               "n": 10,
               "of": 11,
-              "label": "slipped with an oily palm"
+              "label": "slipped with an oily palm",
+              "pic": "media/lota-spray/wrong-slip.svg",
+              "alt": "A bottle slips and drops of oil fall"
             },
             {
               "n": 5,
               "of": 12,
-              "label": "got too much oil in one pour"
+              "label": "got too much oil in one pour",
+              "pic": "media/lota-spray/wrong-pour.svg",
+              "alt": "A bottle pours too much oil"
             },
             {
               "n": 4,
               "of": 12,
-              "label": "saw oil run down the outside"
+              "label": "saw oil run down the outside",
+              "pic": "media/lota-spray/wrong-run.svg",
+              "alt": "Oil runs down the side of a bottle"
             },
             {
               "n": 5,
               "of": 5,
-              "label": "throw the empty bottle away"
+              "label": "throw the empty bottle away",
+              "pic": "media/lota-spray/wrong-bin.svg",
+              "alt": "An empty bottle goes into the bin"
             }
           ]
         },
         {
           "type": "heat",
+          "band": "white",
           "title": "The grip test",
-          "body": "Twelve people held six tubes and rated each one for comfort. One square is one person. 45 mm won, and bigger hands liked bigger tubes. 55 mm came last, and the bottle today is even wider.",
+          "body": "Twelve people held six tubes and rated each one. One box is one person, and darker means more comfortable. 45 mm won. 55 mm came last, and the bottle today is even wider.",
           "from": "Smallest hand",
           "to": "Largest hand",
           "low": "1, not comfortable",
@@ -727,104 +903,206 @@
           ]
         },
         {
-          "type": "grid",
-          "tall": true,
+          "type": "row",
+          "band": "white",
+          "cols": 3,
+          "phone": 0,
+          "shape": "4 / 5",
           "items": [
             {
-              "src": "media/lota-spray/test-1.jpg",
-              "span": 2,
-              "caption": "Measuring a hand"
+              "src": "media/lota-spray/test-1-c.webp",
+              "alt": "A steel ruler across an open palm",
+              "lead": "Measure",
+              "text": "The length and width of 12 hands."
             },
             {
-              "src": "media/lota-spray/test-2.jpg",
-              "span": 2,
-              "caption": "Holding a test tube"
+              "src": "media/lota-spray/test-2-c.webp",
+              "alt": "A hand closed around a white tube",
+              "lead": "Hold",
+              "text": "Six tubes, from 30 to 55 mm wide."
             },
             {
-              "src": "media/lota-spray/test-3.jpg",
-              "span": 2,
-              "caption": "Grip test"
+              "src": "media/lota-spray/test-3-c.webp",
+              "alt": "Two people trying the tubes",
+              "lead": "Rate",
+              "text": "A score from 1 to 5 for each tube."
             }
-          ],
-          "caption": "Measuring a hand, holding a tube, and the test itself."
-        },
-        {
-          "type": "rings",
-          "title": "Then why is the neck 34 mm?",
-          "body": "My 12 testers were men, and they liked 45 mm best. A hand grips best at about a fifth of its length, so small women need about 30 mm. At 34 mm, every one of these hands can close around the neck.",
-          "items": [
-            {
-              "d": 29.6,
-              "label": "Small woman"
-            },
-            {
-              "d": 33.1,
-              "label": "Average woman"
-            },
-            {
-              "d": 34,
-              "label": "Lota Spray neck",
-              "hot": true
-            },
-            {
-              "d": 35.5,
-              "label": "Average man"
-            },
-            {
-              "d": 39.4,
-              "label": "Large man"
-            },
-            {
-              "d": 56,
-              "label": "Parachute today"
-            }
-          ],
-          "caption": "Best grip for each hand, drawn at one scale. Hand sizes from published Indian data, grip rule from Kong and Lowe, 2005."
-        },
-        {
-          "type": "voices",
-          "title": "What people asked for",
-          "items": [
-            "I would put a spray nozzle on it and an amount limiter.",
-            "The cap should open even if one’s nails are short.",
-            "Make the surface resistant to oiliness."
           ]
         },
         {
-          "type": "text",
-          "title": "Hold it like a lota",
-          "body": "People have carried the brass lota by its neck for generations. In 1958 Charles and Ray Eames praised it in their India Report. Here the lip became the spray head, the neck became the grip, and the belly holds the oil.",
-          "big": true
-        },
-        {
-          "type": "lineup",
-          "height": 0.4,
+          "type": "fit",
+          "band": "grey",
+          "src": "media/lota-spray/xray.webp",
+          "title": "So why is the neck 34 mm?",
+          "body": "A hand grips best at about a fifth of its length. My 12 testers were men and liked 45 mm. I went slimmer, so that women’s hands close around it too.",
+          "now": 34,
+          "from": 56,
           "items": [
             {
-              "src": "media/lota-spray/lota.webp",
-              "w": 1146,
-              "h": 1076,
-              "name": "Brass lota",
-              "tall": 62,
-              "note": "Lip, neck and belly. You carry it by the neck."
+              "label": "Small woman",
+              "best": 29.6
             },
             {
-              "src": "media/lota-spray/final-front.webp",
-              "w": 870,
-              "h": 2264,
-              "name": "Lota Spray",
-              "tall": 100,
-              "hot": true,
-              "note": "Spray head, grip and oil. You hold it by the neck too."
+              "label": "Average woman",
+              "best": 33.1
+            },
+            {
+              "label": "Average man",
+              "best": 35.5
+            },
+            {
+              "label": "Large man",
+              "best": 39.4
+            }
+          ],
+          "marks": [
+            {
+              "label": "Lota Spray",
+              "mm": 34
+            },
+            {
+              "label": "Bottle today",
+              "mm": 56
+            }
+          ],
+          "caption": "One X-ray, scaled to the length of each hand. Every line follows the same joint across all four. Hand lengths from published Indian data, grip rule from Kong and Lowe, 2005."
+        },
+        {
+          "type": "split",
+          "band": "white",
+          "title": "What people asked for",
+          "body": "Three answers from the people I tested with. They became the spray, the cap and the shape of the neck."
+        },
+        {
+          "type": "row",
+          "band": "white",
+          "cols": 3,
+          "phone": 0,
+          "shape": "4 / 3",
+          "items": [
+            {
+              "src": "media/lota-spray/hi-press.webp",
+              "pos": "60% 50%",
+              "alt": "One press sends out a fine mist",
+              "text": "“I would put a spray nozzle on it and an amount limiter.”"
+            },
+            {
+              "src": "media/lota-spray/hi-open.webp",
+              "pos": "36% 50%",
+              "alt": "The cap twisted off the bottle",
+              "text": "“The cap should open even if one’s nails are short.”"
+            },
+            {
+              "src": "media/lota-spray/hi-hold.webp",
+              "pos": "52% 50%",
+              "alt": "A hand closed around the neck",
+              "text": "“Make the surface resistant to oiliness.”"
+            }
+          ]
+        },
+        {
+          "type": "origin",
+          "band": "grey",
+          "src": "media/lota-spray/lota-brass.webp",
+          "alt": "An old brass lota, close up",
+          "title": "Why the lota?",
+          "body": "People have carried the brass lota by its neck for generations, so the hand already knows this shape. In 1958 Charles and Ray Eames praised it in their India Report.",
+          "items": [
+            {
+              "from": "Lip",
+              "to": "became the spray head"
+            },
+            {
+              "from": "Neck",
+              "to": "became the grip, 34 mm wide"
+            },
+            {
+              "from": "Belly",
+              "to": "holds the oil, 300 ml"
+            }
+          ],
+          "became": "media/lota-spray/bottle.webp"
+        },
+        {
+          "type": "full",
+          "band": "shot",
+          "src": "media/lota-spray/field.webp",
+          "w": 2400,
+          "h": 1500,
+          "alt": "Rows of white bottles with gold caps, seen from above"
+        },
+        {
+          "type": "split",
+          "band": "white",
+          "title": "One press, one spray",
+          "body": "The slope points the mist away from your hand. A small ring breaks on the first twist, so you know if it was opened."
+        },
+        {
+          "type": "image",
+          "band": "white",
+          "src": "media/lota-spray/press-rest.webp",
+          "w": 2400,
+          "h": 1350,
+          "alt": "Three bottles in a row: at rest, seen from above with its button to press, and one that sprays mist when you press",
+          "note": {
+            "text": "Press",
+            "from": 770,
+            "at": [
+              966,
+              339
+            ]
+          },
+          "press": {
+            "label": "Press the cap to spray",
+            "down": {
+              "src": "media/lota-spray/press-down.webp",
+              "x": 780,
+              "y": 60,
+              "w": 520,
+              "h": 560
+            },
+            "mist": {
+              "src": "media/lota-spray/mist.webp",
+              "x": 1703,
+              "y": 0,
+              "w": 697,
+              "h": 900
+            },
+            "hit": [
+              670,
+              95,
+              580,
+              370
+            ]
+          }
+        },
+        {
+          "type": "row",
+          "band": "white",
+          "cols": 2,
+          "phone": 1,
+          "shape": "1 / 1",
+          "items": [
+            {
+              "src": "media/lota-spray/hair.webp",
+              "pos": "50% 20%",
+              "alt": "Spraying oil into long dark hair",
+              "lead": "Into the hair",
+              "text": "The mist lands where you point it."
+            },
+            {
+              "src": "media/lota-spray/palm.webp",
+              "alt": "The bottle standing on an open palm",
+              "lead": "On the palm",
+              "text": "300 ml, the same as the bottle today."
             }
           ]
         },
         {
           "type": "wall",
+          "band": "white",
           "title": "Eleven pages of sketches",
           "body": "I drew every way to hold, press and spray. Sketch 10 became the bottle.",
-          "bg": "#FFFFFF",
-          "fg": "#1C1C1C",
           "items": [
             {
               "src": "media/lota-spray/sk-shelf.webp",
@@ -837,62 +1115,65 @@
               "src": "media/lota-spray/sk-04.webp",
               "w": 1500,
               "h": 788,
-              "span": 4,
+              "span": 3,
               "caption": "04. Trigger spray"
             },
             {
               "src": "media/lota-spray/sk-05.webp",
               "w": 1149,
               "h": 781,
-              "span": 4,
+              "span": 3,
               "caption": "05. First slanted cap"
             },
             {
               "src": "media/lota-spray/sk-06.webp",
               "w": 1060,
               "h": 959,
-              "span": 4,
+              "span": 3,
               "caption": "06. Display stand"
+            },
+            {
+              "src": "media/lota-spray/sk-09.webp",
+              "w": 769,
+              "h": 1011,
+              "span": 3,
+              "caption": "09. Spray direction"
             },
             {
               "src": "media/lota-spray/sk-07.webp",
               "w": 866,
               "h": 1182,
-              "span": 4,
+              "span": 3,
               "caption": "07. Twist body, slanted cap"
             },
             {
               "src": "media/lota-spray/sk-08.webp",
               "w": 721,
               "h": 1101,
-              "span": 4,
+              "span": 3,
               "caption": "08. Slanted shell"
-            },
-            {
-              "src": "media/lota-spray/sk-09.webp",
-              "w": 769,
-              "h": 1011,
-              "span": 4,
-              "caption": "09. Spray direction"
-            },
-            {
-              "src": "media/lota-spray/sk-11.webp",
-              "w": 1449,
-              "h": 1254,
-              "span": 7,
-              "caption": "11. Neck and cap study"
             },
             {
               "src": "media/lota-spray/sk-10.webp",
               "w": 574,
               "h": 1108,
-              "span": 5,
-              "caption": "10. Lota body with a slanted cap"
+              "span": 2,
+              "caption": "10. Lota body, slanted cap"
+            },
+            {
+              "src": "media/lota-spray/sk-11.webp",
+              "w": 1449,
+              "h": 1254,
+              "span": 4,
+              "caption": "11. Neck and cap study"
             }
-          ]
+          ],
+          "bg": "#FFFFFF",
+          "fg": "#16171A"
         },
         {
           "type": "image",
+          "band": "white",
           "title": "More than 60 models",
           "body": "57 of them here, in the order I made them in Blender.",
           "src": "media/lota-spray/models.webp",
@@ -904,13 +1185,14 @@
             "h": 5134
           },
           "alt": "57 white bottle, pot and cap models in rows, numbered 01 to 57",
-          "bg": "#121315"
+          "bg": "#0A0A0B"
         },
         {
           "type": "lineup",
+          "band": "white",
           "title": "The top five",
           "body": "Picked at the concept review, shown at the same scale.",
-          "height": 0.36,
+          "height": 0.27,
           "items": [
             {
               "src": "media/lota-spray/top-lota.webp",
@@ -962,8 +1244,9 @@
         },
         {
           "type": "lineup",
+          "band": "white",
           "title": "From the best pick to the final",
-          "height": 0.27,
+          "height": 0.22,
           "small": true,
           "items": [
             {
@@ -1009,9 +1292,9 @@
               "tall": 100
             },
             {
-              "src": "media/lota-spray/step-7.webp",
-              "w": 406,
-              "h": 1064,
+              "src": "media/lota-spray/step-7-gold.webp",
+              "w": 482,
+              "h": 1320,
               "name": "Final",
               "tall": 100,
               "hot": true
@@ -1019,33 +1302,53 @@
           ]
         },
         {
-          "type": "text",
-          "title": "One press, one spray",
-          "body": "The slanted button shows your finger where to press and points the mist away from your hand. A small ring breaks on the first twist, so you know if it was opened.",
-          "big": true
+          "type": "split",
+          "band": "grey",
+          "title": "Seven soft colours",
+          "body": "One shape and one gold cap. Only the body changes."
         },
         {
-          "type": "grid",
+          "type": "row",
+          "band": "grey",
+          "cols": 4,
+          "phone": 2,
+          "shape": "1000 / 1446",
           "items": [
             {
-              "src": "media/lota-spray/head.webp",
-              "span": 4,
-              "caption": "Spray head",
-              "fit": "bottom",
-              "bg": "#D69A45"
+              "src": "media/lota-spray/blue.webp",
+              "alt": "The blue bottle in front of curved blue paper"
             },
             {
-              "src": "media/lota-spray/parts.webp",
-              "span": 2,
-              "caption": "Seven printed parts",
-              "fit": "contain",
-              "bg": "#1C1D20"
+              "src": "media/lota-spray/yellow.webp",
+              "alt": "The yellow bottle lying on yellow paper"
+            },
+            {
+              "src": "media/lota-spray/pink.webp",
+              "alt": "The pink bottle between rolls of pink paper"
+            },
+            {
+              "src": "media/lota-spray/warm-2.webp",
+              "alt": "A cream bottle in the shadow of palm leaves"
             }
-          ],
-          "caption": "The spray head and its seven printed parts."
+          ]
+        },
+        {
+          "type": "full",
+          "band": "grey",
+          "src": "media/lota-spray/family.webp",
+          "w": 2400,
+          "h": 1350,
+          "alt": "Five pastel bottles, one of them lying down"
+        },
+        {
+          "type": "split",
+          "band": "white",
+          "title": "What changed",
+          "body": "The same oil and the same 300 ml. A different way to hold it, open it and use it."
         },
         {
           "type": "versus",
+          "band": "white",
           "la": "Bottle today",
           "lb": "Lota Spray",
           "items": [
@@ -1072,41 +1375,75 @@
           ]
         },
         {
-          "type": "text",
-          "title": "Keep it, refill it",
-          "body": "Bottle, cap and label are one plastic, rHDPE, so they recycle in one stream. I scored both packs against five UN goals for health, water, industry, waste and climate. The bottle today gets 9 of 22. Lota Spray gets 21.",
-          "big": true
+          "type": "full",
+          "band": "shot",
+          "src": "media/lota-spray/stone.webp",
+          "w": 2400,
+          "h": 1350,
+          "alt": "The bottle on a block of rough stone, lit from behind"
         },
         {
-          "type": "sheets",
-          "title": "The jury sheets",
-          "pdf": "media/lota-spray/jury-sheets.pdf",
+          "type": "split",
+          "band": "grey",
+          "title": "Keep it, refill it",
+          "body": "Bottle, cap and label are planned in one plastic, rHDPE, so they recycle in one stream. I scored both packs against five UN goals for health, water, industry, waste and climate."
+        },
+        {
+          "type": "big",
+          "band": "grey",
           "items": [
             {
-              "src": "media/lota-spray/sheet-1.webp",
-              "w": 1500,
-              "h": 2122,
-              "page": 1,
-              "label": "Sheet 1. Why the bottle fails Indian hands",
-              "alt": "Jury sheet 1: the problem, the grip study and five design moves"
+              "n": "9",
+              "label": "of 22 points for the bottle today",
+              "quiet": true
             },
             {
-              "src": "media/lota-spray/sheet-2.webp",
-              "w": 1500,
-              "h": 2122,
-              "page": 2,
-              "label": "Sheet 2. From the brass lota to a one-press spray",
-              "alt": "Jury sheet 2: the final bottle, sketches, seven options and the spray head"
+              "n": "21",
+              "label": "of 22 points for Lota Spray"
             }
           ]
         },
         {
-          "type": "text",
+          "type": "image",
+          "band": "grey",
+          "src": "media/lota-spray/bath.webp",
+          "w": 2400,
+          "h": 1350,
+          "alt": "The bottle in a bathroom beside wooden combs and a towel"
+        },
+        {
+          "type": "split",
+          "band": "white",
           "title": "What comes next",
-          "body": "The prototype is the bottle and seven spray-head parts, designed for a Bambu A1 printer. The next step is a test with 10 people who use hair oil every day. Student project for Packaging Design at USDI, GGSIPU, 2026. A concept, not made for or with Parachute.",
-          "big": true
+          "body": "A test with 10 people who use hair oil every day. The prototype, a bottle and seven spray-head parts, is designed for a Bambu A1 printer."
+        },
+        {
+          "type": "row",
+          "band": "white",
+          "cols": 1,
+          "phone": 1,
+          "shape": "16 / 7",
+          "items": [
+            {
+              "src": "media/lota-spray/on-stone.webp",
+              "pos": "50% 42%",
+              "alt": "Three bottles on a round stone"
+            }
+          ]
+        },
+        {
+          "type": "go",
+          "band": "white",
+          "links": [
+            {
+              "label": "Open the magazine",
+              "url": "magazine/?p=lota-spray"
+            }
+          ]
         }
-      ]
+      ],
+      "look": "product",
+      "status": "Student concept for Packaging Design, USDI, GGSIPU. Not made for or with Parachute. Pictures rendered in Blender, hands made with ChatGPT from my renders."
     },
     {
       "id": "real-juice",
@@ -2037,13 +2374,26 @@
         "model": "media/salt-pepper/anatomy.glb",
         "still": "media/salt-pepper/show-still.webp",
         "box": {
-          "desk": [8, 7.3],
-          "phone": [7.7, 7],
+          "desk": [
+            8,
+            7.3
+          ],
+          "phone": [
+            7.7,
+            7
+          ],
           "x": -0.3737,
           "y": 0.1959,
           "w": 6.6858,
           "h": 6.1127,
-          "objects": [[0.13, 0, 0.98, 0.98]]
+          "objects": [
+            [
+              0.13,
+              0,
+              0.98,
+              0.98
+            ]
+          ]
         },
         "alt": "The Salt in white and The Pepper in black, two cartons side by side",
         "crop": [

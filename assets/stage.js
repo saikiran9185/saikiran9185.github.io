@@ -4,6 +4,7 @@ import {
   Scene, PerspectiveCamera, WebGLRenderer, Group, Mesh, MeshPhysicalMaterial, MeshBasicMaterial, PlaneGeometry, CanvasTexture,
   Color, Vector3, Box3, PMREMGenerator, DirectionalLight, NeutralToneMapping, SRGBColorSpace, BackSide, BoxGeometry, GLTFLoader,
 } from './vendor/three.bundle.js';
+import { shinyGold } from './gold.js?v=1231l';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t) => t * t * (3 - 2 * t);
@@ -38,13 +39,13 @@ export async function start(el, cfg) {
   scene.add(key);
 
   const gltf = await new GLTFLoader().loadAsync(cfg.model);
-  const white = new MeshPhysicalMaterial({ color: '#fbfbfa', roughness: .36, clearcoat: .35, clearcoatRoughness: .3 });
+  const white = new MeshPhysicalMaterial({ color: '#fbfbfa', roughness: .36, clearcoat: .35, clearcoatRoughness: .3 }), gold = shinyGold(renderer);
   const spin = new Group();
   scene.add(spin);
   const part = {};
   gltf.scene.updateMatrixWorld(true);
   gltf.scene.traverse((o) => { if (o.isMesh) part[o.name] = o; });
-  for (const m of Object.values(part)) { m.material = white; spin.add(m); m.userData.box = new Box3().setFromObject(m); }
+  for (const [id, m] of Object.entries(part)) { m.material = id === 'shell' || id === 'button' ? gold : white; spin.add(m); m.userData.box = new Box3().setFromObject(m); }
 
   // Where each piece goes when the head opens: one above the other, with the same gap between them.
   const order = cfg.parts.map((x) => x.id).filter((id) => part[id]);

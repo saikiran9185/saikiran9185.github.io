@@ -216,17 +216,20 @@
     watchMedia($('#covers'));
   }
 
-  // The two objects beside the headline: where the idea came from, and what it became.
+  // The object beside the headline (`front`), and a second one behind it if there is a `back`.
   function buildPair() {
     const h = DATA.site.hero;
     const el = $('#pair');
     el.hidden = !h;
     if (!h) return;
-    el.innerHTML = `<img src="${esc(h.back)}" alt=""><img src="${esc(h.front)}" alt="${esc(h.alt)}">`;
+    el.innerHTML = `${h.back ? `<img src="${esc(h.back)}" alt="">` : ''}<img src="${esc(h.front)}" alt="${esc(h.alt)}">`;
+    const line = $('.shelf-h'), sill = () => el.style.setProperty('--sill', `${line.getBoundingClientRect().bottom - 1 - $('.intro').getBoundingClientRect().bottom}px`);
+    sill(); new ResizeObserver(sill).observe(line);                    // the line that cuts the objects off
+    el.classList.toggle('solo', !h.back);
     const p = byId[h.open];
     if (!p) return;
     el.href = `#${h.open}`;
-    el.insertAdjacentHTML('beforeend', `<span class="pair-go">See ${esc(p.title)}</span>`);
+    el.setAttribute('aria-label', `See ${p.title}`);
     el.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openCase(h.open, 0, el); });
   }
 
@@ -245,7 +248,7 @@
     // Without 3D, or when the visitor asks for less motion, the steps stay as a plain list with the picture.
     if (reduced) return;
     el.classList.add('live');
-    import('./stage.js?v=1228d').then((m) => m.start(el, s)).catch((err) => { el.classList.remove('live'); console.error(err); });
+    import('./stage.js?v=1231l').then((m) => m.start(el, s)).catch((err) => { el.classList.remove('live'); console.error(err); });
   }
   new IntersectionObserver((es) => $('#top').classList.toggle('stuck', !es[0].isIntersecting)).observe($('.mast'));
 
@@ -343,21 +346,28 @@
   const caseScroll = $('#caseScroll');
   const caseBody = $('#caseBody');
 
-  const head = (b) => (b.title ? `<header class="blk-h"><h3>${esc(b.title)}</h3>${b.body ? `<p>${esc(b.body)}</p>` : ''}</header>` : '');
+  const line = (t) => `style="--len:${t.length}"`, long = (t) => (t.length > 24 ? ' long' : '');      // how wide a one-line heading is (product pages)
+  const head = (b) => (b.title ? `<header class="blk-h${long(b.title)}"><h3 ${line(b.title)}>${esc(b.title)}</h3>${b.body ? `<p>${esc(b.body)}</p>` : ''}</header>` : '');
+
+  // One word that points at a spot in a picture, in the picture's own pixels: `at` is the spot, `from` is where the word ends.
+  // A picture you can press: `press` = { down: the pressed part (src, x, y, w, h), mist: the spray (src, x, y, w, h), hit: [x, y, w, h] = where to press }, all in pixels of the picture.
+  const pct = (b, x, y, w, h) => `left:${x / b.w * 100}%;top:${y / b.h * 100}%;width:${w / b.w * 100}%;height:${h / b.h * 100}%`;
+  const presser = (b) => { const { down: d, mist: m, hit } = b.press; return `<div class="ps"><img class="ps-d" src="${esc(d.src)}" alt="" style="${pct(b, d.x, d.y, d.w, d.h)}"><canvas class="ps-m" data-src="${esc(m.src)}" width="${m.w}" height="${m.h}" style="${pct(b, m.x, m.y, m.w, m.h)}" aria-hidden="true"></canvas><button type="button" class="ps-b" aria-label="${esc(b.press.label)}" style="${pct(b, ...hit)}"></button></div>`; };
+  const note = (b) => { const { text, from, at: [x, y] } = b.note; return `<svg class="im-n" viewBox="0 0 ${b.w} ${b.h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><text x="${from}" y="${y}" dy=".34em">${esc(text)}</text><path d="M${from + 24} ${y}H${x}"/><circle class="tap" cx="${x}" cy="${y}" r="26"/><circle class="dot" cx="${x}" cy="${y}" r="10"/></svg>`; };
 
   // The 3D that opens a project page. assets/scroll3d.js scrolls it; `scene` names the file that builds it (packs.js, bottle.js).
   function packs(p) {
     const s = p.show, cfg = { ...s, steps: undefined }, tone = s.tone ? ` style="--pk-tile:${esc(s.tone.tile)};--pk-ink:${esc(s.tone.ink)};--pk-soft:${esc(s.tone.soft)};--pk-pill:${esc(s.tone.ink)};--pk-say:#D5D7D9;--pk-count:#fff"` : '';
     const say = (x) => `<h2>${esc(x.title)}</h2><p>${esc(x.body)}</p>`;
     const faces = s.prints && `<div class="pk-faces">${s.prints.map((x, i) => `<button type="button" data-face="${i}" aria-pressed="${i === 0}" aria-label="${esc(x.label)}"><img src="${esc(x.face)}" alt=""></button>`).join('')}</div>`;
-    return `<section class="b-packs"${tone} data-scene="${esc(s.scene)}" data-cfg="${esc(JSON.stringify(cfg))}"><div class="pk-pin">
+    return `<section class="b-packs${s.full ? ' full' : ''}${s.beside ? ' beside' : ''}"${tone} data-scene="${esc(s.scene)}" data-cfg="${esc(JSON.stringify(cfg))}"><div class="pk-pin">
       <div class="pk-stage"><img class="pk-still" src="${esc(s.still)}" alt="${esc(s.alt)}">
         <canvas tabindex="0" role="img" aria-label="${esc(s.alt)}. Drag sideways or use the arrow keys to turn it."></canvas><i class="pk-ring"></i><p class="pk-note" aria-hidden="true"></p></div>
       <p class="pk-out" aria-hidden="true">Scroll here for the next part</p>
-      <div class="pk-step pk-1"><p class="eyebrow">${p.cats.map(esc).join(' · ')}</p><h1 id="caseTitle">${whole(p.title)}</h1><p class="one">${esc(p.one)}</p>
+      <div class="pk-step pk-1"><p class="eyebrow">${p.cats.map(esc).join(' · ')}</p><h1 id="caseTitle">${s.beside ? p.title.split(' ').map((w) => `<span>${esc(w)}</span>`).join(' ') : whole(p.title)}</h1><p class="one">${esc(p.one)}</p>
         ${issueOf(p.id) ? `<a class="buy" href="magazine/?p=${encodeURIComponent(p.id)}">Open the magazine</a>` : ''}</div>
-      ${s.steps.map((x, i, a) => `<div class="pk-step${i === a.length - 1 ? ' pk-last' : ''}">${say(x)}${x.live ? '<p class="pk-now" aria-live="off"></p>' : ''}${x.live && s.prints ? faces : ''}</div>`).join('')}
-      <ul class="pk-tags">${[...s.parts, ...(s.marks || [])].map((x) => `<li class="pk-tag${x.side ? ` side ${esc(x.side)}` : ''}"><b>${esc(x.label)}</b><span>${esc(x.sub || '')}</span></li>`).join('')}</ul>
+      ${s.steps.map((x, i, a) => `<div class="pk-step${i === a.length - 1 && !s.full ? ' pk-last' : ''}${x.side === 'r' ? ' pk-r' : ''}${x.dark ? ' pk-dark' : ''}">${say(x)}${x.live ? '<p class="pk-now" aria-live="off"></p>' : ''}${x.live && s.prints ? faces : ''}</div>`).join('')}
+      <ul class="pk-tags">${[...s.parts, ...(s.marks || [])].map((x) => `<li class="pk-tag${x.side ? ` side ${esc(x.side)}` : ''}${x.dark ? ' pk-dark' : ''}"><b>${esc(x.label)}</b><span>${esc(x.sub || '')}</span></li>`).join('')}</ul>
     </div></section>`;
   }
 
@@ -371,7 +381,7 @@
       case 'flow':      // full-width pictures, one under the other, never cropped
         return `<figure class="blk b-flow" style="background:${esc(b.bg || 'none')}">${b.items.map((i) => `<img src="${esc(i.src)}" width="${i.w}" height="${i.h}" alt="${esc(i.alt || '')}" loading="lazy" decoding="async">`).join('')}</figure>`;
       case 'image':
-        return `<figure class="blk b-image${b.w > b.h ? ' land' : ''}${b.bleed ? ' bleed' : ''}">${head(b)}<div class="frame${b.phone ? ' two' : ''}" style="--arn:${b.w / b.h};--ar:${b.w}/${b.h};${b.phone ? `--arp:${b.phone.w}/${b.phone.h};` : ''}aspect-ratio:var(--ar);${b.bg ? `background:${esc(b.bg)}` : ''}"><picture>${b.phone ? `<source media="(max-width: 760px)" srcset="${esc(b.phone.src)}">` : ''}<img src="${esc(b.src)}" alt="${esc(b.alt || b.caption || '')}" loading="lazy" decoding="async"></picture></div>${cap}</figure>`;
+        return `<figure class="blk b-image${b.w > b.h ? ' land' : ''}${b.bleed ? ' bleed' : ''}">${head(b)}<div class="frame${b.phone ? ' two' : ''}" style="--arn:${b.w / b.h};--ar:${b.w}/${b.h};${b.phone ? `--arp:${b.phone.w}/${b.phone.h};` : ''}aspect-ratio:var(--ar);${b.bg ? `background:${esc(b.bg)}` : ''}"><picture>${b.phone ? `<source media="(max-width: 760px)" srcset="${esc(b.phone.src)}">` : ''}<img src="${esc(b.src)}" alt="${esc(b.alt || b.caption || '')}" loading="lazy" decoding="async"></picture>${b.press ? presser(b) : ''}${b.note ? note(b) : ''}</div>${cap}</figure>`;
       case 'grid':
         return `<figure class="blk b-grid${b.tall ? ' tall' : ''}"><div class="g">${b.items.map((i) => `<figure class="s${Number(i.span) || 1}${i.fit === 'contain' ? ' fit' : i.fit === 'bottom' ? ' fit-b' : ''}" style="${i.bg ? `background:${esc(i.bg)}` : ''}"><img src="${esc(i.src)}" alt="${esc(i.caption || '')}" loading="lazy" decoding="async"></figure>`).join('')}</div>${cap}</figure>`;
       case 'swatches':
@@ -391,8 +401,8 @@
           + `<tbody>${b.rows.map((r) => `<tr class="${r.hot ? 'hot' : ''}"><th scope="row">${esc(r.label)}</th>${r.n.map((v, k) => `<td><i data-l="${v}" title="Person ${k + 1} gave ${esc(r.label)} ${v} of 5"><span class="sr">${v}</span></i></td>`).join('')}<td class="av">${avg(r)}</td></tr>`).join('')}</tbody></table>`
           + `<p class="heat-key" aria-hidden="true"><span>${esc(b.low)}</span>${[1, 2, 3, 4, 5].map((v) => `<i data-l="${v}"></i>`).join('')}<span>${esc(b.high)}</span></p>${cap}</figure>`;
       }
-      case 'tally':       // "10 of 11" as dots
-        return `<section class="blk b-tally">${head(b)}<ul>${b.items.map((i) => `<li><span class="dots" aria-hidden="true">${Array.from({ length: i.of }, (_, k) => `<i class="${k < i.n ? 'on' : ''}"></i>`).join('')}</span><b>${i.n} of ${i.of}</b><span>${esc(i.label)}</span></li>`).join('')}</ul></section>`;
+      case 'tally':       // "10 of 11" as dots, with a small drawing over it if there is one (`pic`)
+        return `<section class="blk b-tally">${head(b)}<ul>${b.items.map((i) => `<li>${i.pic ? `<img src="${esc(i.pic)}" alt="${esc(i.alt)}" width="110" height="108" loading="lazy" decoding="async">` : ''}<span class="dots" aria-hidden="true">${Array.from({ length: i.of }, (_, k) => `<i class="${k < i.n ? 'on' : ''}"></i>`).join('')}</span><b>${i.n} of ${i.of}</b><span>${esc(i.label)}</span></li>`).join('')}</ul></section>`;
       case 'wall': {      // a full-width band of paper with loose pictures on it
         const band = `${b.bg ? `--wb:${esc(b.bg)};` : ''}${b.fg ? `--wf:${esc(b.fg)};` : ''}`;
         // On phones: wide pictures take the full width, the others go in pairs, and nobody sits alone at half width.
@@ -409,6 +419,47 @@
         };
         return `<section class="blk b-bento">${b.title ? head(b) : ''}<ul class="bt-g" style="--rows:${b.rows.map((r) => `calc(var(--page) * ${r})`).join(' ')}">${b.items.map(tile).join('')}</ul></section>`;
       }
+      case 'highlights':  // big pictures in one row that slides sideways, a short line on each
+        return `<section class="blk b-hi">${head(b)}<ul class="strip" tabindex="0" aria-label="${esc(b.title)}">${b.items.map((i) => `<li class="hi"><picture><source media="(max-width: 760px)" srcset="${esc(i.phone)}"><img src="${esc(i.src)}" alt="${esc(i.alt || '')}" loading="lazy" decoding="async"></picture><p>${esc(i.text)}</p></li>`).join('')}</ul>`
+          + `<div class="hi-nav"><div class="hi-dots">${b.items.map((i, k) => `<button type="button" data-to="${k}" aria-label="Picture ${k + 1} of ${b.items.length}"></button>`).join('')}</div><button type="button" class="icon-btn" data-slide="-1" aria-label="Back">&#8592;</button><button type="button" class="icon-btn" data-slide="1" aria-label="Next">&#8594;</button></div></section>`;
+      case 'closer': {    // one picture, and a list of names that change it. `colours` on an item gives it round colour buttons.
+        const pics = b.items.flatMap((i) => (i.colours ? i.colours.map((c) => ({ src: c.src, alt: `${i.alt}, ${c.name}` })) : [i])); let at = 0;
+        return `<section class="blk b-closer">${head(b)}<div class="cl"><div class="cl-pics">${pics.map((i, k) => `<img src="${esc(i.src)}" alt="${esc(i.alt || '')}" class="${k ? '' : 'on'}" loading="lazy" decoding="async">`).join('')}</div><ul>${b.items.map((i, k) => {
+          const from = at; at += i.colours ? i.colours.length : 1;
+          return `<li class="${k ? '' : 'on'}" data-pic="${from}"><button type="button" class="cl-go" aria-expanded="${!k}"><i aria-hidden="true"></i>${esc(i.label)}</button><div class="cl-x"><p><b>${esc(i.label)}.</b> ${esc(i.text)}</p>${i.colours ? `<div class="cl-dots">${i.colours.map((c, j) => `<button type="button" data-pic="${from + j}" aria-pressed="${!j}" aria-label="${esc(c.name)}" style="--dot:${esc(c.dot)}"></button>`).join('')}</div>` : ''}</div></li>`;
+        }).join('')}</ul></div></section>`;
+      }
+      case 'split':       // a heading on one line, with its words on the right
+        return `<section class="blk b-split${long(b.title)}"><h3 ${line(b.title)}>${esc(b.title)}</h3><p>${esc(b.body)}</p></section>`;
+      case 'full':        // a picture from edge to edge
+        return `<figure class="blk b-full"><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" width="${b.w}" height="${b.h}" loading="lazy" decoding="async"></figure>`;
+      case 'row':         // pictures side by side in one shape. `cols` on a computer, `phone` columns on a phone (0 = one row to swipe).
+        return `<figure class="blk b-row${b.phone === 0 ? ' swipe' : ''}" style="--n:${b.cols || b.items.length};--p:${b.phone || 1};--ar:${esc(b.shape || '4 / 5')}">${b.items.map((i) => `<div><img src="${esc(i.src)}" alt="${esc(i.alt || '')}" style="${i.pos ? `object-position:${esc(i.pos)}` : ''}" loading="lazy" decoding="async">${i.text ? `<p${i.text[0] === '“' ? ' class="said"' : ''}>${i.lead ? `<b>${esc(i.lead)}.</b> ` : ''}${esc(i.text)}</p>` : ''}</div>`).join('')}</figure>`;
+      case 'reach':       // the X-ray: a bottle makes one turn along a hand and leaves its length behind
+        return `<figure class="blk b-reach" data-cfg="${esc(JSON.stringify({ hand: b.hand, items: b.items }))}"><div class="rc-w"><div class="pick" role="group" aria-label="Which bottle">${b.items.map((i, k) => `<button type="button" data-k="${k}" aria-pressed="${!k}">${esc(i.label)}</button>`).join('')}</div><b class="rc-n"><span>0</span> mm</b><p class="rc-t">${esc(b.items[0].text)}</p></div>
+          <svg viewBox="96 -72 700 808" role="img" aria-label="${esc(b.alt)}"><image href="${esc(b.src)}" x="150" y="0" width="736" height="736"/><path class="rc-g" d="M306 45H486M306 600H400"/><line class="rc-old" x1="322" x2="322" y1="600" y2="600"/><line class="rc-line" x1="300" x2="300" y1="600" y2="600"/><g class="rc-o"><circle r="10"/><path/><text dy=".35em">0</text></g></svg>${cap}</figure>`;
+      case 'fit': {       // the same hands at one scale, a line through every joint behind them, a bottle in every palm, and a slider for its width
+        // Joints down the middle finger, in the X-ray's own pixels (736 high, wrist at 600). Each line steps up from hand to hand.
+        const joints = [['Fingertip', 45], ['Top joint', 105], ['Middle joint', 181], ['Knuckle', 311], ['Palm', 497], ['Wrist', 600]];
+        const at = (n, py) => { const i = b.items[Math.max(0, Math.min(b.items.length - 1, n))]; return 200 - (600 - py) * i.best * 5 / 555; };
+        const across = (n) => joints.map(([, py]) => { const y = at(n, py), l = (at(n - 1, py) + y) / 2, r = (y + at(n + 1, py)) / 2; return `M${n ? 0 : -60} ${l.toFixed(2)}H0L15 ${y.toFixed(2)}H85L100 ${r.toFixed(2)}${n === b.items.length - 1 ? 'H160' : ''}`; }).join('');
+        const names = `<div class="ft-n" aria-hidden="true">${joints.map(([name, py]) => `<span style="--y:${((at(0, py) + 14) / 240).toFixed(4)}">${name}</span>`).join('')}</div>`;
+        return `<figure class="blk b-fit" data-to="${b.now}" data-from="${b.from}">${head(b)}<div class="ft"><div class="ft-h">${names}<ul>${b.items.map((i, n) => { const k = i.best * 5 / 555, y = 200 - 175 * k, mm = Math.round(i.best * 5); return `<li data-best="${i.best}"><svg class="ft-j" viewBox="0 -14 100 240" preserveAspectRatio="none" aria-hidden="true"><path d="${across(n)}"/></svg><svg viewBox="0 -14 160 240" role="img" aria-label="X-ray of a hand, ${esc(i.label)}, ${mm} mm long"><text class="ft-long" x="150" y="${(195 - i.best * 5).toFixed(1)}">${mm} mm long</text><image href="${esc(b.src)}" x="${(56 - 335 * k).toFixed(2)}" y="${(200 - 600 * k).toFixed(2)}" width="${(736 * k).toFixed(2)}" height="${(736 * k).toFixed(2)}"/><circle class="ft-now" cx="56" cy="${y.toFixed(2)}" r="${b.now / 2}"/><circle class="ft-best" cx="56" cy="${y.toFixed(2)}" r="${i.best / 2}"/></svg><b>${esc(i.label)}</b><span>Grips best at ${Math.round(i.best)} mm</span><em></em></li>`; }).join('')}</ul></div>
+          <div class="ft-c"><p class="ft-key"><span class="k-best">The width this hand grips best</span><span class="k-now">The bottle, <output>${b.now} mm</output></span></p><input type="range" min="26" max="60" step="1" value="${b.now}" aria-label="Width of the bottle in millimetres"><div class="pick" role="group" aria-label="Which bottle">${b.marks.map((m) => `<button type="button" data-mm="${m.mm}" aria-pressed="${m.mm === b.now}">${esc(m.label)}</button>`).join('')}</div></div></div>${cap}</figure>`;
+      }
+      case 'origin': {    // one very big object cut off by the left and bottom edges, heading and words on the right; each row points at its part
+        // The parts, in the picture's own pixels: `lota` is 1117 x 1161, `bottle` (what it became) is 482 x 1318.
+        const cuts = { a: ['M96 106A460 112 0 0 1 1016 106A460 102 0 0 1 96 106Z', 'M96 106A460 102 0 0 0 1016 106L960 345Q880 440 556 440T155 345Z', 'M155 345Q240 440 556 440T960 345L1117 420V1161H0V420Z'], b: ['M0 0H482V206H0Z', 'M0 206H482V640Q241 670 0 640Z', 'M0 640Q241 670 482 640V1318H0Z'] };
+        const clip = (k, w, h) => cuts[k].map((d, i) => `<clipPath id="or-${k}${i}" clipPathUnits="objectBoundingBox"><path transform="scale(${1 / w} ${1 / h})" d="${d}"/></clipPath>`).join('');
+        const stack = (k, src, alt) => `<div class="or-${k}"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">${b.items.map((_, i) => `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" data-k="${i}" style="-webkit-clip-path:url(#or-${k}${i});clip-path:url(#or-${k}${i})">`).join('')}</div>`;
+        return `<section class="blk b-origin"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${clip('a', 1117, 1161)}${clip('b', 482, 1318)}</defs></svg>${stack('a', b.src, b.alt)}${stack('b', b.became, '')}
+          <div class="or-w"><h3>${esc(b.title)}</h3><p>${esc(b.body)}</p><ul>${b.items.map((i, k) => `<li><button type="button" data-k="${k}" aria-pressed="false"><b>${esc(i.from)}</b><span>${esc(i.to)}</span></button></li>`).join('')}</ul></div>
+          <svg class="or-l" aria-hidden="true">${b.items.map((_, k) => `<g data-k="${k}"><path class="rim" pathLength="1"/><path class="to" pathLength="1"/><path class="then" pathLength="1"/><circle class="at" r="4.5"/><circle class="end" r="4.5"/></g>`).join('')}</svg></section>`;
+      }
+      case 'big':         // one number that says it all, with a few words under it
+        return `<section class="blk b-big">${b.items.map((i) => `<div${i.quiet ? ' class="quiet"' : ''}><b>${esc(i.n)}</b><span>${esc(i.label)}</span></div>`).join('')}</section>`;
+      case 'go':          // the last call to action
+        return `<section class="blk b-go">${b.links.map((l, k) => `<a class="buy${k ? ' line' : ''}" href="${esc(l.url)}">${esc(l.label)}</a>`).join('')}</section>`;
       case 'lineup':      // models side by side at the same scale
         return `<section class="blk b-lineup${b.small ? ' small' : ''}">${head(b)}<ol style="--n:${b.items.length};--lh:${b.height || .3}">${b.items.map((i) => `<li class="${i.hot ? 'hot' : ''}"><span class="lp"><img src="${esc(i.src)}" alt="${esc(i.name)}" width="${i.w}" height="${i.h}" style="height:${i.tall}%" loading="lazy" decoding="async"></span><b>${esc(i.name)}</b>${i.tag ? `<i>${esc(i.tag)}</i>` : ''}${i.note ? `<p>${esc(i.note)}</p>` : ''}</li>`).join('')}</ol></section>`;
       case 'rings': {     // round sizes drawn at the same scale
@@ -450,6 +501,13 @@
     }
   }
 
+  // `look: "product"`: a light product page. The story runs down in full-width bands of white and light grey. Blocks that follow each other with the same `band` share one.
+  function bands(p, list) {
+    const out = [];
+    p.blocks.forEach((b) => { const last = out[out.length - 1]; if (last && last.band === b.band) last.all.push(b); else out.push({ band: b.band, all: [b] }); });
+    return `<div class="blocks product">${out.map((x, i) => `<div class="band ${esc(x.band)}">${x.all.map(block).join('')}${i === out.length - 1 ? `<div class="blk pk-facts">${list}</div>` : ''}</div>`).join('')}</div>`;
+  }
+
   function renderCase(p, ti) {
     const t = p.tiles[ti] || p.tiles[0];
     const arn = t.w / t.h;
@@ -457,7 +515,7 @@
     const facts = [['Year', p.year], ['Role', p.role], ['Tools', p.tools], ['Status', p.status]].filter((f) => f[1]);
     const list = `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
     caseBody.innerHTML = `
-      ${p.show ? packs(p) + `<div class="pk-facts">${list}</div>` : `<header class="ch ${p.cover ? 'covered' : arn < 1.5 ? 'split' : 'stack wide'}">
+      ${p.show ? packs(p) + (p.look === 'product' ? '' : `<div class="pk-facts">${list}</div>`) : `<header class="ch ${p.cover ? 'covered' : arn < 1.5 ? 'split' : 'stack wide'}">
         ${p.cover
     ? `<div class="ch-media ${coverClass(p)}" style="${coverStyle(p)}"><span class="cv-art">${coverArt(p)}</span></div>`
     : `<div class="ch-media" style="--arn:${arn};aspect-ratio:${t.w}/${t.h};${t.bg ? `background:${esc(t.bg)}` : ''}">${media(t, true)}</div>`}
@@ -470,7 +528,7 @@
           ${p.links?.length ? `<div class="links">${p.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} &#8599;</a>`).join('')}</div>` : ''}
         </div>
       </header>`}
-      <div class="blocks">${p.blocks.map(block).join('')}</div>
+      ${p.look === 'product' ? bands(p, list) : `<div class="blocks">${p.blocks.map(block).join('')}</div>`}
       <footer class="next"><div class="next-pin"><span class="mono">Next project${reduced ? '' : '<i>Keep scrolling to open it</i>'}</span>
         <button type="button" data-next="${esc(next.id)}" style="${photoStyle(next)}"><span class="next-x"><span class="t">${whole(next.title)}</span><span class="o">${esc(next.one)}</span></span>${photo(next)}</button></div>
         ${reduced ? '' : '<div class="next-run"></div>'}
@@ -513,11 +571,12 @@
      Closing at the top of the page plays it the other way. `show.box` in content/site.json says where the objects stand. */
   function seat(p) {                                    // puts the still picture exactly where the 3D will draw it, and returns the places
     const stage = $('.pk-stage', caseBody), b = p.show.box, narrow = stage.clientWidth < 760, words = $('.pk-1', caseBody);
-    if (narrow) stage.style.setProperty('--t', `${words.offsetTop + words.offsetHeight + 18}px`);
+    if (narrow || p.show.full) stage.style.setProperty('--t', `${p.show.beside ? 14 : words.offsetTop + words.offsetHeight + 18}px`);
     const s = stage.getBoundingClientRect(), t = $('.pk-ring', stage).getBoundingClientRect(), [hi, wi] = narrow ? b.phone : b.desk, u = Math.min(t.height / hi, t.width / wi);
-    const w = b.w * u, h = b.h * u, x = t.left + t.width / 2 + b.x * u - w / 2, y = t.top + t.height / 2 + b.y * u - h / 2;
+    const title = p.show.beside && !narrow ? $$('h1 span', words).map((x) => x.getBoundingClientRect()) : [], gap = title.length === 2 ? (title[0].right + title[1].left) / 2 - (t.left + t.width / 2) : 0;      // between the two words of the title
+    const w = b.w * u, h = b.h * u, x = t.left + t.width / 2 + gap + b.x * u - w / 2, y = t.top + t.height / 2 + (narrow ? b.phoneY ?? b.y : b.y) * u - h / 2;
     for (const [k, v] of [['x', x + w / 2 - s.left], ['y', y + h / 2 - s.top], ['h', h]]) stage.style.setProperty(`--s${k}`, `${v}px`);
-    return { stage, s, t, still: { x, y, w, h } };
+    return { stage, s, t: p.show.full ? s : t, still: { x, y, w, h } };
   }
   function flight(from, p, back) {
     const { stage, s, t, still } = seat(p), a = from.getBoundingClientRect(), ms = back ? 620 : 880, way = (x) => (back ? [...x].reverse() : x), all = [];
@@ -526,9 +585,14 @@
     sky.className = 'fly'; caseEl.append(sky);
     const put = (el, r, move) => { Object.assign(el.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px`, height: `${r.h}px` }); sky.append(el); go(el, way([{ transform: move }, { transform: 'none' }])); };
     let cut = a, tint = 'transparent', hide = [from];
-    if (from.id === 'pair') {                             // two pictures, each to its own place
-      hide = $$('img, .pair-go', from);
-      $$('img', from).forEach((img, i) => { const r = img.getBoundingClientRect(), q = place[i], c = img.cloneNode(); c.alt = ''; put(c, q, `translate(${r.left - q.x}px, ${r.top - q.y}px) scale(${r.width / q.w}, ${r.height / q.h})`); });
+    if (from.id === 'pair') {                             // the picture beside the headline (one or two objects), each to its own place
+      hide = $$('img', from);
+      hide.forEach((img, i) => {
+        const r = img.getBoundingClientRect(), q = place[place.length - hide.length + i], c = img.cloneNode(), under = Math.max(0, (r.bottom - a.bottom) / r.height * 100); c.alt = '';
+        // The front page cuts them off at a line: the whole object comes out while it travels. An object with no place on the project page slides out and fades.
+        if (q) put(c, q, `translate(${r.left - q.x}px, ${r.top - q.y}px) scale(${r.width / q.w}, ${r.height / q.h})`); else { put(c, { x: r.left, y: r.top, w: r.width, h: r.height }, 'none'); go(c, way([{ transform: 'none', opacity: 1 }, { opacity: 0, offset: .5 }, { transform: 'translateX(-9vw)', opacity: 0 }])); }
+        go(c, way([{ clipPath: `inset(0 0 ${under}% 0)` }, { clipPath: `inset(0 0 ${q ? 0 : under}% 0)`, offset: back ? .7 : .3 }, { clipPath: `inset(0 0 ${q ? 0 : under}% 0)` }]));
+      });
     } else if (from.snap) {                               // the big 3D object: a picture of it as it stands now
       const o = from.snap(), q = place[place.length - 1], k = q.h / o.h, r = { x: q.x + q.w / 2 - o.cx * k, y: q.y - o.top * k, w: o.w * k, h: o.full * k };
       put(o.img, r, `translate(${o.x - r.x}px, ${o.y - r.y}px) scale(${1 / k})`);
@@ -540,8 +604,10 @@
       go(c, way([{ transform: 'none' }, { transform: `translate(${x - a.left}px, ${y - a.top}px) scale(${k})` }]));
       go(c, back ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 1, offset: .35 }, { opacity: 0 }], { duration: back ? 260 : 540, easing: 'linear' });
     }
-    const inset = (r) => `inset(${r.top - s.top}px ${s.right - r.right}px ${s.bottom - r.bottom}px ${r.left - s.left}px round ${r === t ? getComputedStyle($('.pk-ring', stage)).borderRadius : '6px'})`;
-    go(stage, way([{ clipPath: inset(cut), backgroundColor: tint }, { clipPath: inset(t), backgroundColor: p.show.tone?.tile || '#E6E6E4' }]));
+    const inset = (r) => `inset(${r.top - s.top}px ${s.right - r.right}px ${s.bottom - r.bottom}px ${r.left - s.left}px round ${r !== t ? '6px' : p.show.full ? '0px' : getComputedStyle($('.pk-ring', stage)).borderRadius})`;
+    const tile = p.show.tone?.tile || '#E6E6E4';
+    if (p.show.full && from.id === 'pair') go(stage, way([{ backgroundColor: 'transparent' }, { backgroundColor: tile, offset: .6 }, { backgroundColor: tile }]));      // one calm change of colour over the whole screen
+    else go(stage, way([{ clipPath: inset(cut), backgroundColor: tint }, { clipPath: inset(t), backgroundColor: tile }]));
     // Under the travelling picture the page's own picture comes in just before landing; then the travelling one goes.
     const card = sky.also, own = [$('.pk-still', stage), $('canvas', stage)];
     own.forEach((el) => go(el, back ? [{ opacity: getComputedStyle(el).opacity }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: el.localName === 'img' ? 1 : 0 }], back ? { duration: 160 } : { delay: card ? 480 : 640, duration: card ? 400 : 260, easing: 'ease-in-out' }));
@@ -565,6 +631,7 @@
     let land = null;
     state.landed = fly ? new Promise((r) => { land = r; }) : Promise.resolve();       // the 3D starts after the landing, so nothing stutters
     state.current = { p, ti };
+    caseEl.classList.remove('night');
     styleCase(p);
     renderCase(p, ti);
     if (first) {
@@ -577,7 +644,7 @@
       caseEl.classList.remove('leaving');
       if (!document.hidden) { caseEl.classList.add('entering'); if (fly) flight(fromEl, p, false).then(land); else morph(fromEl, $('.ch-media', caseBody), false); }
       setTimeout(() => caseEl.classList.remove('entering'), 1100);
-      $('#caseClose').focus({ preventScroll: true });
+      caseScroll.focus({ preventScroll: true });      // the page itself, so the arrow keys and space scroll it
     } else {
       state.source = null;
       caseScroll.scrollTo({ top: 0 });
@@ -705,7 +772,7 @@
       $$('.n[data-n]', e.target).forEach(countUp);
       const cmp = $('.cmp', e.target);
       if (cmp) sweep(cmp);
-    }), { root: caseScroll, rootMargin: '0px 0px -12% 0px' });   // a share of the screen, not of the block, so very tall blocks fade in too
+    }), { root: caseScroll, rootMargin: '0px 0px -2% 0px' });   // as soon as a block shows, so nobody scrolls into an empty screen
     $$('.blk', caseBody).forEach((b) => { if (!reduced && !document.hidden) b.classList.add('rv'); blockIO.observe(b); });
   }
   function countUp(el) {
@@ -766,8 +833,8 @@
 
     // The take-apart 3D pack. Without 3D, the picture and the list of parts stay.
     $$('.b-packs', root).forEach((pk) => {
-      const file = import(`./${pk.dataset.scene}.js?v=1228d`);
-      state.landed.then(() => file).then((m) => pk.isConnected && m.start(pk, JSON.parse(pk.dataset.cfg), reduced, caseScroll)).catch((err) => { console.error(err); pk.classList.add('flat'); });
+      const file = import(`./${pk.dataset.scene}.js?v=1231l`);
+      state.landed.then(() => { const now = state.current?.p; if (now?.show?.box && !reduced && pk.isConnected) seat(now); return file; }).then((m) => pk.isConnected && m.start(pk, JSON.parse(pk.dataset.cfg), reduced, caseScroll)).catch((err) => { console.error(err); pk.classList.add('flat'); });
     });
     // Pictures below the screen start loading well before they are reached.
     const early = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.loading = 'eager'; early.unobserve(e.target); } }), { root: caseScroll, rootMargin: '1400px 0px' });
@@ -785,7 +852,145 @@
       $('[data-size]', tb).addEventListener('input', (e) => { txt.style.fontSize = `${e.target.value}px`; });
     });
 
+    $$('.b-origin', root).forEach((o) => {
+      const A = $('.or-a', o), B = $('.or-b', o), rows = $$('button', o), marks = $$('.or-l g', o), all = $$('[data-k]', o);
+      // Where each line touches the lota and the bottle, and the thin rim drawn round the lota there (from right to left, across the front).
+      const lota = [[1007, 104], [884, 262], [1115, 602]], rim = [[105, 84], [224, 82], [2, 142]], bottle = [[111, 120], [122, 440], [3, 1000]];
+      const lines = () => {
+        const r = o.getBoundingClientRect(), a = A.getBoundingClientRect(), k = a.width / 1117, bh = B.offsetHeight, bk = bh / 1318, bx = B.offsetLeft, by = B.offsetTop;
+        if (!r.width) return;
+        marks.forEach((g, i) => {
+          const row = rows[i].getBoundingClientRect(), y = row.top + row.height / 2 - r.top, x = row.left - r.left - 14, word = $('span', rows[i]), range = document.createRange(); range.selectNodeContents(word);
+          const px = a.left - r.left + lota[i][0] * k, py = a.top - r.top + lota[i][1] * k, qx = bx + bottle[i][0] * bk, qy = by + bottle[i][1] * bk, end = range.getBoundingClientRect().right - r.left + 14, turn = Math.max(end + 8, row.right - r.left - 10);
+          const wide = (lota[i][0] - rim[i][0]) / 2 * k, set = (c, d) => $(c, g).setAttribute('d', d), dot = (c, X, Y) => { $(c, g).setAttribute('cx', X); $(c, g).setAttribute('cy', Y); };
+          set('.rim', `M${px} ${py}A${wide} ${rim[i][1] * k} 0 0 1 ${px - 2 * wide} ${py}`); set('.to', `M${px} ${py}L${x - 30} ${y}H${x}`); set('.then', `M${end} ${y}H${turn}L${qx} ${qy}`); dot('.at', px, py); dot('.end', qx, qy);
+        });
+      };
+      const show = (n) => { o.classList.toggle('on', n >= 0); all.forEach((e) => e.classList.toggle('hit', Number(e.dataset.k) === n)); rows.forEach((e, i) => e.setAttribute('aria-pressed', String(i === n))); };
+      let off = 0, tour = [], mine = false;
+      const hold = (n) => { mine = true; tour.forEach(clearTimeout); clearTimeout(off); show(n); }, leave = () => { clearTimeout(off); off = setTimeout(() => show(-1), 160); };
+      [...rows, ...$$('[data-k]', A)].forEach((e) => {
+        const n = Number(e.dataset.k);
+        e.addEventListener('pointerenter', (v) => { if (v.pointerType === 'mouse') hold(n); }); e.addEventListener('pointerleave', (v) => { if (v.pointerType === 'mouse') leave(); });
+        e.addEventListener('click', () => hold(n));
+      });
+      rows.forEach((e, n) => { e.addEventListener('focus', () => { if (e.matches(':focus-visible')) hold(n); }); e.addEventListener('blur', leave); });
+      new ResizeObserver(lines).observe(o); document.fonts?.ready.then(lines);
+      // The first time it is on screen the lines draw themselves and every part shows once, so people see that it reacts.
+      const seen = new IntersectionObserver((es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        seen.disconnect(); lines(); o.classList.add('drawn');
+        if (!reduced) tour = [0, 1, 2, -1].map((n, i) => setTimeout(() => { if (!mine) show(n); }, 900 + i * 1300));
+      }, { root: caseScroll, threshold: .55 });
+      seen.observe(o);
+    });
     $$('.strip', root).forEach(dragScroll);
+    $$('.b-hi', root).forEach((c) => {
+      const row = $('.strip', c), go = $$('[data-slide]', c), dots = $$('[data-to]', c), all = $$('.hi', row);
+      const wide = () => all[1].offsetLeft - all[0].offsetLeft, at = () => (row.scrollLeft > row.scrollWidth - row.clientWidth - 8 ? all.length - 1 : Math.round(row.scrollLeft / wide()));
+      const see = () => { const n = at(); go[0].disabled = row.scrollLeft < 8; go[1].disabled = n === all.length - 1; dots.forEach((d, k) => d.setAttribute('aria-current', String(k === n))); };
+      const to = (n) => row.scrollTo({ left: n * wide(), behavior: reduced ? 'auto' : 'smooth' });
+      go.forEach((b) => b.addEventListener('click', () => to(at() + Number(b.dataset.slide)))); dots.forEach((d) => d.addEventListener('click', () => to(Number(d.dataset.to))));
+      row.addEventListener('scroll', see, { passive: true }); new ResizeObserver(see).observe(row);
+    });
+    $$('.b-closer', root).forEach((c) => {
+      const pics = $$('.cl-pics img', c), items = $$('li', c), show = (n) => pics.forEach((x, k) => { x.classList.toggle('on', k === Number(n)); if (k === Number(n)) x.loading = 'eager'; });
+      items.forEach((li) => {
+        const dots = $$('.cl-dots button', li);
+        $('.cl-go', li).addEventListener('click', () => {
+          items.forEach((x) => { x.classList.toggle('on', x === li); $('.cl-go', x).setAttribute('aria-expanded', String(x === li)); });
+          show(dots.find((d) => d.getAttribute('aria-pressed') === 'true')?.dataset.pic ?? li.dataset.pic);
+        });
+        dots.forEach((d) => d.addEventListener('click', () => { dots.forEach((x) => x.setAttribute('aria-pressed', String(x === d))); show(d.dataset.pic); }));
+      });
+    });
+    $$('.ps-b', root).forEach(press);
+    $$('.b-reach', root).forEach(reach);
+    $$('.b-fit', root).forEach(fit);
+  }
+
+  const smooth = (t) => t * t * (3 - 2 * t);
+  // Runs `draw` from 0 to 1. The end state always comes, also in a hidden tab where frames stop.
+  function play(ms, draw, done) {
+    if (reduced || document.hidden) { draw(1); done?.(); return () => {}; }
+    let on = true; const t0 = performance.now();
+    const tick = (t) => { if (!on) return; const k = Math.min(1, Math.max(0, (t - t0) / ms)); draw(smooth(k)); if (k < 1) requestAnimationFrame(tick); else done?.(); };
+    requestAnimationFrame(tick);
+    return () => { on = false; };
+  }
+  function whenSeen(el, start) {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); start(); } }, { root: caseScroll, threshold: .45 });
+    io.observe(el);
+  }
+  /* Press the cap in the picture: it goes down and one spray comes out of the bottle beside it. It shows itself once when it comes into view. */
+  function press(btn) {
+    const frame = btn.closest('.frame'), cv = $('.ps-m', frame), g = cv.getContext('2d'), W = cv.width, H = cv.height, img = new Image(), OUT = 520, LAST = 2300;
+    const drops = Array.from({ length: 420 }, () => { const a = (Math.random() + Math.random() + Math.random() - 1.5) / 1.5 * .3; return { a, wait: Math.random() * OUT, far: W * (.35 + Math.random() * .95), size: .8 + Math.random() ** 4 * 3.6, life: 500 + Math.random() * 1100, light: .35 + Math.random() * .6 }; });
+    let t0 = 0, held = false, on = false, up = 0;
+    const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ready = () => { if (!img.src) img.src = cv.dataset.src; };
+    function draw(now) {
+      if (!cv.isConnected) return;
+      const t = now - t0; g.clearRect(0, 0, W, H);
+      if (t >= LAST) { on = false; return; }
+      const far = W * 1.5, front = far * (1 - (1 - Math.min(1, t / 620)) ** 2.2), back = t < OUT ? 0 : far * Math.min(1, (t - OUT) / 1500) ** 1.25, out = 1 - Math.max(0, (t - OUT) / (LAST - OUT)) ** 1.4;
+      if (img.complete && img.naturalWidth && !quiet) {
+        // the cloud: it opens from the nozzle, then leaves it and thins out
+        const big = 1 + .1 * t / LAST; g.save(); g.globalAlpha = Math.max(0, out); g.translate(0, NY * (1 - big) + 26 * (t / LAST) ** 2); g.drawImage(img, 0, 0, W * big, H * big); g.restore();
+        const m = g.createRadialGradient(0, NY, 0, 0, NY, far), q = (v) => Math.min(1, Math.max(0, v / far));
+        m.addColorStop(0, `rgb(0 0 0 / ${back > 0 ? 0 : 1})`); if (back > 0) { m.addColorStop(q(back * .55), 'rgb(0 0 0 / 0)'); m.addColorStop(q(Math.min(back * 1.3 + 60, front * .98)), '#000'); }
+        m.addColorStop(q(Math.max(front * .6, back * 1.3 + 61)), '#000'); m.addColorStop(q(Math.max(front, back * 1.3 + 62)), `rgb(0 0 0 / ${front >= far ? 1 : 0})`);
+        g.globalCompositeOperation = 'destination-in'; g.fillStyle = m; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
+        // the drops that fly
+        g.fillStyle = '#fff';
+        for (const d of drops) { const p = (t - d.wait) / d.life; if (p <= 0 || p >= 1) continue; const r = d.far * (1 - (1 - p) ** 2.6), x = Math.cos(d.a) * r, y = NY + Math.sin(d.a) * r + 70 * p * p; g.globalAlpha = d.light * (1 - p) ** .8 * Math.min(1, r / 60); g.beginPath(); g.arc(x, y, d.size, 0, 7); g.fill(); }
+        g.globalAlpha = 1;
+      } else if (img.complete && img.naturalWidth) { g.globalAlpha = Math.min(1, t / 200) * Math.min(1, (LAST - t) / 500); g.drawImage(img, 0, 0, W, H); g.globalAlpha = 1; }      // less motion: the mist only appears and goes
+      requestAnimationFrame(draw);
+    }
+    const NY = Number(cv.dataset.nozzle || 270);
+    const down = (mine) => { ready(); held = true; clearTimeout(up); frame.classList.add('down'); if (mine) frame.classList.add('pressed'); t0 = performance.now(); if (!on) { on = true; requestAnimationFrame(draw); } };
+    const lift = () => { if (!held) return; held = false; up = setTimeout(() => frame.classList.remove('down'), Math.max(0, 190 - (performance.now() - t0))); };
+    btn.addEventListener('pointerdown', (e) => { if (e.button) return; down(true); });
+    ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach((k) => btn.addEventListener(k, lift));
+    btn.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); down(true); } });
+    btn.addEventListener('keyup', lift);
+    btn.addEventListener('click', (e) => { if (!e.detail && !held) { down(true); lift(); } });
+    const io = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; ready(); if (!es.some((e) => e.intersectionRatio > .6)) return; io.disconnect(); if (!quiet) setTimeout(() => { if (btn.isConnected && !frame.classList.contains('pressed')) { down(false); setTimeout(lift, 420); } }, 700); }, { threshold: [0, .61] });
+    io.observe(frame);
+  }
+
+  // The X-ray hand is 555 units long in the drawing. The bottle rolls up beside it: after one turn the line is as long as the way around the bottle.
+  function reach(el) {
+    const cfg = JSON.parse(el.dataset.cfg), k = 555 / cfg.hand, X = 300, Y = 600, btns = $$('[data-k]', el), num = $('.rc-n span', el), say = $('.rc-t', el);
+    const o = $('.rc-o', el), ring = $('circle', o), tick = $('path', o), text = $('text', o), line = $('.rc-line', el), old = $('.rc-old', el);
+    let stop = () => {}, timer = 0;
+    const show = (n, still) => {
+      stop(); clearTimeout(timer);
+      const it = cfg.items[n], r = it.mm / 2 * k, all = Math.PI * it.mm;
+      btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === n)));
+      say.textContent = it.text; text.textContent = `${it.mm} mm`; ring.setAttribute('r', r); tick.setAttribute('d', `M${(r - 16).toFixed(1)} 0H${r.toFixed(1)}`);
+      old.setAttribute('y2', n ? Y - Math.PI * cfg.items[0].mm * k : Y);
+      const draw = (q) => { const s = q * all * k; o.setAttribute('transform', `translate(${X - r - 4} ${Y - s})`); tick.setAttribute('transform', `rotate(${q * 360})`); line.setAttribute('y2', Y - s); num.textContent = Math.round(q * all); };
+      draw(0); if (still) return;
+      stop = play(2400, draw, () => { if (!n && !el.dataset.used && !reduced && !document.hidden) timer = setTimeout(() => el.isConnected && show(1), 3200); });
+    };
+    btns.forEach((b) => b.addEventListener('click', () => { el.dataset.used = '1'; show(Number(b.dataset.k)); }));
+    show(0, true); whenSeen(el, () => { if (!el.dataset.used) show(0); });
+  }
+  function fit(el) {
+    const range = $('input', el), out = $('output', el), btns = $$('[data-mm]', el), hands = $$('[data-best]', el), end = Number(el.dataset.to);
+    let stop = () => {};
+    const draw = (mm) => {
+      range.value = mm; out.textContent = `${Math.round(mm)} mm`;
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.mm) === Math.round(mm))));
+      hands.forEach((h) => { const d = Math.round(mm - h.dataset.best); $('.ft-now', h).setAttribute('r', mm / 2); $('em', h).textContent = d ? `${Math.abs(d)} mm ${d > 0 ? 'too wide' : 'slimmer'}` : 'A perfect fit'; h.classList.toggle('off', d > 5); });
+    };
+    const move = (to, ms) => { stop(); const from = Number(range.value); stop = play(ms, (q) => draw(from + (to - from) * q)); };
+    range.addEventListener('input', () => { el.dataset.used = '1'; stop(); draw(Number(range.value)); });
+    btns.forEach((b) => b.addEventListener('click', () => { el.dataset.used = '1'; move(Number(b.dataset.mm), 900); }));
+    draw(end);
+    if (!reduced && !document.hidden) { draw(Number(el.dataset.from)); whenSeen(el, () => { if (!el.dataset.used) setTimeout(() => { if (!el.dataset.used) move(end, 2200); }, 700); }); }
   }
 
   window.addEventListener('popstate', () => {

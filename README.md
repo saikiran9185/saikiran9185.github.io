@@ -80,16 +80,35 @@ Use `src`, `w`, `h`, `alt` for a picture (`"fit": "contain"` shows it whole on `
 Add `show` to a project (see Salt & Pepper and Lota Spray). `scene` names the file that builds it:
 
 - `packs` (`assets/packs.js`): the title, all characters, the comic sides, both packs, then the pack comes apart.
-- `bottle` (`assets/bottle.js`): the bottle beside a lota, the neck, the spray, the head opening piece by piece, then everything apart.
+- `bottle` (`assets/bottle.js`): the bottle between the two words of its title, the neck, the spray, then the head bursts open and every piece carries its label. The words and the bottle change sides. The page is light, then black from the spray on (`"dark": true` on a step or part gives it light words).
 
-`assets/scroll3d.js` does the scrolling for both. Scrolling on the picture goes one small step at a time (one face, one press, one piece)
-and waits at each. Scrolling on the words or the page colour goes to the next part. On a phone, one swipe is one step.
-Clicking the lota and bottle at the top (`site.hero.open` names the project), the big turning bottle, or a card moves that picture to its place on
+`assets/scroll3d.js` does the scrolling for both. A scene marked `free` (Lota Spray) follows the scroll without ever waiting.
+With `"full": true` in `show` (and in the scene) there is no tile: the object fills the screen and the page colour changes with the scroll. With `"beside": true` as well, the title stands left and right of the object and the words stand beside it.
+On Lota Spray the ring rides down the whole bottle while the bottle moves up: `marks` in `show` hold the rings (`mm`, `side`, and `along`: the word under the size, and from which part of the ride). A scene can name `swap: [from, to]`: the old object leaves upwards, the page changes colour, and only the new object comes in from the left. A step with `"side": "r"` puts its words on the right.
+The cap is polished gold (`assets/gold.js`, shared with the front page). It reflects its own small room of light and dark panels: move those to change the stripes.
+In Salt & Pepper, scrolling on the picture goes one small step at a time (one face) and waits at each. Scrolling on the words or the page colour goes to the next part. On a phone, one swipe is one step.
+Clicking the bottle at the top (`site.hero.open` names the project), the big turning bottle, or a card moves that picture to its place on
 the project page while the tile grows around it. Going back plays it the other way. `box` says where the objects stand in the still picture:
-`desk` and `phone` are the space the scene shows, `x y w h` the still's place in that space, `objects` each object inside the still (0 to 1).
+`desk` and `phone` are the space the scene shows, `x y w h` the still's place in that space, `objects` each object inside the still (0 to 1). `phoneY` is `y` on a phone, if it differs.
 If the first view of a scene changes, make a new still and measure `box` again.
-`tone` sets the tile colour, `steps` are the words, `parts` are the labels, and `"live": true` marks the step that names the current face or piece.
+`tone` sets the tile colour, `steps` are the words, `parts` are the labels, and `"live": true` marks the step that names the current face.
 With "reduce motion" on, it shows one picture and the words.
+
+### A product page
+`"look": "product"` on a project runs its story down the page in full-width bands of white and light grey (Lota Spray). Each block says its band: `"band": "white"`, `"grey"` or `"shot"` (one picture, edge to edge). Blocks that follow each other with the same band share it.
+Greys: `show.tone.tile` is the ground behind the 3D bottle; `.band.white` and `.band.grey` in `site.css` are the two section greys, `--card` is the darker grey of the cards and `--chip` the light one of the small buttons.
+
+**Heading rule:** a main heading is one line across the page with its words beside it on the right, and heading plus picture fit on one screen. Headings are black and turn gold under the mouse; on black they are gold.
+
+Blocks made for it:
+- `split`: a heading on one line and its words on the right.
+- `highlights`: big pictures in a row that slides sideways. `closer`: a list of names that change the picture, with colour dots.
+- `row`: pictures side by side (`cols`, and `phone`: columns on a phone, 0 = swipe). `full`: one picture edge to edge.
+- `press` on an `image`: a button inside the picture. `hit` is the area to press, `down` the pressed part of the picture, `mist` the spray that comes out (`x`, `y`, `w`, `h` in pixels of the picture).
+- `reach`: the X-ray hand, with one turn of the bottle drawn along it. `fit`: four hands at one scale with the bottle in every palm and a slider. A line runs through every joint and steps up from hand to hand; the joints are pixel rows of `xray.webp`, listed in `site.js`.
+- `image` takes an optional `note` (`text`, `from`, `at`): one word with a thin line to a spot in the picture, in the picture's own pixels. `tally` items take a `pic`.
+- A heading inside a band gets the same space above it as a new band. Items in a row have equal gaps and the last one ends on the right margin.
+- `origin`: one very big object cut off by the left and bottom edges, heading and words on the right (the lota). A thin line runs from each row to its part; hovering a row shows that part and what it `became`. `big`: large numbers. `go`: buttons.
 
 `text` takes `"big": true` for story headings, and pictures always fill the page width.
 
@@ -123,7 +142,7 @@ In `content/site.json`:
   photo sets follow each other separately.
 - `stage`: the 3D bottle that turns as you scroll. `model` is a .glb file with one mesh for each part.
 
-- `site.hero`: the two objects beside the headline, `back` (the lota) and `front` (the bottle).
+- `site.hero`: the object beside the headline (`front`). Add `back` to stand a second one behind it. Both stand big on the right and are cut off exactly at the Projects line (`.pair` in `site.css`, sizes as shares of `--u`; `--sill` is measured by `site.js`). The soft shadow on the back object is part of its picture, so remake `front-lota.webp` if the sizes change.
 
 Files: `magazine/reader.js` is the 3D magazine, `assets/stage.js` the bottle, `assets/vendor/three.bundle.js` is
 three.js 0.188 (MIT). To rebuild it, bundle `three.entry.js` with esbuild. `magazine/sample/` is the source of the first
