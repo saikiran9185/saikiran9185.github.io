@@ -219,7 +219,15 @@
   // The two objects beside the headline: where the idea came from, and what it became.
   function buildPair() {
     const h = DATA.site.hero;
-    if (h) $('#pair').innerHTML = `<img src="${esc(h.back)}" alt=""><img src="${esc(h.front)}" alt="${esc(h.alt)}">`;
+    const el = $('#pair');
+    el.hidden = !h;
+    if (!h) return;
+    el.innerHTML = `<img src="${esc(h.back)}" alt=""><img src="${esc(h.front)}" alt="${esc(h.alt)}">`;
+    const p = byId[h.open];
+    if (!p) return;
+    el.href = `#${h.open}`;
+    el.insertAdjacentHTML('beforeend', `<span class="pair-go">See ${esc(p.title)}</span>`);
+    el.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openCase(h.open, 0, el); });
   }
 
   function buildStage() {
@@ -230,12 +238,14 @@
     el.innerHTML = `<div class="st-pin">${s.steps.map((x, i) => `<div class="st-step st-${i + 1}"><h2>${i ? esc(x.title) : x.title.split(' ').map((w) => `<span>${esc(w)}</span>`).join(' ')}</h2>${x.text ? `<p>${esc(x.text)}</p>` : ''}`
       + `${x.links ? `<p class="st-go">${x.links.map((l) => `<a href="${esc(l.url)}"${l.url.startsWith('#') ? ` data-open="${esc(l.url.slice(1))}"` : ''}>${esc(l.label)}</a>`).join('')}</p>` : ''}</div>`).join('')}`
       + `<img class="st-still" src="${esc(s.still)}" alt="${esc(s.alt)}"><canvas tabindex="0" role="img" aria-label="${esc(s.alt)}. Drag sideways or use the arrow keys to turn it."></canvas>`
-      + `<div class="st-tags" aria-hidden="true">${s.parts.map((x) => `<span class="st-tag" data-part="${esc(x.id)}">${esc(x.label)}</span>`).join('')}</div></div>`;
-    el.addEventListener('click', (e) => { const a = e.target.closest('[data-open]'); if (a && byId[a.dataset.open]) { e.preventDefault(); openCase(a.dataset.open, 0); } });
+      + `<div class="st-tags" aria-hidden="true">${s.parts.map((x) => `<span class="st-tag" data-part="${esc(x.id)}">${esc(x.label)}</span>`).join('')}</div>`
+      + `<a class="st-open" href="#${esc(s.id)}" data-open="${esc(s.id)}">See the project</a></div>`;
+    el.addEventListener('click', (e) => { const a = e.target.closest('[data-open]'); if (a && byId[a.dataset.open]) { e.preventDefault(); openCase(a.dataset.open, 0, el); } });
+    el.addEventListener('pick', () => openCase(s.id, 0, el));       // a click on the object itself (assets/stage.js)
     // Without 3D, or when the visitor asks for less motion, the steps stay as a plain list with the picture.
     if (reduced) return;
     el.classList.add('live');
-    import('./stage.js').then((m) => m.start(el, s)).catch((err) => { el.classList.remove('live'); console.error(err); });
+    import('./stage.js?v=1228d').then((m) => m.start(el, s)).catch((err) => { el.classList.remove('live'); console.error(err); });
   }
   new IntersectionObserver((es) => $('#top').classList.toggle('stuck', !es[0].isIntersecting)).observe($('.mast'));
 
@@ -499,10 +509,61 @@
     return anim.finished.catch(() => {}).then(() => { if (!reverse) from.style.visibility = ''; });
   }
 
+  /* A project that opens in 3D. The clicked object travels to its place on the project page, and the tile grows around it.
+     Closing at the top of the page plays it the other way. `show.box` in content/site.json says where the objects stand. */
+  function seat(p) {                                    // puts the still picture exactly where the 3D will draw it, and returns the places
+    const stage = $('.pk-stage', caseBody), b = p.show.box, narrow = stage.clientWidth < 760, words = $('.pk-1', caseBody);
+    if (narrow) stage.style.setProperty('--t', `${words.offsetTop + words.offsetHeight + 18}px`);
+    const s = stage.getBoundingClientRect(), t = $('.pk-ring', stage).getBoundingClientRect(), [hi, wi] = narrow ? b.phone : b.desk, u = Math.min(t.height / hi, t.width / wi);
+    const w = b.w * u, h = b.h * u, x = t.left + t.width / 2 + b.x * u - w / 2, y = t.top + t.height / 2 + b.y * u - h / 2;
+    for (const [k, v] of [['x', x + w / 2 - s.left], ['y', y + h / 2 - s.top], ['h', h]]) stage.style.setProperty(`--s${k}`, `${v}px`);
+    return { stage, s, t, still: { x, y, w, h } };
+  }
+  function flight(from, p, back) {
+    const { stage, s, t, still } = seat(p), a = from.getBoundingClientRect(), ms = back ? 620 : 880, way = (x) => (back ? [...x].reverse() : x), all = [];
+    const go = (el, keys, o = {}) => { const m = el.animate(keys, { duration: ms, easing: 'cubic-bezier(.5, 0, .1, 1)', fill: 'both', ...o }); all.push(m); return m; };
+    const sky = document.createElement('div'), place = p.show.box.objects.map(([x0, y0, x1, y1]) => ({ x: still.x + x0 * still.w, y: still.y + y0 * still.h, w: (x1 - x0) * still.w, h: (y1 - y0) * still.h }));
+    sky.className = 'fly'; caseEl.append(sky);
+    const put = (el, r, move) => { Object.assign(el.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px`, height: `${r.h}px` }); sky.append(el); go(el, way([{ transform: move }, { transform: 'none' }])); };
+    let cut = a, tint = 'transparent', hide = [from];
+    if (from.id === 'pair') {                             // two pictures, each to its own place
+      hide = $$('img, .pair-go', from);
+      $$('img', from).forEach((img, i) => { const r = img.getBoundingClientRect(), q = place[i], c = img.cloneNode(); c.alt = ''; put(c, q, `translate(${r.left - q.x}px, ${r.top - q.y}px) scale(${r.width / q.w}, ${r.height / q.h})`); });
+    } else if (from.snap) {                               // the big 3D object: a picture of it as it stands now
+      const o = from.snap(), q = place[place.length - 1], k = q.h / o.h, r = { x: q.x + q.w / 2 - o.cx * k, y: q.y - o.top * k, w: o.w * k, h: o.full * k };
+      put(o.img, r, `translate(${o.x - r.x}px, ${o.y - r.y}px) scale(${1 / k})`);
+      hide = [$('canvas', from)]; cut = $('.st-pin', from).getBoundingClientRect(); tint = DATA.stage.bg;
+    } else {                                              // a card: its photo opens into the tile
+      const c = from.cloneNode(true), k = Math.max(t.width / a.width, t.height / a.height), w = a.width * k, h = a.height * k, x = t.left + (t.width - w) / 2, y = t.top + (t.height - h) / 2;
+      c.style.cssText = `position:absolute;inset:auto;left:${a.left - s.left}px;top:${a.top - s.top}px;width:${a.width}px;height:${a.height}px;transform-origin:0 0;z-index:1`;
+      stage.append(c); sky.also = c; tint = getComputedStyle(from).backgroundColor;
+      go(c, way([{ transform: 'none' }, { transform: `translate(${x - a.left}px, ${y - a.top}px) scale(${k})` }]));
+      go(c, back ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 1, offset: .35 }, { opacity: 0 }], { duration: back ? 260 : 540, easing: 'linear' });
+    }
+    const inset = (r) => `inset(${r.top - s.top}px ${s.right - r.right}px ${s.bottom - r.bottom}px ${r.left - s.left}px round ${r === t ? getComputedStyle($('.pk-ring', stage)).borderRadius : '6px'})`;
+    go(stage, way([{ clipPath: inset(cut), backgroundColor: tint }, { clipPath: inset(t), backgroundColor: p.show.tone?.tile || '#E6E6E4' }]));
+    // Under the travelling picture the page's own picture comes in just before landing; then the travelling one goes.
+    const card = sky.also, own = [$('.pk-still', stage), $('canvas', stage)];
+    own.forEach((el) => go(el, back ? [{ opacity: getComputedStyle(el).opacity }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: el.localName === 'img' ? 1 : 0 }], back ? { duration: 160 } : { delay: card ? 480 : 640, duration: card ? 400 : 260, easing: 'ease-in-out' }));
+    if (back) go(sky, [{ opacity: 0 }, { opacity: 1 }], { duration: 120 }); else go(sky, [{ opacity: 1 }, { opacity: 0 }], { delay: 900, duration: 300, easing: 'ease-in-out' });
+    hide.forEach((el) => { el.style.visibility = 'hidden'; });
+    caseEl.classList.add('flying');
+    // Timers, not animation events: a hidden tab stops those.
+    return new Promise((done) => {
+      const end = () => { clearTimeout(timer); state.endFlight = null; all.forEach((m) => m.cancel()); sky.remove(); card?.remove(); hide.forEach((el) => { el.style.visibility = ''; }); caseEl.classList.remove('flying'); done(); };
+      const timer = setTimeout(end, back ? ms : 1210);
+      state.endFlight = end;
+    });
+  }
+  caseEl.addEventListener('wheel', (e) => { if (caseEl.classList.contains('flying')) e.preventDefault(); }, { passive: false });
+
   function openCase(id, ti = 0, fromEl = null, fromHistory = false) {
     const p = byId[id];
     if (!p) return;
-    const first = caseEl.hidden;
+    state.endFlight?.();
+    const first = caseEl.hidden, fly = first && fromEl && p.show?.box && !reduced && !document.hidden;
+    let land = null;
+    state.landed = fly ? new Promise((r) => { land = r; }) : Promise.resolve();       // the 3D starts after the landing, so nothing stutters
     state.current = { p, ti };
     styleCase(p);
     renderCase(p, ti);
@@ -511,9 +572,10 @@
       state.source = fromEl;
       caseEl.hidden = false;
       document.documentElement.classList.add('locked');
+      pageWidth();
       caseScroll.scrollTop = 0;
       caseEl.classList.remove('leaving');
-      if (!document.hidden) { caseEl.classList.add('entering'); morph(fromEl, $('.ch-media', caseBody), false); }
+      if (!document.hidden) { caseEl.classList.add('entering'); if (fly) flight(fromEl, p, false).then(land); else morph(fromEl, $('.ch-media', caseBody), false); }
       setTimeout(() => caseEl.classList.remove('entering'), 1100);
       $('#caseClose').focus({ preventScroll: true });
     } else {
@@ -543,6 +605,7 @@
 
   function closeCase(fromHistory = false) {
     if (caseEl.hidden || caseEl.classList.contains('leaving')) return;
+    state.endFlight?.();
     const target = findSource();
     const hero = $('.ch-media', caseBody);
     const heroOnScreen = hero && hero.getBoundingClientRect().bottom > 60;
@@ -562,7 +625,9 @@
       state.pushed = false;
       state.lastFocus?.focus?.({ preventScroll: true });
     };
-    if (target && heroOnScreen && !reduced && !document.hidden) morph(target, hero, true).then(done);
+    const calm = reduced || document.hidden;
+    if (target && state.current.p.show?.box && caseScroll.scrollTop < 60 && !calm) flight(target, state.current.p, true).then(done);
+    else if (target && heroOnScreen && !calm) morph(target, hero, true).then(done);
     else setTimeout(done, reduced ? 0 : 380);
   }
 
@@ -571,7 +636,8 @@
   }
 
   // Full-width bands use the scroller's real width, so a visible scrollbar can't push them off centre.
-  new ResizeObserver(() => caseEl.style.setProperty('--page-w', `${caseScroll.clientWidth}px`)).observe(caseScroll);
+  const pageWidth = () => { if (caseScroll.clientWidth) caseEl.style.setProperty('--page-w', `${caseScroll.clientWidth}px`); };
+  new ResizeObserver(pageWidth).observe(caseScroll);
 
   /* Scrolling past the end goes on into the next project.
      The "Next project" block stays put while its picture grows to fill the screen; then that project opens. */
@@ -700,7 +766,8 @@
 
     // The take-apart 3D pack. Without 3D, the picture and the list of parts stay.
     $$('.b-packs', root).forEach((pk) => {
-      import(`./${pk.dataset.scene}.js?v=1228c`).then((m) => m.start(pk, JSON.parse(pk.dataset.cfg), reduced, caseScroll)).catch((err) => { console.error(err); pk.classList.add('flat'); });
+      const file = import(`./${pk.dataset.scene}.js?v=1228d`);
+      state.landed.then(() => file).then((m) => pk.isConnected && m.start(pk, JSON.parse(pk.dataset.cfg), reduced, caseScroll)).catch((err) => { console.error(err); pk.classList.add('flat'); });
     });
     // Pictures below the screen start loading well before they are reached.
     const early = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.loading = 'eager'; early.unobserve(e.target); } }), { root: caseScroll, rootMargin: '1400px 0px' });
@@ -927,6 +994,7 @@
       buildChips();
       buildPair();
       buildStage();
+      projects.forEach((p) => { if (p.show?.box) new Image().src = p.show.still; });
       buildCovers();
       buildTools();
       buildWall();

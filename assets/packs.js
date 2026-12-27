@@ -2,7 +2,7 @@
    One .glb pack (a mesh per part) is shown twice: pack A changes its print through every character, pack B is the other flavour.
    Five parts: hero, all the characters, the comic sides, both packs, then pack A comes apart. */
 import { Group, CanvasTexture, TextureLoader, Box3, SRGBColorSpace, GLTFLoader } from './vendor/three.bundle.js';
-import { run, clamp, span, mix, move, value, over, softDisc } from './scroll3d.js?v=1228c';
+import { run, clamp, span, mix, move, value, over, softDisc } from './scroll3d.js?v=1228d';
 
 const SIX = 1.1, TURN = SIX + .9, BOTH = TURN + .9, APART = BOTH + .75;
 const FACE = 800, SIDE = 700;      // how long a new face and a new side take (ms)

@@ -12,7 +12,7 @@ const span = (p, a, b) => ease(clamp((p - a) / (b - a)));
 export async function start(el, cfg) {
   const canvas = el.querySelector('canvas');
   const steps = [...el.querySelectorAll('.st-step')];
-  const tags = [...el.querySelectorAll('.st-tag')];
+  const tags = [...el.querySelectorAll('.st-tag')], openLink = el.querySelector('.st-open');
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.toneMapping = NeutralToneMapping;
   renderer.outputColorSpace = SRGBColorSpace;
@@ -104,6 +104,7 @@ export async function start(el, cfg) {
     renderer.render(scene, camera);
 
     const at = [1 - span(p, .14, .22), span(p, .26, .34) * (1 - span(p, .44, .5)), span(p, .56, .64) * (1 - span(p, .8, .86)), span(p, .92, .98)];
+    if (openLink) { openLink.style.opacity = 1 - at[3]; openLink.style.visibility = at[3] > .98 ? 'hidden' : 'visible'; }
     steps.forEach((s, i) => { const o = at[i] ?? 0; s.style.opacity = o; s.style.visibility = o < .02 ? 'hidden' : 'visible'; s.style.setProperty('--in', 1 - o); });
     const lab = span(p, .62, .69) * (1 - span(p, .8, .85));
     tags.forEach((t) => {
@@ -114,6 +115,17 @@ export async function start(el, cfg) {
       t.style.opacity = lab; t.style.visibility = lab < .02 ? 'hidden' : 'visible';
     });
   }
+  // A picture of the whole object as it stands now, also the part outside the screen. Used when a click opens the project (assets/site.js).
+  el.snap = () => {
+    draw();
+    const spot = (y) => (1 - v.set(0, y, 0).project(camera).y) / 2 * H, topY = Math.max(...Object.values(part).map((m) => m.userData.box.max.y + m.position.y));
+    const top = spot(topY), low = spot(whole.min.y + (part.bottle?.position.y || 0)), cx = (v.x + 1) / 2 * W, y0 = Math.min(0, Math.floor(top - 30)), y1 = Math.max(H, Math.ceil(low + 40)), r = canvas.getBoundingClientRect();
+    const img = document.createElement('canvas'), tall = y1 - y0;
+    shadow.visible = false; camera.setViewOffset(W, H, 0, y0, W, tall); renderer.setSize(W, tall, false); renderer.render(scene, camera);
+    img.width = canvas.width; img.height = canvas.height; img.getContext('2d').drawImage(canvas, 0, 0);
+    shadow.visible = true; camera.clearViewOffset(); renderer.setSize(W, H, false); draw();
+    return { img, x: r.left, y: r.top + y0, w: W, full: tall, cx, top: top - y0, h: low - top };
+  };
   function tick() {
     now += (want - now) * .14;
     if (!drag) { turn += vel; vel *= .94; }
@@ -130,10 +142,11 @@ export async function start(el, cfg) {
   new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; if (seen) { readScroll(); wake(); } }).observe(el);
   new ResizeObserver(() => { size(); readScroll(); now = want; draw(); }).observe(canvas);
 
-  canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX }; vel = 0; canvas.setPointerCapture(e.pointerId); el.classList.add('held'); wake(); });
-  canvas.addEventListener('pointermove', (e) => { if (!drag) return; const d = (e.clientX - drag.x) * .009; drag.x = e.clientX; turn += d; vel = d * .6; });
+  canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, from: e.clientX, y: e.clientY, far: 0 }; vel = 0; canvas.setPointerCapture(e.pointerId); wake(); });
+  canvas.addEventListener('pointermove', (e) => { if (!drag) return; const d = (e.clientX - drag.x) * .009; drag.x = e.clientX; drag.far = Math.max(drag.far, Math.hypot(e.clientX - drag.from, e.clientY - drag.y)); if (drag.far > 6) el.classList.add('held'); turn += d; vel = d * .6; });
   const drop = () => { drag = null; el.classList.remove('held'); wake(); };
-  canvas.addEventListener('pointerup', drop); canvas.addEventListener('pointercancel', drop);
+  canvas.addEventListener('pointerup', (e) => { const tap = drag && drag.far <= 6 && e.button === 0; drop(); if (tap) el.dispatchEvent(new CustomEvent('pick')); });      // a click opens the project, a drag turns the object
+  canvas.addEventListener('pointercancel', drop);
   canvas.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); vel = e.key === 'ArrowLeft' ? -.05 : .05; wake(); } });
 
   size(); readScroll(); now = want; draw();

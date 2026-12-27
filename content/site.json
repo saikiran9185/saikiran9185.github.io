@@ -71,6 +71,7 @@
     "hero": {
       "back": "media/lota-spray/lota-soft.webp",
       "front": "media/lota-spray/bottle.webp",
+      "open": "lota-spray",
       "alt": "A brass lota, and in front of it Lota Spray, the white hair-oil bottle that started from it"
     }
   },
@@ -465,6 +466,15 @@
         "scene": "bottle",
         "model": "media/lota-spray/spray.glb",
         "still": "media/lota-spray/show-still.webp",
+        "box": {
+          "desk": [7.4, 7],
+          "phone": [7.2, 6.6],
+          "x": -0.4546,
+          "y": 0.1221,
+          "w": 5.939,
+          "h": 5.626,
+          "objects": [[0.0926, 0.4122, 0.5811, 0.9511], [0.6316, 0, 0.9695, 0.9756]]
+        },
         "alt": "Lota Spray, a white hair-oil bottle with a slanted spray head, beside a brass lota",
         "tone": {
           "tile": "#D69A45",
@@ -2026,6 +2036,15 @@
         "scene": "packs",
         "model": "media/salt-pepper/anatomy.glb",
         "still": "media/salt-pepper/show-still.webp",
+        "box": {
+          "desk": [8, 7.3],
+          "phone": [7.7, 7],
+          "x": -0.3737,
+          "y": 0.1959,
+          "w": 6.6858,
+          "h": 6.1127,
+          "objects": [[0.13, 0, 0.98, 0.98]]
+        },
         "alt": "The Salt in white and The Pepper in black, two cartons side by side",
         "crop": [
           0.1546152,

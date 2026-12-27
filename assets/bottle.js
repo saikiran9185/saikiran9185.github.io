@@ -4,7 +4,7 @@
 import {
   Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, BufferGeometry, BufferAttribute, Box3, DoubleSide, GLTFLoader,
 } from './vendor/three.bundle.js';
-import { run, clamp, ease, span, mix, move, part01, value, over, softDisc } from './scroll3d.js?v=1228c';
+import { run, clamp, ease, span, mix, move, part01, value, over, softDisc } from './scroll3d.js?v=1228d';
 
 const NECK = 1.05, PRESS = NECK + .9, OPEN = PRESS + .9, ALL = OPEN + .85;
 const SPRAY = 1000, TAKE = 800, MIST = 1700, PRESSES = 3;      // how long one press, one piece and the mist take (ms)

@@ -84,6 +84,10 @@ Add `show` to a project (see Salt & Pepper and Lota Spray). `scene` names the fi
 
 `assets/scroll3d.js` does the scrolling for both. Scrolling on the picture goes one small step at a time (one face, one press, one piece)
 and waits at each. Scrolling on the words or the page colour goes to the next part. On a phone, one swipe is one step.
+Clicking the lota and bottle at the top (`site.hero.open` names the project), the big turning bottle, or a card moves that picture to its place on
+the project page while the tile grows around it. Going back plays it the other way. `box` says where the objects stand in the still picture:
+`desk` and `phone` are the space the scene shows, `x y w h` the still's place in that space, `objects` each object inside the still (0 to 1).
+If the first view of a scene changes, make a new still and measure `box` again.
 `tone` sets the tile colour, `steps` are the words, `parts` are the labels, and `"live": true` marks the step that names the current face or piece.
 With "reduce motion" on, it shows one picture and the words.
 
