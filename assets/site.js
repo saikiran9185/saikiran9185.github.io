@@ -586,7 +586,7 @@
       $$('.n[data-n]', e.target).forEach(countUp);
       const cmp = $('.cmp', e.target);
       if (cmp) sweep(cmp);
-    }), { root: caseScroll, threshold: 0.12 });
+    }), { root: caseScroll, rootMargin: '0px 0px -12% 0px' });   // a share of the screen, not of the block, so very tall blocks fade in too
     $$('.blk', caseBody).forEach((b) => { if (!reduced && !document.hidden) b.classList.add('rv'); blockIO.observe(b); });
   }
   function countUp(el) {
