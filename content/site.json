@@ -218,7 +218,7 @@
       "photo": "media/salt-pepper/sealed.jpg",
       "pos": "38% 50%",
       "bg": "#BFC0BD",
-      "v": 1798345056
+      "v": 1798346252
     },
     {
       "id": "synesthesia",
@@ -464,7 +464,8 @@
       "cover": {
         "src": "media/lota-spray/bottle.webp",
         "bg": "#D69A45",
-        "fg": "#121315"
+        "fg": "#121315",
+        "pair": "media/lota-spray/lota.webp"
       },
       "tiles": [
         {
@@ -487,11 +488,152 @@
         {
           "type": "text",
           "title": "With oily hands, 10 of 11 people slipped",
-          "body": "I started with the 300 ml Parachute bottle that many Indian homes use. I measured 12 hands, asked people to hold the bottle with oil on their palm, and had them rate six tube sizes.",
+          "body": "I started with the 300 ml Parachute bottle that many Indian homes use. I measured 12 hands, asked people to hold a hair-oil bottle with oil on their palm, and had them rate six tube sizes.",
           "big": true
         },
         {
+          "type": "tally",
+          "title": "What goes wrong today",
+          "items": [
+            {
+              "n": 10,
+              "of": 11,
+              "label": "slipped with an oily palm"
+            },
+            {
+              "n": 5,
+              "of": 12,
+              "label": "got too much oil in one pour"
+            },
+            {
+              "n": 4,
+              "of": 12,
+              "label": "saw oil run down the outside"
+            },
+            {
+              "n": 5,
+              "of": 5,
+              "label": "throw the empty bottle away"
+            }
+          ]
+        },
+        {
+          "type": "heat",
+          "title": "The grip test",
+          "body": "Twelve people held six tubes and rated each one for comfort. One square is one person. 45 mm won, and bigger hands liked bigger tubes. 55 mm came last, and the bottle today is even wider.",
+          "from": "Smallest hand",
+          "to": "Largest hand",
+          "low": "1, not comfortable",
+          "high": "5, very comfortable",
+          "rows": [
+            {
+              "label": "30 mm",
+              "n": [
+                5,
+                5,
+                4,
+                3,
+                1,
+                3,
+                5,
+                3,
+                2,
+                3,
+                3,
+                1
+              ]
+            },
+            {
+              "label": "35 mm",
+              "n": [
+                4,
+                5,
+                4,
+                4,
+                1,
+                4,
+                5,
+                4,
+                3,
+                3,
+                3,
+                1
+              ]
+            },
+            {
+              "label": "40 mm",
+              "n": [
+                3,
+                5,
+                5,
+                4,
+                4,
+                5,
+                4,
+                4,
+                4,
+                4,
+                4,
+                2
+              ]
+            },
+            {
+              "label": "45 mm",
+              "n": [
+                2,
+                4,
+                5,
+                4,
+                4,
+                5,
+                4,
+                5,
+                5,
+                5,
+                5,
+                3
+              ],
+              "hot": true
+            },
+            {
+              "label": "50 mm",
+              "n": [
+                2,
+                3,
+                5,
+                3,
+                3,
+                3,
+                4,
+                5,
+                4,
+                5,
+                5,
+                5
+              ]
+            },
+            {
+              "label": "55 mm",
+              "n": [
+                1,
+                2,
+                4,
+                1,
+                1,
+                1,
+                3,
+                3,
+                4,
+                3,
+                5,
+                4
+              ]
+            }
+          ]
+        },
+        {
           "type": "grid",
+          "tall": true,
           "items": [
             {
               "src": "media/lota-spray/test-1.jpg",
@@ -509,44 +651,49 @@
               "caption": "Grip test"
             }
           ],
-          "caption": "The grip test."
+          "caption": "Measuring a hand, holding a tube, and the test itself."
         },
         {
-          "type": "bars",
+          "type": "rings",
+          "title": "Then why is the neck 34 mm?",
+          "body": "My 12 testers were men, and they liked 45 mm best. A hand grips best at about a fifth of its length, so small women need about 30 mm. At 34 mm, every one of these hands can close around the neck.",
           "items": [
             {
-              "label": "30 mm",
-              "n": 3.17
+              "d": 29.6,
+              "label": "Small woman"
             },
             {
-              "label": "35 mm",
-              "n": 3.42
+              "d": 33.1,
+              "label": "Average woman"
             },
             {
-              "label": "40 mm",
-              "n": 4
-            },
-            {
-              "label": "45 mm",
-              "n": 4.25,
+              "d": 34,
+              "label": "Lota Spray neck",
               "hot": true
             },
             {
-              "label": "50 mm",
-              "n": 3.92
+              "d": 35.5,
+              "label": "Average man"
             },
             {
-              "label": "55 mm",
-              "n": 2.67
+              "d": 39.4,
+              "label": "Large man"
+            },
+            {
+              "d": 56,
+              "label": "Parachute today"
             }
           ],
-          "caption": "Comfort rating by tube size, from 1 to 5. Twelve people. The bottle today grips like a 56 mm tube."
+          "caption": "Best grip for each hand, drawn at one scale. Hand sizes from published Indian data, grip rule from Kong and Lowe, 2005."
         },
         {
-          "type": "text",
-          "title": "Then why is the neck 34 mm?",
-          "body": "My 12 testers were men, and they liked 45 mm best. Published hand data gives about 30 mm for small women and 39 mm for large men. At 34 mm, all of them can close a hand around the neck.",
-          "big": true
+          "type": "voices",
+          "title": "What people asked for",
+          "items": [
+            "I would put a spray nozzle on it and an amount limiter.",
+            "The cap should open even if one’s nails are short.",
+            "Make the surface resistant to oiliness."
+          ]
         },
         {
           "type": "text",
@@ -555,36 +702,226 @@
           "big": true
         },
         {
-          "type": "grid",
+          "type": "lineup",
+          "height": 0.4,
           "items": [
             {
               "src": "media/lota-spray/lota.webp",
-              "span": 2,
-              "caption": "Brass lota, 3D model",
-              "fit": "contain",
-              "bg": "#1C1D20"
+              "w": 1146,
+              "h": 1076,
+              "name": "Brass lota",
+              "tall": 62,
+              "note": "Lip, neck and belly. You carry it by the neck."
             },
             {
-              "src": "media/lota-spray/sketch-body.jpg",
-              "span": 2,
-              "caption": "Sketch 10, the body"
-            },
-            {
-              "src": "media/lota-spray/sketch-cap.jpg",
-              "span": 2,
-              "caption": "Sketch of the slanted cap"
+              "src": "media/lota-spray/final-front.webp",
+              "w": 870,
+              "h": 2264,
+              "name": "Lota Spray",
+              "tall": 100,
+              "hot": true,
+              "note": "Spray head, grip and oil. You hold it by the neck too."
             }
-          ],
-          "caption": "The lota, and the two sketches that set the shape."
+          ]
+        },
+        {
+          "type": "wall",
+          "title": "Eleven pages of sketches",
+          "body": "I drew every way to hold, press and spray. Sketch 10 became the bottle.",
+          "bg": "#FFFFFF",
+          "fg": "#1C1C1C",
+          "items": [
+            {
+              "src": "media/lota-spray/sk-shelf.webp",
+              "w": 2800,
+              "h": 504,
+              "span": 12,
+              "caption": "01 to 03. Bottle shapes, twists and first slanted tops"
+            },
+            {
+              "src": "media/lota-spray/sk-04.webp",
+              "w": 1500,
+              "h": 788,
+              "span": 4,
+              "caption": "04. Trigger spray"
+            },
+            {
+              "src": "media/lota-spray/sk-05.webp",
+              "w": 1149,
+              "h": 781,
+              "span": 4,
+              "caption": "05. First slanted cap"
+            },
+            {
+              "src": "media/lota-spray/sk-06.webp",
+              "w": 1060,
+              "h": 959,
+              "span": 4,
+              "caption": "06. Display stand"
+            },
+            {
+              "src": "media/lota-spray/sk-07.webp",
+              "w": 866,
+              "h": 1182,
+              "span": 4,
+              "caption": "07. Twist body, slanted cap"
+            },
+            {
+              "src": "media/lota-spray/sk-08.webp",
+              "w": 721,
+              "h": 1101,
+              "span": 4,
+              "caption": "08. Slanted shell"
+            },
+            {
+              "src": "media/lota-spray/sk-09.webp",
+              "w": 769,
+              "h": 1011,
+              "span": 4,
+              "caption": "09. Spray direction"
+            },
+            {
+              "src": "media/lota-spray/sk-11.webp",
+              "w": 1449,
+              "h": 1254,
+              "span": 7,
+              "caption": "11. Neck and cap study"
+            },
+            {
+              "src": "media/lota-spray/sk-10.webp",
+              "w": 574,
+              "h": 1108,
+              "span": 5,
+              "caption": "10. Lota body with a slanted cap"
+            }
+          ]
         },
         {
           "type": "image",
-          "src": "media/lota-spray/evolution.jpg",
-          "w": 2000,
-          "h": 780,
-          "caption": "More than 60 models in Blender before the final one.",
-          "bleed": true,
+          "title": "More than 60 models",
+          "body": "57 of them here, in the order I made them in Blender.",
+          "src": "media/lota-spray/models.webp",
+          "w": 3040,
+          "h": 1364,
+          "phone": {
+            "src": "media/lota-spray/models-phone.webp",
+            "w": 1200,
+            "h": 5134
+          },
+          "alt": "57 white bottle, pot and cap models in rows, numbered 01 to 57",
           "bg": "#121315"
+        },
+        {
+          "type": "lineup",
+          "title": "The top five",
+          "body": "Picked at the concept review, shown at the same scale.",
+          "height": 0.36,
+          "items": [
+            {
+              "src": "media/lota-spray/top-lota.webp",
+              "w": 336,
+              "h": 742,
+              "name": "Lota",
+              "tall": 62.5,
+              "tag": "Best grip",
+              "hot": true,
+              "note": "Easy to hold, but the last two fingers land on the shoulder. The neck had to grow."
+            },
+            {
+              "src": "media/lota-spray/top-cone.webp",
+              "w": 268,
+              "h": 604,
+              "name": "Cone",
+              "tall": 50.9,
+              "tag": "Picked",
+              "note": "The neck is thin like a pen. Kept as a travel size."
+            },
+            {
+              "src": "media/lota-spray/top-wide.webp",
+              "w": 530,
+              "h": 761,
+              "name": "Wide spray",
+              "tall": 64.1,
+              "tag": "Picked",
+              "note": "Needs the most shelf space. The belly had to shrink."
+            },
+            {
+              "src": "media/lota-spray/top-lota300.webp",
+              "w": 442,
+              "h": 996,
+              "name": "Lota 300",
+              "tall": 84,
+              "tag": "Picked",
+              "note": "Pours too fast, so it needed a spray."
+            },
+            {
+              "src": "media/lota-spray/top-spray.webp",
+              "w": 402,
+              "h": 1187,
+              "name": "Lota spray",
+              "tall": 100,
+              "tag": "Carried on",
+              "note": "Its spray head and neck went into the final."
+            }
+          ]
+        },
+        {
+          "type": "lineup",
+          "title": "From the best pick to the final",
+          "height": 0.27,
+          "small": true,
+          "items": [
+            {
+              "src": "media/lota-spray/step-1.webp",
+              "w": 454,
+              "h": 1016,
+              "name": "Short neck",
+              "tall": 96
+            },
+            {
+              "src": "media/lota-spray/step-2.webp",
+              "w": 448,
+              "h": 1011,
+              "name": "Grown to 300 ml",
+              "tall": 96
+            },
+            {
+              "src": "media/lota-spray/step-3.webp",
+              "w": 316,
+              "h": 1026,
+              "name": "Slimmer belly",
+              "tall": 100
+            },
+            {
+              "src": "media/lota-spray/step-4.webp",
+              "w": 360,
+              "h": 1025,
+              "name": "Taller neck",
+              "tall": 100
+            },
+            {
+              "src": "media/lota-spray/step-5.webp",
+              "w": 454,
+              "h": 983,
+              "name": "Flares kept",
+              "tall": 92
+            },
+            {
+              "src": "media/lota-spray/step-6.webp",
+              "w": 410,
+              "h": 1018,
+              "name": "Slanted cap on",
+              "tall": 100
+            },
+            {
+              "src": "media/lota-spray/step-7.webp",
+              "w": 406,
+              "h": 1064,
+              "name": "Final",
+              "tall": 100,
+              "hot": true
+            }
+          ]
         },
         {
           "type": "text",
@@ -641,6 +978,35 @@
         },
         {
           "type": "text",
+          "title": "Keep it, refill it",
+          "body": "Bottle, cap and label are one plastic, rHDPE, so they recycle in one stream. I scored both packs against five UN goals for health, water, industry, waste and climate. The bottle today gets 9 of 22. Lota Spray gets 21.",
+          "big": true
+        },
+        {
+          "type": "sheets",
+          "title": "The jury sheets",
+          "pdf": "media/lota-spray/jury-sheets.pdf",
+          "items": [
+            {
+              "src": "media/lota-spray/sheet-1.webp",
+              "w": 1500,
+              "h": 2122,
+              "page": 1,
+              "label": "Sheet 1. Why the bottle fails Indian hands",
+              "alt": "Jury sheet 1: the problem, the grip study and five design moves"
+            },
+            {
+              "src": "media/lota-spray/sheet-2.webp",
+              "w": 1500,
+              "h": 2122,
+              "page": 2,
+              "label": "Sheet 2. From the brass lota to a one-press spray",
+              "alt": "Jury sheet 2: the final bottle, sketches, seven options and the spray head"
+            }
+          ]
+        },
+        {
+          "type": "text",
           "title": "What comes next",
           "body": "The prototype is the bottle and seven spray-head parts, designed for a Bambu A1 printer. The next step is a test with 10 people who use hair oil every day. Student project for Packaging Design at USDI, GGSIPU, 2026. A concept, not made for or with Parachute.",
           "big": true
@@ -689,11 +1055,44 @@
           "big": true
         },
         {
-          "type": "image",
-          "src": "media/real-juice/hero.jpg",
-          "w": 1280,
-          "h": 1600,
-          "caption": "Pomegranate carton. 3D render."
+          "type": "bento",
+          "rows": [
+            0.617
+          ],
+          "items": [
+            {
+              "src": "media/real-juice/hero.jpg",
+              "w": 1280,
+              "h": 1600,
+              "at": [
+                1,
+                1,
+                12,
+                1
+              ],
+              "m": [
+                2,
+                "4 / 5"
+              ],
+              "alt": "Pomegranate carton, 3D render"
+            },
+            {
+              "src": "media/real-juice/cap.jpg",
+              "w": 1280,
+              "h": 1600,
+              "at": [
+                13,
+                1,
+                12,
+                1
+              ],
+              "m": [
+                2,
+                "4 / 5"
+              ],
+              "alt": "The new flip-top cap and the white date box, seen from above"
+            }
+          ]
         },
         {
           "type": "text",
@@ -742,11 +1141,11 @@
       "role": "Brand, characters, packaging, 3D",
       "tools": "Illustrator, Blender",
       "style": {
-        "bg": "#F8F8F3",
-        "fg": "#1E1E1E",
-        "muted": "#5E5E58",
-        "line": "#D8D8D1",
-        "accent": "#1E1E1E"
+        "bg": "#1E1E1E",
+        "fg": "#F8F8F3",
+        "muted": "#B9B9B2",
+        "line": "#3C3C3A",
+        "accent": "#D9A254"
       },
       "tiles": [
         {
@@ -766,162 +1165,887 @@
       ],
       "blocks": [
         {
-          "type": "text",
-          "title": "Every carton is a character",
-          "body": "Each one tells a little comic as you turn it in your hand. Six salts, one die, two inks.",
-          "big": true
-        },
-        {
-          "type": "flow",
-          "bg": "#1E1E1E",
-          "items": [
-            {
-              "src": "media/salt-pepper/flow/01-opening.webp",
-              "w": 2000,
-              "h": 1486,
-              "alt": "Salt & Pepper, flavour your life. The Salt in white and The Pepper in black, side by side"
-            },
-            {
-              "src": "media/salt-pepper/flow/02-grid-1.webp",
-              "w": 2000,
-              "h": 1503,
-              "alt": "Mailer box, a wall of cartons, The Pepper in window light, The Salt on cream and pepper sachets"
-            },
-            {
-              "src": "media/salt-pepper/flow/03-the-idea.webp",
-              "w": 2000,
-              "h": 914,
-              "alt": "Nobody thinks about salt until the dal tastes flat"
-            },
-            {
-              "src": "media/salt-pepper/flow/04-six-salts.webp",
-              "w": 2000,
-              "h": 2329,
-              "alt": "Six salts, one carton: The Salt, The Show-Off, The Drama Queen, The Flirt, The Schemer and The Posh One"
-            },
-            {
-              "src": "media/salt-pepper/flow/05-comic.webp",
-              "w": 2000,
-              "h": 2043,
-              "alt": "Every sleeve is a four-panel comic: The Drama Queen, The Show-Off and The Flirt laid flat"
-            },
-            {
-              "src": "media/salt-pepper/flow/06-faces.webp",
-              "w": 2000,
-              "h": 1729,
-              "alt": "One line, 35 moods: all the drawn faces, next to a close-up of The Salt"
-            },
-            {
-              "src": "media/salt-pepper/flow/07-how-it-works.webp",
-              "w": 2000,
-              "h": 1843,
-              "alt": "Pull, tear, lift, shake. The tab peels a 6 mm strip, the lid lifts, 81 holes underneath. 145 g of salt, one die, two inks"
-            },
-            {
-              "src": "media/salt-pepper/flow/07b-take-it-apart.webp",
-              "w": 2000,
-              "h": 1543,
-              "alt": "Take it apart: outer sleeve, lid liner, body liner and neck insert"
-            }
-          ]
-        },
-        {
-          "type": "text",
-          "title": "Open it yourself",
-          "body": "One printed sleeve, two kraft liners and a neck with 81 holes. No plastic. Pull the slider, turn the pack, and flip the ink.",
-          "big": true
-        },
-        {
-          "type": "anatomy",
-          "model": "media/salt-pepper/anatomy.glb",
-          "still": "media/salt-pepper/anatomy.webp",
-          "alt": "The Salt carton taken apart: lid, lid liner, tear strip, neck with 81 holes, body liner and sleeve",
-          "prints": [
-            {
-              "label": "Salt",
-              "src": "media/salt-pepper/print-salt.webp"
-            },
-            {
-              "label": "Pepper",
-              "src": "media/salt-pepper/print-pepper.webp"
-            }
+          "type": "bento",
+          "rows": [
+            0.298,
+            0.13,
+            0.298
           ],
-          "parts": [
-            {
-              "id": "lid",
-              "label": "Lid",
-              "sub": "The top of the sleeve, with the face on it",
-              "lift": 6.5
-            },
-            {
-              "id": "lidliner",
-              "label": "Lid liner",
-              "sub": "Plain kraft, keeps the lid stiff",
-              "lift": 5.55
-            },
-            {
-              "id": "strip",
-              "label": "Tear strip",
-              "sub": "6 mm. It has to go before the lid moves.",
-              "lift": 4.75
-            },
-            {
-              "id": "neck",
-              "label": "Neck",
-              "sub": "PE-coated board, 81 holes for a pinch",
-              "lift": 3.5
-            },
-            {
-              "id": "bodyliner",
-              "label": "Body liner",
-              "sub": "Plain kraft, stiffens the wall",
-              "lift": 1.75
-            },
-            {
-              "id": "sleeve",
-              "label": "Outer sleeve",
-              "sub": "One 300 gsm sheet, 184 x 216 mm flat",
-              "lift": 0
-            }
-          ]
-        },
-        {
-          "type": "flow",
-          "bg": "#1E1E1E",
           "items": [
             {
-              "src": "media/salt-pepper/flow/08-dieline.webp",
-              "w": 2000,
-              "h": 1529,
-              "alt": "Same die, only the ink flips: the flat dielines of The Salt and The Pepper"
+              "src": "media/salt-pepper/mailer.webp",
+              "w": 1400,
+              "h": 1029,
+              "at": [
+                1,
+                1,
+                10,
+                1
+              ],
+              "m": [
+                2,
+                "4 / 3"
+              ],
+              "alt": "Ochre mailer box with the Show-Off face and the Salt & Pepper name"
             },
             {
-              "src": "media/salt-pepper/flow/09-type-and-colour.webp",
-              "w": 2000,
-              "h": 1371,
-              "alt": "A loud name, a boring bit: Aveburg Grande, Courier New and the four colours"
+              "src": "media/salt-pepper/wall-tall.webp",
+              "w": 1000,
+              "h": 2316,
+              "at": [
+                11,
+                1,
+                7,
+                3
+              ],
+              "m": [
+                2,
+                "1 / 1"
+              ],
+              "alt": "One black Pepper carton pushed forward from a wall of white Salt cartons"
             },
             {
-              "src": "media/salt-pepper/flow/10-out-in-the-world.webp",
-              "w": 2000,
-              "h": 2557,
-              "alt": "Out in the world: mailer, shop shelf, diner table, sachets and a shared meal"
+              "src": "media/salt-pepper/window-tall.webp",
+              "w": 1300,
+              "h": 1625,
+              "at": [
+                1,
+                2,
+                10,
+                2
+              ],
+              "m": [
+                1,
+                "4 / 5"
+              ],
+              "alt": "The Pepper in window light"
             },
             {
-              "src": "media/salt-pepper/flow/11-closing.webp",
-              "w": 2000,
-              "h": 1800,
-              "alt": "Flavour your life: The Salt falling on an ochre ground"
+              "src": "media/salt-pepper/cream-tall.webp",
+              "w": 1200,
+              "h": 1500,
+              "at": [
+                18,
+                1,
+                7,
+                2
+              ],
+              "m": [
+                1,
+                "4 / 5"
+              ],
+              "alt": "The Drama Queen carton on cream"
+            },
+            {
+              "src": "media/salt-pepper/sachets-pepper.webp",
+              "w": 1536,
+              "h": 1024,
+              "at": [
+                18,
+                3,
+                7,
+                1
+              ],
+              "m": [
+                2,
+                "3 / 2"
+              ],
+              "alt": "Black pepper sachets"
             }
           ]
         },
         {
-          "type": "text",
-          "title": "About this project",
-          "body": "Student project for Packaging Design at USDI, GGSIPU, 2026. Some mockup scenes are AI-generated from my own renders. Drawing reference: Howard Pyle, Pepper & Salt, 1885. Comic reference: War and Peas.",
-          "big": true
+          "type": "say",
+          "title": "Nobody thinks about salt until the dal tastes flat.",
+          "body": "So the pack does the talking. It gives the most ignored thing in the kitchen a face, a mood and a voice."
+        },
+        {
+          "type": "bento",
+          "title": "The face never sits still",
+          "rows": [
+            0.36,
+            0.505,
+            0.505
+          ],
+          "items": [
+            {
+              "src": "media/salt-pepper/moving-face.webp",
+              "w": 920,
+              "h": 892,
+              "at": [
+                1,
+                1,
+                10,
+                1
+              ],
+              "m": [
+                2,
+                "5 / 4"
+              ],
+              "alt": "The Salt’s face changing from one mood to the next",
+              "fit": "contain",
+              "bg": "#F8F8F3",
+              "look": "ink",
+              "still": "media/salt-pepper/moving-face-still.webp"
+            },
+            {
+              "src": "media/salt-pepper/moving-pack.webp",
+              "w": 1328,
+              "h": 818,
+              "at": [
+                11,
+                1,
+                14,
+                1
+              ],
+              "m": [
+                2,
+                "1328 / 818"
+              ],
+              "alt": "The Salt carton on ochre, its face changing mood",
+              "bg": "#CC9445",
+              "still": "media/salt-pepper/moving-pack-still.webp"
+            },
+            {
+              "src": "media/salt-pepper/tile-salt.webp",
+              "w": 900,
+              "h": 1396,
+              "at": [
+                1,
+                2,
+                8,
+                1
+              ],
+              "m": [
+                1,
+                "900 / 1396"
+              ],
+              "alt": "The Salt",
+              "bg": "#F8F8F3"
+            },
+            {
+              "src": "media/salt-pepper/tile-show-off.webp",
+              "w": 900,
+              "h": 1394,
+              "at": [
+                9,
+                2,
+                8,
+                1
+              ],
+              "m": [
+                1,
+                "900 / 1394"
+              ],
+              "alt": "The Show-Off",
+              "bg": "#F8F8F3"
+            },
+            {
+              "src": "media/salt-pepper/tile-drama-queen.webp",
+              "w": 900,
+              "h": 1394,
+              "at": [
+                17,
+                2,
+                8,
+                1
+              ],
+              "m": [
+                1,
+                "900 / 1394"
+              ],
+              "alt": "The Drama Queen",
+              "bg": "#F8F8F3"
+            },
+            {
+              "src": "media/salt-pepper/tile-flirt.webp",
+              "w": 900,
+              "h": 1396,
+              "at": [
+                1,
+                3,
+                8,
+                1
+              ],
+              "m": [
+                1,
+                "900 / 1396"
+              ],
+              "alt": "The Flirt",
+              "bg": "#F8F8F3"
+            },
+            {
+              "src": "media/salt-pepper/tile-schemer.webp",
+              "w": 900,
+              "h": 1394,
+              "at": [
+                9,
+                3,
+                8,
+                1
+              ],
+              "m": [
+                1,
+                "900 / 1394"
+              ],
+              "alt": "The Schemer",
+              "bg": "#F8F8F3"
+            },
+            {
+              "src": "media/salt-pepper/tile-posh-one.webp",
+              "w": 900,
+              "h": 1394,
+              "at": [
+                17,
+                3,
+                8,
+                1
+              ],
+              "m": [
+                1,
+                "900 / 1394"
+              ],
+              "alt": "The Posh One",
+              "bg": "#F8F8F3"
+            }
+          ]
+        },
+        {
+          "type": "bento",
+          "title": "Every sleeve is a four-panel comic",
+          "rows": [
+            0.575,
+            0.29,
+            0.575,
+            0.29
+          ],
+          "items": [
+            {
+              "src": "media/salt-pepper/story-2.webp",
+              "w": 2000,
+              "h": 1150,
+              "at": [
+                1,
+                1,
+                24,
+                1
+              ],
+              "m": [
+                2,
+                "2000 / 1210"
+              ],
+              "alt": "The Drama Queen: the sleeve laid flat, with the face, a four-panel comic and the ingredients",
+              "fit": "contain",
+              "bg": "#F8F8F3"
+            },
+            {
+              "src": "media/salt-pepper/story-1.webp",
+              "w": 2000,
+              "h": 1150,
+              "at": [
+                1,
+                2,
+                12,
+                1
+              ],
+              "m": [
+                2,
+                "2000 / 1210"
+              ],
+              "alt": "The Show-Off: the sleeve laid flat, with the face, a four-panel comic and the ingredients",
+              "fit": "contain",
+              "bg": "#F8F8F3"
+            },
+            {
+              "src": "media/salt-pepper/story-3.webp",
+              "w": 2000,
+              "h": 1150,
+              "at": [
+                13,
+                2,
+                12,
+                1
+              ],
+              "m": [
+                2,
+                "2000 / 1210"
+              ],
+              "alt": "The Flirt: the sleeve laid flat, with the face, a four-panel comic and the ingredients",
+              "fit": "contain",
+              "bg": "#F8F8F3"
+            },
+            {
+              "src": "media/salt-pepper/story-5.webp",
+              "w": 2000,
+              "h": 1150,
+              "at": [
+                1,
+                3,
+                24,
+                1
+              ],
+              "m": [
+                2,
+                "2000 / 1210"
+              ],
+              "alt": "The Posh One: the sleeve laid flat, with the face, a four-panel comic and the ingredients",
+              "fit": "contain",
+              "bg": "#F8F8F3"
+            },
+            {
+              "src": "media/salt-pepper/story-4.webp",
+              "w": 2000,
+              "h": 1150,
+              "at": [
+                1,
+                4,
+                12,
+                1
+              ],
+              "m": [
+                2,
+                "2000 / 1210"
+              ],
+              "alt": "The Schemer: the sleeve laid flat, with the face, a four-panel comic and the ingredients",
+              "fit": "contain",
+              "bg": "#F8F8F3"
+            },
+            {
+              "src": "media/salt-pepper/story-0.webp",
+              "w": 2000,
+              "h": 1150,
+              "at": [
+                13,
+                4,
+                12,
+                1
+              ],
+              "m": [
+                2,
+                "2000 / 1210"
+              ],
+              "alt": "The Salt: the sleeve laid flat, with the face, a four-panel comic and the ingredients",
+              "fit": "contain",
+              "bg": "#F8F8F3"
+            }
+          ]
+        },
+        {
+          "type": "bento",
+          "title": "One line, 35 moods",
+          "rows": [
+            0.738
+          ],
+          "items": [
+            {
+              "src": "media/salt-pepper/moods-tall.webp",
+              "w": 1700,
+              "h": 2172,
+              "at": [
+                1,
+                1,
+                14,
+                1
+              ],
+              "m": [
+                2,
+                "1700 / 2172"
+              ],
+              "alt": "All 35 drawn faces, from happy to angry",
+              "bg": "#F8F8F3"
+            },
+            {
+              "src": "media/salt-pepper/ochre-tall.webp",
+              "w": 1500,
+              "h": 1875,
+              "at": [
+                15,
+                1,
+                10,
+                1
+              ],
+              "m": [
+                2,
+                "4 / 5"
+              ],
+              "alt": "The Salt carton, close up on ochre",
+              "pos": "62% 50%"
+            }
+          ]
+        },
+        {
+          "type": "bento",
+          "title": "Pull, tear, lift, shake.",
+          "body": "The tab peels a 6 mm strip off the top. The lid lifts. 81 holes underneath, sized for a pinch, not a pour.",
+          "rows": [
+            0.515,
+            0.19
+          ],
+          "items": [
+            {
+              "src": "media/salt-pepper/pepper-open.webp",
+              "w": 2000,
+              "h": 1600,
+              "at": [
+                1,
+                1,
+                14,
+                1
+              ],
+              "m": [
+                2,
+                "5 / 4"
+              ],
+              "alt": "The Pepper with its lid off, showing the shaker holes"
+            },
+            {
+              "src": "media/salt-pepper/corn.webp",
+              "w": 1672,
+              "h": 941,
+              "at": [
+                15,
+                1,
+                10,
+                1
+              ],
+              "m": [
+                2,
+                "5 / 4"
+              ],
+              "alt": "The Salt shaken over hot corn",
+              "pos": "66% 50%"
+            },
+            {
+              "big": "81",
+              "label": "shaker holes",
+              "at": [
+                1,
+                2,
+                6,
+                1
+              ],
+              "m": [
+                1,
+                "5 / 4"
+              ],
+              "bg": "#F8F8F3",
+              "fg": "#1E1E1E"
+            },
+            {
+              "big": "145 g",
+              "label": "of salt",
+              "at": [
+                7,
+                2,
+                6,
+                1
+              ],
+              "m": [
+                1,
+                "5 / 4"
+              ],
+              "bg": "#CC9445",
+              "fg": "#1E1E1E"
+            },
+            {
+              "big": "6 mm",
+              "label": "tear strip",
+              "at": [
+                13,
+                2,
+                6,
+                1
+              ],
+              "m": [
+                1,
+                "5 / 4"
+              ],
+              "bg": "#D8D8D1",
+              "fg": "#1E1E1E"
+            },
+            {
+              "big": "1 die",
+              "label": "2 inks",
+              "at": [
+                19,
+                2,
+                6,
+                1
+              ],
+              "m": [
+                1,
+                "5 / 4"
+              ],
+              "bg": "#1E1E1E",
+              "fg": "#F8F8F3",
+              "line": 1
+            }
+          ]
+        },
+        {
+          "type": "bento",
+          "title": "Same die, only the ink flips",
+          "body": "One sheet of card, 184 x 216 mm flat. Red is cut, blue is fold.",
+          "rows": [
+            0.66
+          ],
+          "items": [
+            {
+              "src": "media/salt-pepper/flat-salt.webp",
+              "w": 1500,
+              "h": 1750,
+              "at": [
+                1,
+                1,
+                12,
+                1
+              ],
+              "m": [
+                2,
+                "3 / 4"
+              ],
+              "alt": "The Salt laid flat, black ink on white card",
+              "fit": "contain",
+              "bg": "#F8F8F3",
+              "caption": "The Salt, ink on white"
+            },
+            {
+              "src": "media/salt-pepper/flat-pepper.webp",
+              "w": 1500,
+              "h": 1750,
+              "at": [
+                13,
+                1,
+                12,
+                1
+              ],
+              "m": [
+                2,
+                "3 / 4"
+              ],
+              "alt": "The Pepper laid flat, white on black ink",
+              "fit": "contain",
+              "bg": "#F8F8F3",
+              "caption": "The Pepper, white on ink"
+            }
+          ]
+        },
+        {
+          "type": "bento",
+          "title": "A loud name, a boring bit",
+          "rows": [
+            0.286,
+            0.19
+          ],
+          "items": [
+            {
+              "src": "media/salt-pepper/type-loud.webp",
+              "w": 1500,
+              "h": 867,
+              "at": [
+                1,
+                1,
+                12,
+                1
+              ],
+              "m": [
+                2,
+                "1500 / 867"
+              ],
+              "alt": "The Salt set in Aveburg Grande, with its alphabet",
+              "bg": "#F8F8F3"
+            },
+            {
+              "src": "media/salt-pepper/type-boring.webp",
+              "w": 1500,
+              "h": 867,
+              "at": [
+                13,
+                1,
+                12,
+                1
+              ],
+              "m": [
+                2,
+                "1500 / 867"
+              ],
+              "alt": "You break it, you buy it, set in Courier New, with its alphabet",
+              "bg": "#D8D8D1"
+            },
+            {
+              "big": "Salt",
+              "label": "#F8F8F3",
+              "at": [
+                1,
+                2,
+                6,
+                1
+              ],
+              "m": [
+                1,
+                "5 / 4"
+              ],
+              "bg": "#F8F8F3",
+              "fg": "#1E1E1E"
+            },
+            {
+              "big": "Pepper",
+              "label": "#1E1E1E",
+              "at": [
+                7,
+                2,
+                6,
+                1
+              ],
+              "m": [
+                1,
+                "5 / 4"
+              ],
+              "bg": "#1E1E1E",
+              "fg": "#F8F8F3",
+              "line": 1
+            },
+            {
+              "big": "Counter",
+              "label": "#D8D8D1",
+              "at": [
+                13,
+                2,
+                6,
+                1
+              ],
+              "m": [
+                1,
+                "5 / 4"
+              ],
+              "bg": "#D8D8D1",
+              "fg": "#1E1E1E"
+            },
+            {
+              "big": "Veg",
+              "label": "#0A8A3A",
+              "at": [
+                19,
+                2,
+                6,
+                1
+              ],
+              "m": [
+                1,
+                "5 / 4"
+              ],
+              "bg": "#0A8A3A",
+              "fg": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "type": "bento",
+          "title": "Out in the world",
+          "rows": [
+            0.39,
+            0.33,
+            0.475
+          ],
+          "items": [
+            {
+              "src": "media/salt-pepper/shelf.webp",
+              "w": 1672,
+              "h": 941,
+              "at": [
+                1,
+                1,
+                15,
+                1
+              ],
+              "m": [
+                2,
+                "8 / 5"
+              ],
+              "alt": "The cartons on a shop shelf"
+            },
+            {
+              "src": "media/salt-pepper/salt-tall.webp",
+              "w": 1400,
+              "h": 1750,
+              "at": [
+                16,
+                1,
+                9,
+                2
+              ],
+              "m": [
+                2,
+                "4 / 5"
+              ],
+              "alt": "The Salt on light grey"
+            },
+            {
+              "src": "media/salt-pepper/sachets-salt.webp",
+              "w": 1854,
+              "h": 1235,
+              "at": [
+                1,
+                2,
+                8,
+                1
+              ],
+              "m": [
+                1,
+                "1 / 1"
+              ],
+              "alt": "White salt sachets",
+              "pos": "58% 50%"
+            },
+            {
+              "src": "media/salt-pepper/diner.webp",
+              "w": 1497,
+              "h": 842,
+              "at": [
+                9,
+                2,
+                7,
+                1
+              ],
+              "m": [
+                1,
+                "1 / 1"
+              ],
+              "alt": "The Pepper and The Salt on a red diner table"
+            },
+            {
+              "src": "media/salt-pepper/table.webp",
+              "w": 1673,
+              "h": 940,
+              "at": [
+                1,
+                3,
+                24,
+                1
+              ],
+              "m": [
+                2,
+                "8 / 5"
+              ],
+              "alt": "The packs on a full dinner table, seen from above"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "title": "Flavour your life.",
+          "body": "Student project for Packaging Design at USDI, GGSIPU, 2026. Brand, characters, packaging and 3D by me. Some mockup scenes are AI-generated from my own renders. Drawing reference: Howard Pyle, Pepper & Salt, 1885. Comic reference: War and Peas."
         }
-      ]
+      ],
+      "show": {
+        "model": "media/salt-pepper/anatomy.glb",
+        "still": "media/salt-pepper/show-still.webp",
+        "alt": "The Salt in white and The Pepper in black, two cartons side by side",
+        "crop": [
+          0.1546152,
+          0.0651087,
+          0.7814462,
+          0.725497
+        ],
+        "prints": [
+          {
+            "label": "The Salt",
+            "line": "No. 00. Made with zero chill.",
+            "src": "media/salt-pepper/prints/salt.webp",
+            "face": "media/salt-pepper/faces/salt.svg"
+          },
+          {
+            "label": "The Show-Off",
+            "line": "No. 01. Hi. I’m why dinner works.",
+            "src": "media/salt-pepper/prints/show-off.webp",
+            "face": "media/salt-pepper/faces/show-off.svg"
+          },
+          {
+            "label": "The Drama Queen",
+            "line": "No. 02. You forgot me? Again?",
+            "src": "media/salt-pepper/prints/drama-queen.webp",
+            "face": "media/salt-pepper/faces/drama-queen.svg"
+          },
+          {
+            "label": "The Flirt",
+            "line": "No. 03. Pass me. I dare you.",
+            "src": "media/salt-pepper/prints/flirt.webp",
+            "face": "media/salt-pepper/faces/flirt.svg"
+          },
+          {
+            "label": "The Schemer",
+            "line": "No. 04. Pepper isn’t invited.",
+            "src": "media/salt-pepper/prints/schemer.webp",
+            "face": "media/salt-pepper/faces/schemer.svg"
+          },
+          {
+            "label": "The Posh One",
+            "line": "No. 05. Darling, I’m on every table.",
+            "src": "media/salt-pepper/prints/posh-one.webp",
+            "face": "media/salt-pepper/faces/posh-one.svg"
+          }
+        ],
+        "other": {
+          "label": "The Pepper",
+          "src": "media/salt-pepper/prints/pepper.webp"
+        },
+        "steps": [
+          {
+            "title": "Six salts, one carton",
+            "body": "Same box every time. Only the mood and the comic change."
+          },
+          {
+            "title": "Turn it, and the story moves",
+            "body": "First the face, then two strips of comic, then the boring bit with the ingredients."
+          },
+          {
+            "title": "And then there is Pepper",
+            "body": "The same sheet, with black and white swapped."
+          },
+          {
+            "title": "Take it apart",
+            "body": "A sleeve, two kraft liners, a tear strip and a neck with 81 holes."
+          }
+        ],
+        "parts": [
+          {
+            "id": "lid",
+            "label": "Lid",
+            "sub": "The top of the sleeve, with the face on it",
+            "lift": 6.5
+          },
+          {
+            "id": "lidliner",
+            "label": "Lid liner",
+            "sub": "Plain kraft, keeps the lid stiff",
+            "lift": 5.55
+          },
+          {
+            "id": "strip",
+            "label": "Tear strip",
+            "sub": "6 mm. It has to go before the lid moves.",
+            "lift": 4.75
+          },
+          {
+            "id": "neck",
+            "label": "Neck",
+            "sub": "PE-coated board, 81 holes for a pinch",
+            "lift": 3.5
+          },
+          {
+            "id": "bodyliner",
+            "label": "Body liner",
+            "sub": "Plain kraft, stiffens the wall",
+            "lift": 1.75
+          },
+          {
+            "id": "sleeve",
+            "label": "Outer sleeve",
+            "sub": "One 300 gsm sheet, 184 x 216 mm flat",
+            "lift": 0
+          }
+        ]
+      }
     },
     {
       "id": "dielineforge",

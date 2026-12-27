@@ -21,6 +21,17 @@ content/site.json     ALL text, theme, categories, projects and case studies
 media/<project>/      images, videos and GIFs for each project
 ```
 
+## Layout rules
+
+1. **One page width.** Everything uses `--page` in `assets/site.css`: the space at both sides is 4% of the screen
+   (14 to 96 px), and the page is never wider than 1800 px. Bars, text, pictures and coloured blocks all share the same two edges.
+2. **Nothing runs to the screen edge, and nothing sits at half width by itself.** A tall picture gets a partner beside it.
+3. **Sizes follow the page width, not the screen height,** so a picture keeps its shape on every screen.
+4. **Phones (760 px and less) use two columns.** A picture takes both, or it comes in a pair.
+5. **Tiles are packed tight** (gap about 1% of the page width). Space goes between sections, not between tiles.
+6. **Pictures are never stretched.** They are cropped (`cover`) or shown whole (`contain`).
+7. **Body text is 16 px or bigger.**
+
 ## Add a project
 
 1. Make a folder `media/<project-id>/` and drop the files in (JPG/PNG/GIF/WebP/MP4).
@@ -45,6 +56,7 @@ media/<project>/      images, videos and GIFs for each project
 4. For Best work, add a `cover`: one object on one flat colour.
    `"cover": { "src": "media/my-project/object.webp", "bg": "#D69A45", "fg": "#121315", "fit": "object" }`
    `fit` is `object` (default), `bottom` or `fill`. Use `text` and `font` instead of `src` for a word.
+   Add `"pair": "media/my-project/second.webp"` to stand a second object beside the first one.
 
 `w` and `h` only set the shape (ratio), so `16` and `9` work as well as pixel sizes.
 
@@ -55,9 +67,20 @@ media/<project>/      images, videos and GIFs for each project
 `text`, `quote`, `image`, `video`, `gallery`, `compare` (before/after slider), `switcher` (pick a variant),
 `stats` (numbers count up), `grid` (mosaic, `span` out of 6), `swatches` (full-width colour panels),
 `bars` (small bar chart), `versus` (before/after table), `tester` (type tester), `figma` (embed a Figma prototype by share link),
-`flow` (full-width pictures under each other, never cropped), `anatomy` (a 3D pack you take apart, needs a .glb model).
+`flow` (full-width pictures under each other, never cropped), `anatomy` (a 3D pack you take apart, needs a .glb model),
+`bento` (rounded tiles packed tight, see below), `say` (one big sentence), `wall` (loose pictures, `span` out of 12, `bg` puts them on paper),
+`lineup` (models side by side), `tally` (10 of 11, as dots), `heat` (one square per person, like a GitHub graph),
+`rings` (round sizes at one scale), `voices` (short quotes), `sheets` (printed boards that open a PDF).
 
-`text` takes `"big": true` for story headings, and `image` takes `"bleed": true` for full width.
+A `bento` has 24 columns. `rows` are row heights as a part of the page width (`0.36` = 36%). Each tile has:
+`"at": [column, row, columns wide, rows tall]` for a computer, and `"m": [1 or 2 columns, "4 / 5"]` for a phone.
+Use `src`, `w`, `h`, `alt` for a picture (`"fit": "contain"` shows it whole on `bg`), or `big` and `label` for a number or colour.
+
+### A page that opens in 3D
+Add `show` to a project (see Salt & Pepper). `assets/packs.js` moves the packs while you scroll: all characters, one slow turn,
+both packs, then the light tile opens to full width and the pack comes apart. With "reduce motion" on, it shows one picture and the words.
+
+`text` takes `"big": true` for story headings, and pictures always fill the page width.
 
 Add `"hidden": true` to a project to keep it off the site without deleting it.
 

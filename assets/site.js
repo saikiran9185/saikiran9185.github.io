@@ -333,6 +333,24 @@
   const caseScroll = $('#caseScroll');
   const caseBody = $('#caseBody');
 
+  const head = (b) => (b.title ? `<header class="blk-h"><h3>${esc(b.title)}</h3>${b.body ? `<p>${esc(b.body)}</p>` : ''}</header>` : '');
+
+  // The scroll-driven 3D packs that open a project page (assets/packs.js moves them).
+  function packs(p) {
+    const s = p.show, cfg = { model: s.model, crop: s.crop, parts: s.parts, prints: s.prints, other: s.other };
+    const say = (x) => `<h2>${esc(x.title)}</h2><p>${esc(x.body)}</p>`;
+    return `<section class="b-packs" data-cfg="${esc(JSON.stringify(cfg))}"><div class="pk-pin">
+      <div class="pk-stage"><img class="pk-still" src="${esc(s.still)}" alt="${esc(s.alt)}">
+        <canvas tabindex="0" role="img" aria-label="${esc(s.alt)}. Drag sideways or use the arrow keys to turn it."></canvas><i class="pk-ring"></i></div>
+      <div class="pk-step pk-1"><p class="eyebrow">${p.cats.map(esc).join(' · ')}</p><h1 id="caseTitle">${whole(p.title)}</h1><p class="one">${esc(p.one)}</p>
+        ${issueOf(p.id) ? `<a class="buy" href="magazine/?p=${encodeURIComponent(p.id)}">Open the magazine</a>` : ''}</div>
+      <div class="pk-step">${say(s.steps[0])}<p class="pk-now" aria-live="off"></p>
+        <div class="pk-faces">${s.prints.map((x, i) => `<button type="button" data-face="${i}" aria-pressed="${i === 0}" aria-label="${esc(x.label)}"><img src="${esc(x.face)}" alt=""></button>`).join('')}</div></div>
+      ${s.steps.slice(1).map((x, i, a) => `<div class="pk-step${i === a.length - 1 ? ' pk-last' : ''}">${say(x)}</div>`).join('')}
+      <ul class="pk-tags">${s.parts.map((x, k) => `<li class="pk-tag"><b>${esc(x.label)}</b><span>${esc(x.sub || '')}</span></li>`).join('')}</ul>
+    </div></section>`;
+  }
+
   function block(b) {
     const cap = b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : '';
     switch (b.type) {
@@ -343,7 +361,7 @@
       case 'flow':      // full-width pictures, one under the other, never cropped
         return `<figure class="blk b-flow" style="background:${esc(b.bg || 'none')}">${b.items.map((i) => `<img src="${esc(i.src)}" width="${i.w}" height="${i.h}" alt="${esc(i.alt || '')}" loading="lazy" decoding="async">`).join('')}</figure>`;
       case 'image':
-        return `<figure class="blk b-image${b.bleed ? ' bleed' : ''}"><div class="frame" style="--arn:${b.w / b.h};aspect-ratio:${b.w}/${b.h};${b.bg ? `background:${esc(b.bg)}` : ''}"><img src="${esc(b.src)}" alt="${esc(b.caption || '')}" loading="lazy" decoding="async"></div>${cap}</figure>`;
+        return `<figure class="blk b-image${b.w > b.h ? ' land' : ''}${b.bleed ? ' bleed' : ''}">${head(b)}<div class="frame${b.phone ? ' two' : ''}" style="--arn:${b.w / b.h};--ar:${b.w}/${b.h};${b.phone ? `--arp:${b.phone.w}/${b.phone.h};` : ''}aspect-ratio:var(--ar);${b.bg ? `background:${esc(b.bg)}` : ''}"><picture>${b.phone ? `<source media="(max-width: 760px)" srcset="${esc(b.phone.src)}">` : ''}<img src="${esc(b.src)}" alt="${esc(b.alt || b.caption || '')}" loading="lazy" decoding="async"></picture></div>${cap}</figure>`;
       case 'grid':
         return `<figure class="blk b-grid${b.tall ? ' tall' : ''}"><div class="g">${b.items.map((i) => `<figure class="s${Number(i.span) || 1}${i.fit === 'contain' ? ' fit' : i.fit === 'bottom' ? ' fit-b' : ''}" style="${i.bg ? `background:${esc(i.bg)}` : ''}"><img src="${esc(i.src)}" alt="${esc(i.caption || '')}" loading="lazy" decoding="async"></figure>`).join('')}</div>${cap}</figure>`;
       case 'swatches':
@@ -357,6 +375,40 @@
         return `<section class="blk b-versus"><table><thead><tr><th></th><th scope="col">${esc(b.la)}</th><th scope="col">${esc(b.lb)}</th></tr></thead><tbody>${b.items.map((i) => `<tr><th scope="row">${esc(i.label)}</th><td>${esc(i.a)}</td><td>${esc(i.b)}</td></tr>`).join('')}</tbody></table></section>`;
       case 'video':
         return `<figure class="blk b-video"><div class="frame" style="aspect-ratio:${b.w}/${b.h}"><video src="${esc(b.src)}" poster="${esc(b.poster || '')}" muted loop playsinline preload="metadata" data-auto></video></div>${cap}</figure>`;
+      case 'heat': {      // one square per person, like a GitHub graph
+        const avg = (r) => (r.n.reduce((a, v) => a + v, 0) / r.n.length).toFixed(2);
+        return `<figure class="blk b-heat">${head(b)}<table><thead><tr><th></th><th colspan="${b.rows[0].n.length}"><span>${esc(b.from)}</span><span>${esc(b.to)}</span></th><th scope="col">Average</th></tr></thead>`
+          + `<tbody>${b.rows.map((r) => `<tr class="${r.hot ? 'hot' : ''}"><th scope="row">${esc(r.label)}</th>${r.n.map((v, k) => `<td><i data-l="${v}" title="Person ${k + 1} gave ${esc(r.label)} ${v} of 5"><span class="sr">${v}</span></i></td>`).join('')}<td class="av">${avg(r)}</td></tr>`).join('')}</tbody></table>`
+          + `<p class="heat-key" aria-hidden="true"><span>${esc(b.low)}</span>${[1, 2, 3, 4, 5].map((v) => `<i data-l="${v}"></i>`).join('')}<span>${esc(b.high)}</span></p>${cap}</figure>`;
+      }
+      case 'tally':       // "10 of 11" as dots
+        return `<section class="blk b-tally">${head(b)}<ul>${b.items.map((i) => `<li><span class="dots" aria-hidden="true">${Array.from({ length: i.of }, (_, k) => `<i class="${k < i.n ? 'on' : ''}"></i>`).join('')}</span><b>${i.n} of ${i.of}</b><span>${esc(i.label)}</span></li>`).join('')}</ul></section>`;
+      case 'wall': {      // a full-width band of paper with loose pictures on it
+        const band = `${b.bg ? `--wb:${esc(b.bg)};` : ''}${b.fg ? `--wf:${esc(b.fg)};` : ''}`;
+        // On phones: wide pictures take the full width, the others go in pairs, and nobody sits alone at half width.
+        const half = []; b.items.forEach((i, k) => { const tall = (x) => x && x.w / x.h < 1.4; half[k] = tall(i) && (half[k - 1] === 1 || tall(b.items[k + 1])) ? (half[k - 1] === 1 ? 2 : 1) : 0; });
+        return `<section class="blk b-wall${b.bg ? ' paper' : ''}" style="${band}">${head(b)}<div class="wall-g">${b.items.map((i, k) => `<figure${half[k] ? ' class="half"' : ''} style="--s:${i.span || 4}"><picture>${i.still ? `<source media="(prefers-reduced-motion: reduce)" srcset="${esc(i.still)}">` : ''}<img class="${esc(i.look || '')}" src="${esc(i.src)}" alt="${esc(i.alt || i.caption || '')}" width="${i.w}" height="${i.h}" loading="lazy" decoding="async"></picture>${i.caption ? `<figcaption>${esc(i.caption)}</figcaption>` : ''}</figure>`).join('')}</div></section>`;
+      }
+      case 'say':         // one big sentence with a few words under it
+        return `<section class="blk b-say"><h3>${esc(b.title)}</h3>${b.body ? `<p>${esc(b.body)}</p>` : ''}</section>`;
+      case 'bento': {     // rounded tiles packed tight on 24 columns. `at` = column / row / columns wide / rows tall. `m` = columns (of 2) and shape on a phone.
+        const tile = (i) => {
+          const [c, r, cs, rs] = i.at, look = `--a:${r} / ${c} / span ${rs || 1} / span ${cs};--m:${i.m[0]};--mr:${i.m[1]};${i.bg ? `background:${esc(i.bg)};` : ''}${i.fg ? `color:${esc(i.fg)};` : ''}${i.pos ? `--pos:${esc(i.pos)};` : ''}`;
+          if (i.big) return `<li class="bt num${i.line ? ' line' : ''}" style="${look}"><b>${esc(i.big)}</b><span>${esc(i.label)}</span></li>`;
+          return `<li class="bt${i.fit === 'contain' ? ' whole' : ''}${i.caption ? ' cap' : ''}" style="${look}"><picture>${i.still ? `<source media="(prefers-reduced-motion: reduce)" srcset="${esc(i.still)}">` : ''}<img class="${esc(i.look || '')}" src="${esc(i.src)}" alt="${esc(i.alt || '')}" width="${i.w}" height="${i.h}" loading="lazy" decoding="async"></picture>${i.caption ? `<span class="bt-c">${esc(i.caption)}</span>` : ''}</li>`;
+        };
+        return `<section class="blk b-bento">${b.title ? head(b) : ''}<ul class="bt-g" style="--rows:${b.rows.map((r) => `calc(var(--page) * ${r})`).join(' ')}">${b.items.map(tile).join('')}</ul></section>`;
+      }
+      case 'lineup':      // models side by side at the same scale
+        return `<section class="blk b-lineup${b.small ? ' small' : ''}">${head(b)}<ol style="--n:${b.items.length};--lh:${b.height || .3}">${b.items.map((i) => `<li class="${i.hot ? 'hot' : ''}"><span class="lp"><img src="${esc(i.src)}" alt="${esc(i.name)}" width="${i.w}" height="${i.h}" style="height:${i.tall}%" loading="lazy" decoding="async"></span><b>${esc(i.name)}</b>${i.tag ? `<i>${esc(i.tag)}</i>` : ''}${i.note ? `<p>${esc(i.note)}</p>` : ''}</li>`).join('')}</ol></section>`;
+      case 'rings': {     // round sizes drawn at the same scale
+        const max = Math.max(...b.items.map((i) => i.d));
+        return `<figure class="blk b-rings">${head(b)}<ul>${b.items.map((i) => `<li class="${i.hot ? 'hot' : ''}"><i style="--d:${(i.d / max).toFixed(4)}"></i><b>${esc(i.d)} mm</b><span>${esc(i.label)}</span></li>`).join('')}</ul>${cap}</figure>`;
+      }
+      case 'voices':      // short quotes in a row
+        return `<section class="blk b-voices">${head(b)}<div>${b.items.map((i) => `<blockquote>\u201C${esc(i)}\u201D</blockquote>`).join('')}</div></section>`;
+      case 'sheets':      // printed boards, each one opens the PDF
+        return `<section class="blk b-sheets">${head(b)}<div>${b.items.map((i) => `<a href="${esc(b.pdf)}#page=${i.page}" target="_blank" rel="noopener"><img src="${esc(i.src)}" alt="${esc(i.alt)}" width="${i.w}" height="${i.h}" loading="lazy" decoding="async"><span>${esc(i.label)}</span></a>`).join('')}</div></section>`;
       case 'stats':
         return `<section class="blk b-stats">${b.items.map((i) => `<div><div class="n" data-n="${Number(i.n)}">${fmt(i.n)}</div><div class="l">${esc(i.label)}</div></div>`).join('')}</section>`;
       case 'gallery':
@@ -393,20 +445,21 @@
     const arn = t.w / t.h;
     const next = neighbour(p, 1);
     const facts = [['Year', p.year], ['Role', p.role], ['Tools', p.tools], ['Status', p.status]].filter((f) => f[1]);
+    const list = `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
     caseBody.innerHTML = `
-      <header class="ch ${p.cover ? 'covered' : arn < 1.05 ? 'split' : arn >= 1.5 ? 'stack wide' : 'stack'}">
+      ${p.show ? packs(p) + `<div class="pk-facts">${list}</div>` : `<header class="ch ${p.cover ? 'covered' : arn < 1.05 ? 'split' : arn >= 1.5 ? 'stack wide' : 'stack'}">
         ${p.cover
-    ? `<div class="ch-media ${coverClass(p)}" style="${coverStyle(p)}"><span class="cv-art">${coverArt(p)}</span></div>`
+    ? `<div class="ch-media ${coverClass(p)}" style="${coverStyle(p)}"><span class="cv-art">${p.cover.pair ? `<img class="cv-pair" src="${esc(p.cover.pair)}" alt="" decoding="async">` : ''}${coverArt(p)}</span></div>`
     : `<div class="ch-media" style="--arn:${arn};aspect-ratio:${t.w}/${t.h};${t.bg ? `background:${esc(t.bg)}` : ''}">${media(t, true)}</div>`}
         <div class="ch-meta">
           <p class="eyebrow">${p.cats.map(esc).join(' · ')}</p>
           <h1 id="caseTitle">${whole(p.title)}</h1>
           <p class="one">${esc(p.one)}</p>
-          <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+          ${list}
           ${issueOf(p.id) ? `<a class="buy" href="magazine/?p=${encodeURIComponent(p.id)}">Open the magazine</a>` : ''}
           ${p.links?.length ? `<div class="links">${p.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} &#8599;</a>`).join('')}</div>` : ''}
         </div>
-      </header>
+      </header>`}
       <div class="blocks">${p.blocks.map(block).join('')}</div>
       <footer class="next"><div class="next-pin"><span class="mono">Next project${reduced ? '' : '<i>Keep scrolling to open it</i>'}</span>
         <button type="button" data-next="${esc(next.id)}" style="${photoStyle(next)}"><span class="next-x"><span class="t">${whole(next.title)}</span><span class="o">${esc(next.one)}</span></span>${photo(next)}</button></div>
@@ -646,6 +699,12 @@
     });
 
     // The take-apart 3D pack. Without 3D, the picture and the list of parts stay.
+    $$('.b-packs', root).forEach((pk) => {
+      import('./packs.js?v=1227z').then((m) => m.start(pk, JSON.parse(pk.dataset.cfg), reduced, caseScroll)).catch((err) => { console.error(err); pk.classList.add('flat'); });
+    });
+    // Pictures below the screen start loading well before they are reached.
+    const early = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.loading = 'eager'; early.unobserve(e.target); } }), { root: caseScroll, rootMargin: '1400px 0px' });
+    $$('img[loading="lazy"]', root).forEach((i) => early.observe(i));
     $$('.b-anatomy', root).forEach((an) => {
       import('./anatomy.js?v=1227p').then((m) => m.start(an, JSON.parse(an.dataset.cfg), reduced)).catch((err) => console.error(err));
     });
