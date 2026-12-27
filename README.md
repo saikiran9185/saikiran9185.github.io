@@ -77,8 +77,9 @@ A `bento` has 24 columns. `rows` are row heights as a part of the page width (`0
 Use `src`, `w`, `h`, `alt` for a picture (`"fit": "contain"` shows it whole on `bg`), or `big` and `label` for a number or colour.
 
 ### A page that opens in 3D
-Add `show` to a project (see Salt & Pepper). `assets/packs.js` moves the packs while you scroll: all characters, one slow turn,
-both packs, then the light tile opens to full width and the pack comes apart. With "reduce motion" on, it shows one picture and the words.
+Add `show` to a project (see Salt & Pepper). `assets/packs.js` has five parts: the title, all characters, the comic sides,
+both packs, then the light tile opens to full width and the pack comes apart. Scrolling on the picture goes one face (or one side)
+at a time and waits at each. Scrolling on the words or the black goes to the next part. On a phone, one swipe is one step. With "reduce motion" on, it shows one picture and the words.
 
 `text` takes `"big": true` for story headings, and pictures always fill the page width.
 

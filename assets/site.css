@@ -438,7 +438,7 @@ figcaption { font-size: 16px; line-height: 1.4; color: var(--c-muted); margin-to
 .b-anatomy .an-ink button[aria-pressed="true"] { background: #1E1E1E; color: #F8F8F3; }
 @media (max-width: 760px) { .an-tag { font-size: 14px; max-width: 34vw; } .an-tag span { display: none; } .an-tag.r { padding-left: 26px; } .an-tag.l { padding-right: 26px; } .an-tag::before { width: 20px; } }
 /* The 3D packs that open a project page (assets/packs.js). Words on the page colour, packs in a light rounded tile that opens to full width at the end. */
-.b-packs { height: 740svh; margin: -24px calc(50% - var(--page-w, 100vw) / 2) 0; color: var(--c-fg); --side: calc(50% - var(--page) / 2); }
+.b-packs { height: 550svh; margin: -24px calc(50% - var(--page-w, 100vw) / 2) 0; color: var(--c-fg); --side: calc(50% - var(--page) / 2); }
 .pk-pin { position: sticky; top: var(--top-h); height: calc(100svh - var(--top-h)); overflow: hidden; }
 .pk-stage { position: absolute; inset: 0; background: #E6E6E4; --l: calc(var(--side) + var(--page) * .46); --r: var(--side); --t: 14px; --b: 20px; --rad: clamp(18px, calc(var(--page) * .027), 44px); clip-path: inset(var(--t) var(--r) var(--b) var(--l) round var(--rad)); }
 .pk-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; touch-action: pan-y; cursor: grab; outline: none; }
@@ -446,6 +446,9 @@ figcaption { font-size: 16px; line-height: 1.4; color: var(--c-muted); margin-to
 .b-packs.ready canvas { opacity: 1; }
 .pk-ring { position: absolute; top: var(--t); right: var(--r); bottom: var(--b); left: var(--l); border-radius: var(--rad); pointer-events: none; }
 canvas:focus-visible ~ .pk-ring { box-shadow: inset 0 0 0 3px #1E1E1E; }
+.pk-note { position: absolute; left: var(--l); right: var(--r); bottom: calc(var(--b) + clamp(14px, 2.2svh, 26px)); margin: 0; display: flex; justify-content: center; gap: 14px; font-size: 16px; line-height: 1.3; color: #55554F; pointer-events: none; opacity: 0; }
+.pk-note b { color: #1E1E1E; font-variant-numeric: tabular-nums; }
+.pk-out { position: absolute; left: var(--side); bottom: calc(20px + clamp(14px, 2.2svh, 26px)); margin: 0; font-size: 16px; line-height: 1.3; color: var(--c-muted); pointer-events: none; opacity: 0; }
 .pk-still { position: absolute; left: calc(50% + var(--page) * .23); top: 50%; height: 66%; width: auto; max-width: none; transform: translate(-50%, -50%); transition: opacity .3s; }
 .b-packs.ready .pk-still { opacity: 0; pointer-events: none; }
 .pk-step { position: absolute; left: var(--side); top: 50%; width: min(calc(var(--page) * .46 - 40px), 640px); transform: translateY(calc(-50% + var(--in, 0) * 28px)); visibility: hidden; }
@@ -472,7 +475,7 @@ canvas:focus-visible ~ .pk-ring { box-shadow: inset 0 0 0 3px #1E1E1E; }
 .flat .pk-stage { position: static; clip-path: none; border-radius: var(--rad); display: grid; place-items: center; padding: 6%; }
 .flat .pk-still { position: static; transform: none; height: min(64svh, 80vw); }
 .flat .pk-step { position: static; width: auto; transform: none; visibility: visible; }
-.flat canvas, .flat .pk-ring, .flat .pk-tags, .flat .pk-now, .flat .pk-faces { display: none; }
+.flat canvas, .flat .pk-note, .flat .pk-out, .flat .pk-ring, .flat .pk-tags, .flat .pk-now, .flat .pk-faces { display: none; }
 .pk-facts { margin: clamp(28px, 4vw, 64px) 0 clamp(48px, 7vw, 96px); }
 .pk-facts .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px 40px; margin: 0; }
 @media (max-width: 760px) {

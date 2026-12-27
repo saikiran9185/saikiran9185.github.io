@@ -341,7 +341,8 @@
     const say = (x) => `<h2>${esc(x.title)}</h2><p>${esc(x.body)}</p>`;
     return `<section class="b-packs" data-cfg="${esc(JSON.stringify(cfg))}"><div class="pk-pin">
       <div class="pk-stage"><img class="pk-still" src="${esc(s.still)}" alt="${esc(s.alt)}">
-        <canvas tabindex="0" role="img" aria-label="${esc(s.alt)}. Drag sideways or use the arrow keys to turn it."></canvas><i class="pk-ring"></i></div>
+        <canvas tabindex="0" role="img" aria-label="${esc(s.alt)}. Drag sideways or use the arrow keys to turn it."></canvas><i class="pk-ring"></i><p class="pk-note" aria-hidden="true"></p></div>
+      <p class="pk-out" aria-hidden="true">Scroll here for the next part</p>
       <div class="pk-step pk-1"><p class="eyebrow">${p.cats.map(esc).join(' · ')}</p><h1 id="caseTitle">${whole(p.title)}</h1><p class="one">${esc(p.one)}</p>
         ${issueOf(p.id) ? `<a class="buy" href="magazine/?p=${encodeURIComponent(p.id)}">Open the magazine</a>` : ''}</div>
       <div class="pk-step">${say(s.steps[0])}<p class="pk-now" aria-live="off"></p>
@@ -614,7 +615,7 @@
     const now = performance.now();
     if (now > inertia || now - lastWheel > 110) { inertia = 0; return; }
     lastWheel = now; e.preventDefault();
-  }, { passive: false });
+  }, { passive: false, capture: true });
 
   function onCaseScroll() {
     const max = caseScroll.scrollHeight - caseScroll.clientHeight, end = max - run;
@@ -700,7 +701,7 @@
 
     // The take-apart 3D pack. Without 3D, the picture and the list of parts stay.
     $$('.b-packs', root).forEach((pk) => {
-      import('./packs.js?v=1228a').then((m) => m.start(pk, JSON.parse(pk.dataset.cfg), reduced, caseScroll)).catch((err) => { console.error(err); pk.classList.add('flat'); });
+      import('./packs.js?v=1228b').then((m) => m.start(pk, JSON.parse(pk.dataset.cfg), reduced, caseScroll)).catch((err) => { console.error(err); pk.classList.add('flat'); });
     });
     // Pictures below the screen start loading well before they are reached.
     const early = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.loading = 'eager'; early.unobserve(e.target); } }), { root: caseScroll, rootMargin: '1400px 0px' });
