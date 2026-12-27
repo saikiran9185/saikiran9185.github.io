@@ -4,7 +4,7 @@ import {
   Scene, PerspectiveCamera, WebGLRenderer, Group, Mesh, MeshPhysicalMaterial, MeshBasicMaterial, PlaneGeometry, CanvasTexture,
   Color, Vector3, Box3, PMREMGenerator, DirectionalLight, NeutralToneMapping, SRGBColorSpace, BackSide, BoxGeometry, GLTFLoader,
 } from './vendor/three.bundle.js';
-import { shinyGold } from './gold.js?v=1231l';
+import { shinyGold } from './gold.js?v=1231m';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t) => t * t * (3 - 2 * t);

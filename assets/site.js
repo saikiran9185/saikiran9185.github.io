@@ -248,7 +248,7 @@
     // Without 3D, or when the visitor asks for less motion, the steps stay as a plain list with the picture.
     if (reduced) return;
     el.classList.add('live');
-    import('./stage.js?v=1231l').then((m) => m.start(el, s)).catch((err) => { el.classList.remove('live'); console.error(err); });
+    import('./stage.js?v=1231m').then((m) => m.start(el, s)).catch((err) => { el.classList.remove('live'); console.error(err); });
   }
   new IntersectionObserver((es) => $('#top').classList.toggle('stuck', !es[0].isIntersecting)).observe($('.mast'));
 
@@ -833,7 +833,7 @@
 
     // The take-apart 3D pack. Without 3D, the picture and the list of parts stay.
     $$('.b-packs', root).forEach((pk) => {
-      const file = import(`./${pk.dataset.scene}.js?v=1231l`);
+      const file = import(`./${pk.dataset.scene}.js?v=1231m`);
       state.landed.then(() => { const now = state.current?.p; if (now?.show?.box && !reduced && pk.isConnected) seat(now); return file; }).then((m) => pk.isConnected && m.start(pk, JSON.parse(pk.dataset.cfg), reduced, caseScroll)).catch((err) => { console.error(err); pk.classList.add('flat'); });
     });
     // Pictures below the screen start loading well before they are reached.

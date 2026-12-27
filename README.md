@@ -145,5 +145,5 @@ In `content/site.json`:
 - `site.hero`: the object beside the headline (`front`). Add `back` to stand a second one behind it. Both stand big on the right and are cut off exactly at the Projects line (`.pair` in `site.css`, sizes as shares of `--u`; `--sill` is measured by `site.js`). The soft shadow on the back object is part of its picture, so remake `front-lota.webp` if the sizes change.
 
 Files: `magazine/reader.js` is the 3D magazine, `assets/stage.js` the bottle, `assets/vendor/three.bundle.js` is
-three.js 0.188 (MIT). To rebuild it, bundle `three.entry.js` with esbuild. `magazine/sample/` is the source of the first
-Lota Spray magazine. Without 3D, the magazine shows its pages one under the other.
+three.js 0.188 (MIT). To rebuild it, bundle `three.entry.js` with esbuild. `magazine/sample/` is the source of the
+Lota Spray magazine (20 pages, one `.page` each; its pictures are saved as `media/magazines/lota-spray/01.webp` to `20.webp`, 1400 x 1848). Without 3D, the magazine shows its pages one under the other.

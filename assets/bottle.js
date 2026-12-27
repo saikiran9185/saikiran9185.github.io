@@ -6,8 +6,8 @@
 import {
   Group, Mesh, MeshStandardMaterial, MeshBasicMaterial, BufferGeometry, BufferAttribute, Box3, Vector3, GLTFLoader,
 } from './vendor/three.bundle.js';
-import { shinyGold } from './gold.js?v=1231l';
-import { run, clamp, ease, span, mix, move, part01, over, softDisc } from './scroll3d.js?v=1231l';
+import { shinyGold } from './gold.js?v=1231m';
+import { run, clamp, ease, span, mix, move, part01, over, softDisc } from './scroll3d.js?v=1231m';
 
 const NECK = 1.05, RIDE = 1.35, FOOT = 2.95, SWAP = 3.05, PRESS = 3.95, BURST = 4.4, DONE = 5.5, MIST = 1700;      // where things happen on the scroll; how long the mist takes (ms)
 const plan = {

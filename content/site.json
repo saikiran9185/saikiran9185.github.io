@@ -189,12 +189,12 @@
   "issues": [
     {
       "id": "lota-spray",
-      "pages": 12,
+      "pages": 20,
       "ext": "webp",
       "photo": "media/lota-spray/bottle.webp",
       "fit": "object",
       "bg": "#DEDEDF",
-      "v": 12272
+      "v": 1798373784
     },
     {
       "id": "ruby",
