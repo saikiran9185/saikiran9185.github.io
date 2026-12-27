@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..800;1,300..800&display=swap">
-<link rel="stylesheet" href="reader.css?v=1227k">
+<link rel="stylesheet" href="reader.css?v=1227l">
 <link rel="modulepreload" href="../assets/vendor/three.bundle.js">
 </head>
 <body>
@@ -30,8 +30,16 @@
   <span id="where" aria-live="polite"></span>
   <button type="button" id="next" aria-label="Next page">&#8594;</button>
   <button type="button" id="zoom" class="word" aria-pressed="false">Zoom in</button>
+  <button type="button" id="share" class="word">Embed</button>
   <a id="more" class="word" href="#"></a>
 </nav>
-<script type="module" src="reader.js?v=1227h"></script>
+<dialog id="embed" aria-labelledby="embed-title">
+  <h2 id="embed-title">Put this magazine on a website</h2>
+  <p>Copy the code and paste it where the website lets you add HTML or an embed.</p>
+  <textarea id="code" readonly rows="5" spellcheck="false" aria-label="Embed code"></textarea>
+  <label><input type="checkbox" id="from"> Open at page <span id="from-page"></span></label>
+  <div class="row"><button type="button" id="copy">Copy the code</button><button type="button" id="shut">Close</button><span id="copied" role="status"></span></div>
+</dialog>
+<script type="module" src="reader.js?v=1227j"></script>
 </body>
 </html>

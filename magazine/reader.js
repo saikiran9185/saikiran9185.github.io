@@ -13,6 +13,7 @@ const $ = (s) => document.querySelector(s);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mix = (a, b, t) => a + (b - a) * t;
 const smooth = (t) => { const x = clamp(t); return x * x * (3 - 2 * x); };
+const embed = new URLSearchParams(location.search).has('embed');   // shown inside another website
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let W = 2.25; const H = 2.97;      // 225 x 297 mm; `size` in `issues` ([width, height] in mm) sets another shape
@@ -39,6 +40,11 @@ async function boot() {
   const after = list[(list.indexOf(issue) + 1) % list.length];
   $('#more').textContent = `Next: ${data.projects.find((p) => p.id === after.id).title}`;
   $('#more').href = `?p=${after.id}`;
+  if (embed) {
+    document.body.classList.add('embed');
+    $('#more').textContent = 'Open full size'; $('#more').href = `?p=${issue.id}`; $('#more').target = '_blank'; $('#more').rel = 'noopener';
+  }
+  share(issue, project);
 
   // The fold-out: `at` is its left page, `flap` the width of a flap in mm, `back` the colour of the outside of the flaps.
   const fold = issue.fold && { at: issue.fold.at, w: H * issue.fold.flap / issue.size[1], back: issue.fold.back || '#ffffff', src: (side) => src(1).replace('/01.', side < 0 ? '/fold-left.' : '/fold-right.') };
@@ -51,6 +57,25 @@ async function boot() {
     $('#flat').innerHTML = Array.from({ length: count }, (_, i) => (fold?.at === i + 1 ? flat(fold.src(-1), 'Fold-out, left flap', fold.w) : '')
       + flat(src(i + 1), `Page ${i + 1}`, W) + (fold?.at === i ? flat(fold.src(1), 'Fold-out, right flap', fold.w) : '')).join('');
   }
+}
+
+// The window with the code that puts this magazine on another website.
+function share(issue, project) {
+  const box = $('#embed'), code = $('#code'), from = $('#from'), here = () => Number(location.hash.slice(1)) || 1;
+  const write = () => {
+    const url = new URL(`?p=${issue.id}&embed=1${from.checked && here() > 1 ? `#${here()}` : ''}`, (/^(localhost|127\.)/.test(location.hostname) ? 'https://saikiran9185.github.io' : location.origin) + location.pathname);   // a preview still gives the public address
+    const name = `${project.title}, 3D magazine`.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    code.value = `<iframe src="${url.href.replace(/&/g, '&amp;')}" title="${name}" width="100%" height="600" style="border:0" allowfullscreen loading="lazy"></iframe>`;
+    $('#copied').textContent = '';
+  };
+  $('#share').onclick = () => { $('#from-page').textContent = here(); from.closest('label').hidden = here() < 2; write(); box.showModal(); code.select(); };
+  from.onchange = write;
+  $('#copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(code.value); $('#copied').textContent = 'Copied'; }
+    catch { code.focus(); code.select(); $('#copied').textContent = 'Press Ctrl or Cmd + C to copy'; }
+  };
+  $('#shut').onclick = () => box.close();
+  box.onclick = (e) => { if (e.target === box) box.close(); };
 }
 
 function read({ count, src, fold }) {
@@ -279,7 +304,7 @@ function read({ count, src, fold }) {
     if (fold && !stay) {
       beat = m === foldM && !now ? .7 : 0;
       flapTo(m === foldM && now ? 1 : 0, now);
-      if (m === foldM) tell('Click a flap to fold it in or out.', 'Swipe to go on. Pinch to zoom.');
+      if (m === foldM) tell(narrow() ? 'Drag sideways to go on.' : 'Click a flap to fold it in or out.', 'Swipe to go on. Pinch to zoom.');
       else if (leafOf(was) === foldM) quiet();
     }
     label(); keepNear(); wake();
@@ -490,6 +515,7 @@ function read({ count, src, fold }) {
 
   let roll = 0, rollAt = 0;
   canvas.addEventListener('wheel', (e) => {
+    if (embed && zoomed === 1 && !e.ctrlKey && !e.metaKey && Math.abs(e.deltaY) >= Math.abs(e.deltaX)) return;   // the website around it keeps scrolling
     e.preventDefault();
     if (e.ctrlKey || e.metaKey) return zoomTo(zoomed * Math.exp(-e.deltaY * .01), spot(e));
     if (zoomed > 1) { const u = 2 * cam.d * tanV / canvas.clientHeight; panX += e.deltaX * u; panY -= e.deltaY * u; limit(); return wake(); }
@@ -503,7 +529,7 @@ function read({ count, src, fold }) {
   $('#slide').oninput = (e) => { const v = Number(e.target.value); show(narrow() ? v + 1 : v === 0 ? 1 : Math.min(count, v * 2)); };
   $('#zoom').onclick = () => zoomTo(zoomed > 1 ? 1 : narrow() ? (atFold() ? 3.2 : 2.1) : 1.9);
   addEventListener('keydown', (e) => {
-    if (e.target.id === 'slide' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if ($('#embed').open || e.target.id === 'slide' || e.metaKey || e.ctrlKey || e.altKey) return;
     const f = { ArrowRight: () => step(1), ArrowLeft: () => step(-1), Home: () => show(1), End: () => show(count), '+': () => zoomTo(zoomed * 1.4), '=': () => zoomTo(zoomed * 1.4), '-': () => zoomTo(zoomed / 1.4), Escape: () => { look.yaw = look.pitch = null; zoomTo(1); } }[e.key];
     if (f) { e.preventDefault(); quiet(); f(); }
   });

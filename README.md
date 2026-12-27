@@ -128,6 +128,8 @@ in `content/site.json` to make them live for everyone.
 There are two views of each project. The front page is a shop: photo, name, one line and a button.
 The button opens `magazine/?p=<project>`, where the project's magazine is a 3D object with pages that bend and turn.
 
+**Embed:** the Embed button in a magazine gives the code for other websites. `&embed=1` is the clean view without the links above; `#10` opens it at page 10.
+
 **Put your own magazine in:** design it at 225 x 297 mm with 8, 12, 16, 20 or 24 pages, export a PDF, name it after the
 project (`ruby.pdf`), drop it in `My magazines/` and double-click `Add my magazines.command`. It makes
 `media/magazines/<project>/01.jpg, 02.jpg ...` and updates the page count. `My magazines/` is not published.
