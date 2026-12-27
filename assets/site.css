@@ -309,9 +309,9 @@ h2 { font-size: calc(clamp(22px, 2.4vw, 32px) * var(--title-scale)); font-variat
 .ch.covered .ch-media { width: 100%; height: min(76vh, 56vw); display: flex; }
 .ch-media.cv { background: var(--cv-bg); }
 .ch.covered .cv-art { width: 100%; height: 100%; }
-/* One object (or a pair) standing whole in the middle of the colour. */
+/* One object standing whole in the middle of the colour. */
 .ch.covered .cv-object .cv-art { display: flex; align-items: flex-end; justify-content: center; gap: 3%; padding: clamp(20px, 5vh, 56px); }
-.ch.covered .cv-object .cv-art img { height: 100%; width: auto; max-width: 100%; object-fit: contain; } .ch.covered .cv-object .cv-art .cv-pair { height: 50%; max-width: 45%; }
+.ch.covered .cv-object .cv-art img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
 .ch.covered .cv-text { container-type: inline-size; color: var(--cv-fg); } .ch.covered .cv-text .cv-art { display: grid; place-items: center; }
 .ch.covered .cv-word { transform: translateY(12%); font-size: min(30cqw, 52vh); line-height: 1.3; white-space: nowrap; }
 .ch.covered .ch-meta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; }
@@ -440,14 +440,14 @@ figcaption { font-size: 16px; line-height: 1.4; color: var(--c-muted); margin-to
 /* The 3D packs that open a project page (assets/packs.js). Words on the page colour, packs in a light rounded tile that opens to full width at the end. */
 .b-packs { height: 550svh; margin: -24px calc(50% - var(--page-w, 100vw) / 2) 0; color: var(--c-fg); --side: calc(50% - var(--page) / 2); }
 .pk-pin { position: sticky; top: var(--top-h); height: calc(100svh - var(--top-h)); overflow: hidden; }
-.pk-stage { position: absolute; inset: 0; background: #E6E6E4; --l: calc(var(--side) + var(--page) * .46); --r: var(--side); --t: 14px; --b: 20px; --rad: clamp(18px, calc(var(--page) * .027), 44px); clip-path: inset(var(--t) var(--r) var(--b) var(--l) round var(--rad)); }
+.pk-stage { position: absolute; inset: 0; background: var(--pk-tile, #E6E6E4); --l: calc(var(--side) + var(--page) * .46); --r: var(--side); --t: 14px; --b: 20px; --rad: clamp(18px, calc(var(--page) * .027), 44px); clip-path: inset(var(--t) var(--r) var(--b) var(--l) round var(--rad)); }
 .pk-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; touch-action: pan-y; cursor: grab; outline: none; }
 .pk-stage canvas:active { cursor: grabbing; }
 .b-packs.ready canvas { opacity: 1; }
 .pk-ring { position: absolute; top: var(--t); right: var(--r); bottom: var(--b); left: var(--l); border-radius: var(--rad); pointer-events: none; }
 canvas:focus-visible ~ .pk-ring { box-shadow: inset 0 0 0 3px #1E1E1E; }
-.pk-note { position: absolute; left: var(--l); right: var(--r); bottom: calc(var(--b) + clamp(14px, 2.2svh, 26px)); margin: 0; display: flex; justify-content: center; gap: 14px; font-size: 16px; line-height: 1.3; color: #55554F; pointer-events: none; opacity: 0; }
-.pk-note b { color: #1E1E1E; font-variant-numeric: tabular-nums; }
+.pk-note { position: absolute; left: calc((100% + var(--l) - var(--r)) / 2); bottom: calc(var(--b) + clamp(10px, 1.6svh, 18px)); transform: translateX(-50%); margin: 0; padding: 8px 18px; border-radius: 99px; background: var(--pk-pill, #E6E6E4); white-space: nowrap; display: flex; gap: 14px; font-size: 16px; line-height: 1.3; color: var(--pk-say, #55554F); pointer-events: none; opacity: 0; }
+.pk-note b { color: var(--pk-count, #1E1E1E); font-variant-numeric: tabular-nums; }
 .pk-out { position: absolute; left: var(--side); bottom: calc(20px + clamp(14px, 2.2svh, 26px)); margin: 0; font-size: 16px; line-height: 1.3; color: var(--c-muted); pointer-events: none; opacity: 0; }
 .pk-still { position: absolute; left: calc(50% + var(--page) * .23); top: 50%; height: 66%; width: auto; max-width: none; transform: translate(-50%, -50%); transition: opacity .3s; }
 .b-packs.ready .pk-still { opacity: 0; pointer-events: none; }
@@ -465,11 +465,12 @@ canvas:focus-visible ~ .pk-ring { box-shadow: inset 0 0 0 3px #1E1E1E; }
 .pk-faces button:hover { opacity: .85; }
 .pk-faces button[aria-pressed="true"] { opacity: 1; background: rgb(255 255 255 / .12); }
 .pk-faces img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; filter: invert(1); }      /* white line on black */
-.pk-tags { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; color: #1E1E1E; }
-.pk-tag { position: absolute; left: 0; top: 0; visibility: hidden; display: grid; width: max-content; max-width: 280px; padding-left: 74px; font-size: 18px; line-height: 1.3; }
-.pk-tag span { font-size: 15px; color: #55554F; }
+.pk-tags { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; color: var(--pk-ink, #1E1E1E); }
+.pk-tag { position: absolute; left: 0; top: 0; visibility: hidden; display: grid; width: max-content; max-width: min(360px, 30vw); padding-left: 74px; font-size: 18px; line-height: 1.3; }
+.pk-tag span { font-size: 15px; color: var(--pk-soft, #55554F); }
 .pk-tag::before { content: ""; position: absolute; left: 0; top: 50%; width: 60px; height: 1px; background: currentColor; }
-.b-packs:not(.flat) .pk-last { left: calc(var(--side) + var(--page) * .04); width: min(calc(var(--page) * .34), 520px); color: #1E1E1E; }      /* these words sit inside the light tile */
+.pk-tag.side { padding: 0 0 0 48px; } .pk-tag.side::before { width: 36px; } .pk-tag.side.l { --reach: calc(var(--page) * .04 + 22px); padding: 0 calc(var(--reach) + 12px) 0 0; text-align: right; } .pk-tag.side.l::before { left: auto; right: 0; width: var(--reach); }      /* passes the wider ring */
+.b-packs:not(.flat) .pk-last { left: calc(var(--side) + var(--page) * .04); width: min(calc(var(--page) * .34), 520px); color: var(--pk-ink, #1E1E1E); }      /* these words sit inside the light tile */
 .b-packs.flat { height: auto; }
 .flat .pk-pin { position: static; height: auto; display: grid; gap: 40px; padding: 48px 0; width: var(--page); margin: 0 auto; }
 .flat .pk-stage { position: static; clip-path: none; border-radius: var(--rad); display: grid; place-items: center; padding: 6%; }
@@ -485,7 +486,7 @@ canvas:focus-visible ~ .pk-ring { box-shadow: inset 0 0 0 3px #1E1E1E; }
   .pk-step h2 { font-size: 38px; } .pk-step h1 { font-size: clamp(54px, 18vw, 92px); }
   .pk-step p { margin-top: 10px; max-width: none; } .pk-step .eyebrow { margin-bottom: 8px; } .pk-step .buy { margin-top: 16px; }
   .pk-step .pk-now { margin-top: 12px; min-height: 2.9em; } .pk-faces { margin: 4px 0 0; flex-wrap: nowrap; justify-content: space-between; } .pk-faces button { width: 15%; padding: 6px; }
-  .pk-tag { padding-left: 26px; font-size: 15px; max-width: 38vw; } .pk-tag span { display: none; } .pk-tag::before { width: 20px; }
+  .pk-tag { padding-left: 26px; font-size: 15px; max-width: 38vw; } .pk-tag.side { padding-left: 24px; } .pk-tag.side.l { --reach: calc(var(--page) * .07 + 10px); padding: 0 calc(var(--reach) + 6px) 0 0; } .pk-tag.side::before { width: 18px; } .pk-tag span { display: none; } .pk-tag::before { width: 20px; }
 }
 
 /* Rounded tiles packed tight, like the Behance boards. Row heights follow the page width, so the picture never changes shape. */

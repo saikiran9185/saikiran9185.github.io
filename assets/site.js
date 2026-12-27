@@ -335,20 +335,19 @@
 
   const head = (b) => (b.title ? `<header class="blk-h"><h3>${esc(b.title)}</h3>${b.body ? `<p>${esc(b.body)}</p>` : ''}</header>` : '');
 
-  // The scroll-driven 3D packs that open a project page (assets/packs.js moves them).
+  // The 3D that opens a project page. assets/scroll3d.js scrolls it; `scene` names the file that builds it (packs.js, bottle.js).
   function packs(p) {
-    const s = p.show, cfg = { model: s.model, crop: s.crop, parts: s.parts, prints: s.prints, other: s.other };
+    const s = p.show, cfg = { ...s, steps: undefined }, tone = s.tone ? ` style="--pk-tile:${esc(s.tone.tile)};--pk-ink:${esc(s.tone.ink)};--pk-soft:${esc(s.tone.soft)};--pk-pill:${esc(s.tone.ink)};--pk-say:#D5D7D9;--pk-count:#fff"` : '';
     const say = (x) => `<h2>${esc(x.title)}</h2><p>${esc(x.body)}</p>`;
-    return `<section class="b-packs" data-cfg="${esc(JSON.stringify(cfg))}"><div class="pk-pin">
+    const faces = s.prints && `<div class="pk-faces">${s.prints.map((x, i) => `<button type="button" data-face="${i}" aria-pressed="${i === 0}" aria-label="${esc(x.label)}"><img src="${esc(x.face)}" alt=""></button>`).join('')}</div>`;
+    return `<section class="b-packs"${tone} data-scene="${esc(s.scene)}" data-cfg="${esc(JSON.stringify(cfg))}"><div class="pk-pin">
       <div class="pk-stage"><img class="pk-still" src="${esc(s.still)}" alt="${esc(s.alt)}">
         <canvas tabindex="0" role="img" aria-label="${esc(s.alt)}. Drag sideways or use the arrow keys to turn it."></canvas><i class="pk-ring"></i><p class="pk-note" aria-hidden="true"></p></div>
       <p class="pk-out" aria-hidden="true">Scroll here for the next part</p>
       <div class="pk-step pk-1"><p class="eyebrow">${p.cats.map(esc).join(' · ')}</p><h1 id="caseTitle">${whole(p.title)}</h1><p class="one">${esc(p.one)}</p>
         ${issueOf(p.id) ? `<a class="buy" href="magazine/?p=${encodeURIComponent(p.id)}">Open the magazine</a>` : ''}</div>
-      <div class="pk-step">${say(s.steps[0])}<p class="pk-now" aria-live="off"></p>
-        <div class="pk-faces">${s.prints.map((x, i) => `<button type="button" data-face="${i}" aria-pressed="${i === 0}" aria-label="${esc(x.label)}"><img src="${esc(x.face)}" alt=""></button>`).join('')}</div></div>
-      ${s.steps.slice(1).map((x, i, a) => `<div class="pk-step${i === a.length - 1 ? ' pk-last' : ''}">${say(x)}</div>`).join('')}
-      <ul class="pk-tags">${s.parts.map((x, k) => `<li class="pk-tag"><b>${esc(x.label)}</b><span>${esc(x.sub || '')}</span></li>`).join('')}</ul>
+      ${s.steps.map((x, i, a) => `<div class="pk-step${i === a.length - 1 ? ' pk-last' : ''}">${say(x)}${x.live ? '<p class="pk-now" aria-live="off"></p>' : ''}${x.live && s.prints ? faces : ''}</div>`).join('')}
+      <ul class="pk-tags">${[...s.parts, ...(s.marks || [])].map((x) => `<li class="pk-tag${x.side ? ` side ${esc(x.side)}` : ''}"><b>${esc(x.label)}</b><span>${esc(x.sub || '')}</span></li>`).join('')}</ul>
     </div></section>`;
   }
 
@@ -450,7 +449,7 @@
     caseBody.innerHTML = `
       ${p.show ? packs(p) + `<div class="pk-facts">${list}</div>` : `<header class="ch ${p.cover ? 'covered' : arn < 1.5 ? 'split' : 'stack wide'}">
         ${p.cover
-    ? `<div class="ch-media ${coverClass(p)}" style="${coverStyle(p)}"><span class="cv-art">${p.cover.pair ? `<img class="cv-pair" src="${esc(p.cover.pair)}" alt="" decoding="async">` : ''}${coverArt(p)}</span></div>`
+    ? `<div class="ch-media ${coverClass(p)}" style="${coverStyle(p)}"><span class="cv-art">${coverArt(p)}</span></div>`
     : `<div class="ch-media" style="--arn:${arn};aspect-ratio:${t.w}/${t.h};${t.bg ? `background:${esc(t.bg)}` : ''}">${media(t, true)}</div>`}
         <div class="ch-meta">
           <p class="eyebrow">${p.cats.map(esc).join(' · ')}</p>
@@ -701,7 +700,7 @@
 
     // The take-apart 3D pack. Without 3D, the picture and the list of parts stay.
     $$('.b-packs', root).forEach((pk) => {
-      import('./packs.js?v=1228b').then((m) => m.start(pk, JSON.parse(pk.dataset.cfg), reduced, caseScroll)).catch((err) => { console.error(err); pk.classList.add('flat'); });
+      import(`./${pk.dataset.scene}.js?v=1228c`).then((m) => m.start(pk, JSON.parse(pk.dataset.cfg), reduced, caseScroll)).catch((err) => { console.error(err); pk.classList.add('flat'); });
     });
     // Pictures below the screen start loading well before they are reached.
     const early = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.loading = 'eager'; early.unobserve(e.target); } }), { root: caseScroll, rootMargin: '1400px 0px' });

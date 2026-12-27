@@ -461,11 +461,96 @@
         "line": "#34363A",
         "accent": "#D69A45"
       },
+      "show": {
+        "scene": "bottle",
+        "model": "media/lota-spray/spray.glb",
+        "still": "media/lota-spray/show-still.webp",
+        "alt": "Lota Spray, a white hair-oil bottle with a slanted spray head, beside a brass lota",
+        "tone": {
+          "tile": "#D69A45",
+          "ink": "#121315",
+          "soft": "#3B2809"
+        },
+        "steps": [
+          {
+            "title": "Hold it by the neck",
+            "body": "It is 34 mm wide. The bottle today grips like a 56 mm tube."
+          },
+          {
+            "title": "Press the slope",
+            "body": "It shows your finger where to press, and the mist goes away from your hand."
+          },
+          {
+            "title": "Twist it open",
+            "body": "The ring snaps on the first twist, so you know if the bottle was opened.",
+            "live": true
+          },
+          {
+            "title": "Seven parts and a bottle",
+            "body": "Each one is drawn to be 3D printed. No glue needed."
+          }
+        ],
+        "marks": [
+          {
+            "mm": 34,
+            "label": "34 mm",
+            "sub": "Lota Spray",
+            "side": "l"
+          },
+          {
+            "mm": 56,
+            "label": "56 mm",
+            "sub": "The bottle today",
+            "side": "r"
+          }
+        ],
+        "parts": [
+          {
+            "id": "button",
+            "label": "Button",
+            "sub": "Goes down 2.5 mm, then springs back"
+          },
+          {
+            "id": "shell",
+            "label": "Cap",
+            "sub": "The slope shows where to press"
+          },
+          {
+            "id": "ring",
+            "label": "Tamper ring",
+            "sub": "Snaps on the first twist"
+          },
+          {
+            "id": "collar",
+            "label": "Collar",
+            "sub": "Screws into the bottle"
+          },
+          {
+            "id": "stem",
+            "label": "Stem",
+            "sub": "Takes the press down to the spring"
+          },
+          {
+            "id": "spring",
+            "label": "Spring",
+            "sub": "Pushes the button back up"
+          },
+          {
+            "id": "insert",
+            "label": "Pump insert",
+            "sub": "The seat the spring pushes against"
+          },
+          {
+            "id": "bottle",
+            "label": "Bottle",
+            "sub": "Kept and refilled, 300 ml"
+          }
+        ]
+      },
       "cover": {
         "src": "media/lota-spray/bottle.webp",
         "bg": "#D69A45",
-        "fg": "#121315",
-        "pair": "media/lota-spray/lota.webp"
+        "fg": "#121315"
       },
       "tiles": [
         {
@@ -1938,6 +2023,7 @@
         }
       ],
       "show": {
+        "scene": "packs",
         "model": "media/salt-pepper/anatomy.glb",
         "still": "media/salt-pepper/show-still.webp",
         "alt": "The Salt in white and The Pepper in black, two cartons side by side",
@@ -1992,7 +2078,8 @@
         "steps": [
           {
             "title": "Six salts, one carton",
-            "body": "Same box every time. Only the mood and the comic change."
+            "body": "Same box every time. Only the mood and the comic change.",
+            "live": true
           },
           {
             "title": "Turn it, and the story moves",

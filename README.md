@@ -77,9 +77,15 @@ A `bento` has 24 columns. `rows` are row heights as a part of the page width (`0
 Use `src`, `w`, `h`, `alt` for a picture (`"fit": "contain"` shows it whole on `bg`), or `big` and `label` for a number or colour.
 
 ### A page that opens in 3D
-Add `show` to a project (see Salt & Pepper). `assets/packs.js` has five parts: the title, all characters, the comic sides,
-both packs, then the light tile opens to full width and the pack comes apart. Scrolling on the picture goes one face (or one side)
-at a time and waits at each. Scrolling on the words or the black goes to the next part. On a phone, one swipe is one step. With "reduce motion" on, it shows one picture and the words.
+Add `show` to a project (see Salt & Pepper and Lota Spray). `scene` names the file that builds it:
+
+- `packs` (`assets/packs.js`): the title, all characters, the comic sides, both packs, then the pack comes apart.
+- `bottle` (`assets/bottle.js`): the bottle beside a lota, the neck, the spray, the head opening piece by piece, then everything apart.
+
+`assets/scroll3d.js` does the scrolling for both. Scrolling on the picture goes one small step at a time (one face, one press, one piece)
+and waits at each. Scrolling on the words or the page colour goes to the next part. On a phone, one swipe is one step.
+`tone` sets the tile colour, `steps` are the words, `parts` are the labels, and `"live": true` marks the step that names the current face or piece.
+With "reduce motion" on, it shows one picture and the words.
 
 `text` takes `"big": true` for story headings, and pictures always fill the page width.
 
