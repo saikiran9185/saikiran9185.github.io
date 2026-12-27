@@ -216,6 +216,12 @@
     watchMedia($('#covers'));
   }
 
+  // The two objects beside the headline: where the idea came from, and what it became.
+  function buildPair() {
+    const h = DATA.site.hero;
+    if (h) $('#pair').innerHTML = `<img src="${esc(h.back)}" alt=""><img src="${esc(h.front)}" alt="${esc(h.alt)}">`;
+  }
+
   function buildStage() {
     const el = $('#stage'), s = DATA.stage;
     el.hidden = !(s && byId[s.id]);
@@ -334,6 +340,8 @@
         return `<section class="blk b-text${b.big ? ' big' : ''}"><h3>${esc(b.title || '')}</h3><p>${esc(b.body)}</p></section>`;
       case 'quote':
         return `<blockquote class="blk b-quote">${esc(b.text)}</blockquote>`;
+      case 'flow':      // full-width pictures, one under the other, never cropped
+        return `<figure class="blk b-flow" style="background:${esc(b.bg || 'none')}">${b.items.map((i) => `<img src="${esc(i.src)}" width="${i.w}" height="${i.h}" alt="${esc(i.alt || '')}" loading="lazy" decoding="async">`).join('')}</figure>`;
       case 'image':
         return `<figure class="blk b-image${b.bleed ? ' bleed' : ''}"><div class="frame" style="--arn:${b.w / b.h};aspect-ratio:${b.w}/${b.h};${b.bg ? `background:${esc(b.bg)}` : ''}"><img src="${esc(b.src)}" alt="${esc(b.caption || '')}" loading="lazy" decoding="async"></div>${cap}</figure>`;
       case 'grid':
@@ -361,6 +369,12 @@
       case 'switcher':
         return `<figure class="blk b-switcher"><div class="sw"><div class="stage" style="--ar:${b.w}/${b.h}">${b.items.map((it, k) => `<img src="${esc(it.src)}" alt="${esc(it.label)}" loading="lazy" style="opacity:${k ? 0 : 1}">`).join('')}</div>`
           + `<div class="opts">${b.items.map((it, k) => `<button type="button" data-k="${k}" aria-pressed="${k === 0}">${esc(it.label)}</button>`).join('')}</div></div>${cap}</figure>`;
+      case 'anatomy':
+        return `<figure class="blk b-anatomy" data-cfg="${esc(JSON.stringify({ model: b.model, prints: b.prints, parts: b.parts }))}"><div class="an">`
+          + `<img class="an-still" src="${esc(b.still)}" alt="${esc(b.alt)}" loading="lazy"><canvas tabindex="0" role="img" aria-label="${esc(b.alt)}. Drag sideways or use the arrow keys to turn it."></canvas>`
+          + `<ul class="an-tags">${b.parts.map((x, k) => `<li class="an-tag ${k % 2 ? 'l' : 'r'}"><b>${esc(x.label)}</b><span>${esc(x.sub || '')}</span></li>`).join('')}</ul></div>`
+          + `<div class="an-ctl"><label><span>Closed</span><input type="range" min="0" max="100" value="0" aria-label="Take the pack apart"><span>Apart</span></label>`
+          + `<div class="an-ink">${b.prints.map((x, k) => `<button type="button" data-print="${k}" aria-pressed="${k === 0}">${esc(x.label)}</button>`).join('')}</div></div>${cap}</figure>`;
       case 'tester':
         return `<figure class="blk b-tester"><div class="tst"><div class="ctl"><div class="fonts">${b.fonts.map((f, k) => `<button type="button" data-f="${esc(f)}" aria-pressed="${k === 0}">${esc(f)}</button>`).join('')}</div>`
           + `<label>Size <input type="range" min="24" max="160" value="72" data-size aria-label="Text size"></label></div>`
@@ -631,6 +645,11 @@
       }, 2200);
     });
 
+    // The take-apart 3D pack. Without 3D, the picture and the list of parts stay.
+    $$('.b-anatomy', root).forEach((an) => {
+      import('./anatomy.js?v=1227p').then((m) => m.start(an, JSON.parse(an.dataset.cfg), reduced)).catch((err) => console.error(err));
+    });
+
     $$('.b-tester', root).forEach((tb) => {
       const txt = $('.txt', tb);
       $$('[data-f]', tb).forEach((b) => b.addEventListener('click', () => {
@@ -847,6 +866,7 @@
       byId = Object.fromEntries(projects.map((p) => [p.id, p]));
       applyText();
       buildChips();
+      buildPair();
       buildStage();
       buildCovers();
       buildTools();

@@ -53,7 +53,7 @@ function run(argv) {
     if (!x) { x = { id }; data.issues.push(x); const t = data.projects.find((p) => p.id === id).tiles.find((y) => y.type === 'image'); if (t) x.photo = t.src; }
     x.pages = jobs.length; x.ext = 'jpg'; x.v = Math.floor(Date.now() / 1000); changed = true;
     say(`ADDED ${id}: ${jobs.length} pages`);
-    if (jobs.length % 2) say(`  Note: ${jobs.length} is an odd number, so the back cover will be blank. For print, use 8, 12, 16, 20 pages.`);
+    if (jobs.length % 2) say(`  Note: ${jobs.length} is an odd number, so the back cover will be blank. For print, use 8, 12, 16, 20 or 24 pages.`);
     if (Math.abs(shape - 297 / 225) > .03) say(`  Note: these pages are not 225 x 297 mm in shape, so the website stretches them to fit.`);
   }
   if (changed) { write(json, JSON.stringify(data, null, 2) + (text.endsWith('\n') ? '\n' : '')); say('Done. Look at http://localhost:8095/ before you publish.'); }

@@ -54,7 +54,8 @@ media/<project>/      images, videos and GIFs for each project
 ### Block types (in the case study)
 `text`, `quote`, `image`, `video`, `gallery`, `compare` (before/after slider), `switcher` (pick a variant),
 `stats` (numbers count up), `grid` (mosaic, `span` out of 6), `swatches` (full-width colour panels),
-`bars` (small bar chart), `versus` (before/after table), `tester` (type tester), `figma` (embed a Figma prototype by share link).
+`bars` (small bar chart), `versus` (before/after table), `tester` (type tester), `figma` (embed a Figma prototype by share link),
+`flow` (full-width pictures under each other, never cropped), `anatomy` (a 3D pack you take apart, needs a .glb model).
 
 `text` takes `"big": true` for story headings, and `image` takes `"bleed": true` for full width.
 
@@ -74,7 +75,7 @@ in `content/site.json` to make them live for everyone.
 There are two views of each project. The front page is a shop: photo, name, one line and a button.
 The button opens `magazine/?p=<project>`, where the project's magazine is a 3D object with pages that bend and turn.
 
-**Put your own magazine in:** design it at 225 x 297 mm with 8, 12, 16 or 20 pages, export a PDF, name it after the
+**Put your own magazine in:** design it at 225 x 297 mm with 8, 12, 16, 20 or 24 pages, export a PDF, name it after the
 project (`ruby.pdf`), drop it in `My magazines/` and double-click `Add my magazines.command`. It makes
 `media/magazines/<project>/01.jpg, 02.jpg ...` and updates the page count. `My magazines/` is not published.
 
@@ -87,6 +88,8 @@ In `content/site.json`:
 - At the end of a project, scrolling on opens the next one. The order is the order of `issues`, then the other projects;
   photo sets follow each other separately.
 - `stage`: the 3D bottle that turns as you scroll. `model` is a .glb file with one mesh for each part.
+
+- `site.hero`: the two objects beside the headline, `back` (the lota) and `front` (the bottle).
 
 Files: `magazine/reader.js` is the 3D magazine, `assets/stage.js` the bottle, `assets/vendor/three.bundle.js` is
 three.js 0.188 (MIT). To rebuild it, bundle `three.entry.js` with esbuild. `magazine/sample/` is the source of the first

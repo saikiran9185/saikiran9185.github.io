@@ -1,5 +1,5 @@
 /* The 3D magazine. The page around it stays plain: one line of links above, one line of controls below. */
-:root { --bg: #EDEDEA; --fg: #16171A; --muted: #55595E; --line: #C9C9C4; }
+:root { --bg: #F0F1F1; --fg: #16171A; --muted: #55595E; --line: #C8CBCD; }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.4 "Hanken Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; overscroll-behavior: none; }

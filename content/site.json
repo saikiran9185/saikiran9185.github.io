@@ -67,17 +67,22 @@
     ],
     "closing": "Need a designer from January to June 2027?",
     "closingAction": "Write to me",
-    "bestNote": "Each project has a magazine. Open it and turn the pages in 3D."
+    "bestNote": "Each project has a magazine. Open it and turn the pages in 3D.",
+    "hero": {
+      "back": "media/lota-spray/lota-soft.webp",
+      "front": "media/lota-spray/bottle.webp",
+      "alt": "A brass lota, and in front of it Lota Spray, the white hair-oil bottle that started from it"
+    }
   },
   "theme": {
     "mode": "light",
     "colors": {
       "light": {
-        "bg": "#FFFFFF",
+        "bg": "#F2F2F2",
         "fg": "#16171A",
-        "muted": "#5F6368",
-        "line": "#D9D9D5",
-        "tile": "#F1F1EE",
+        "muted": "#54595F",
+        "line": "#D9D9DA",
+        "tile": "#E7E7E8",
         "accent": "#C8006E"
       },
       "dark": {
@@ -120,8 +125,8 @@
     "model": "media/lota-spray/spray.glb",
     "still": "media/lota-spray/bottle.webp",
     "alt": "Lota Spray, a white hair-oil bottle with a slanted spray head",
-    "bg": "#D69A45",
-    "fg": "#121315",
+    "bg": "#D9D9DA",
+    "fg": "#16171A",
     "steps": [
       {
         "title": "Lota Spray",
@@ -187,7 +192,7 @@
       "ext": "webp",
       "photo": "media/lota-spray/bottle.webp",
       "fit": "object",
-      "bg": "#D69A45",
+      "bg": "#DEDEDF",
       "v": 12272
     },
     {
@@ -208,12 +213,12 @@
     },
     {
       "id": "salt-pepper",
-      "pages": 8,
+      "pages": 24,
       "ext": "webp",
       "photo": "media/salt-pepper/sealed.jpg",
       "pos": "38% 50%",
       "bg": "#BFC0BD",
-      "v": 12272
+      "v": 1798345056
     },
     {
       "id": "synesthesia",
@@ -762,52 +767,158 @@
       "blocks": [
         {
           "type": "text",
-          "title": "Nobody thinks about salt until the dal tastes flat",
-          "body": "So the pack does the talking. Every carton is a character with a mood, a line and a small comic you read as you turn it in your hand.",
+          "title": "Every carton is a character",
+          "body": "Each one tells a little comic as you turn it in your hand. Six salts, one die, two inks.",
           "big": true
         },
         {
-          "type": "image",
-          "src": "media/salt-pepper/comic.jpg",
-          "w": 1600,
-          "h": 900,
-          "caption": "A comic runs around each sleeve. 3D render.",
-          "bleed": true
+          "type": "flow",
+          "bg": "#1E1E1E",
+          "items": [
+            {
+              "src": "media/salt-pepper/flow/01-opening.webp",
+              "w": 2000,
+              "h": 1486,
+              "alt": "Salt & Pepper, flavour your life. The Salt in white and The Pepper in black, side by side"
+            },
+            {
+              "src": "media/salt-pepper/flow/02-grid-1.webp",
+              "w": 2000,
+              "h": 1503,
+              "alt": "Mailer box, a wall of cartons, The Pepper in window light, The Salt on cream and pepper sachets"
+            },
+            {
+              "src": "media/salt-pepper/flow/03-the-idea.webp",
+              "w": 2000,
+              "h": 914,
+              "alt": "Nobody thinks about salt until the dal tastes flat"
+            },
+            {
+              "src": "media/salt-pepper/flow/04-six-salts.webp",
+              "w": 2000,
+              "h": 2329,
+              "alt": "Six salts, one carton: The Salt, The Show-Off, The Drama Queen, The Flirt, The Schemer and The Posh One"
+            },
+            {
+              "src": "media/salt-pepper/flow/05-comic.webp",
+              "w": 2000,
+              "h": 2043,
+              "alt": "Every sleeve is a four-panel comic: The Drama Queen, The Show-Off and The Flirt laid flat"
+            },
+            {
+              "src": "media/salt-pepper/flow/06-faces.webp",
+              "w": 2000,
+              "h": 1729,
+              "alt": "One line, 35 moods: all the drawn faces, next to a close-up of The Salt"
+            },
+            {
+              "src": "media/salt-pepper/flow/07-how-it-works.webp",
+              "w": 2000,
+              "h": 1843,
+              "alt": "Pull, tear, lift, shake. The tab peels a 6 mm strip, the lid lifts, 81 holes underneath. 145 g of salt, one die, two inks"
+            },
+            {
+              "src": "media/salt-pepper/flow/07b-take-it-apart.webp",
+              "w": 2000,
+              "h": 1543,
+              "alt": "Take it apart: outer sleeve, lid liner, body liner and neck insert"
+            }
+          ]
         },
         {
           "type": "text",
-          "title": "Same die, only the ink flips",
-          "body": "Salt is black ink on white board. Pepper is the same art, white on black. Both use one die and two inks.",
+          "title": "Open it yourself",
+          "body": "One printed sleeve, two kraft liners and a neck with 81 holes. No plastic. Pull the slider, turn the pack, and flip the ink.",
           "big": true
         },
         {
-          "type": "image",
-          "src": "media/salt-pepper/front.jpg",
-          "w": 1600,
-          "h": 900,
-          "caption": "Pull the tab, tear the strip, lift the lid and shake."
+          "type": "anatomy",
+          "model": "media/salt-pepper/anatomy.glb",
+          "still": "media/salt-pepper/anatomy.webp",
+          "alt": "The Salt carton taken apart: lid, lid liner, tear strip, neck with 81 holes, body liner and sleeve",
+          "prints": [
+            {
+              "label": "Salt",
+              "src": "media/salt-pepper/print-salt.webp"
+            },
+            {
+              "label": "Pepper",
+              "src": "media/salt-pepper/print-pepper.webp"
+            }
+          ],
+          "parts": [
+            {
+              "id": "lid",
+              "label": "Lid",
+              "sub": "The top of the sleeve, with the face on it",
+              "lift": 6.5
+            },
+            {
+              "id": "lidliner",
+              "label": "Lid liner",
+              "sub": "Plain kraft, keeps the lid stiff",
+              "lift": 5.55
+            },
+            {
+              "id": "strip",
+              "label": "Tear strip",
+              "sub": "6 mm. It has to go before the lid moves.",
+              "lift": 4.75
+            },
+            {
+              "id": "neck",
+              "label": "Neck",
+              "sub": "PE-coated board, 81 holes for a pinch",
+              "lift": 3.5
+            },
+            {
+              "id": "bodyliner",
+              "label": "Body liner",
+              "sub": "Plain kraft, stiffens the wall",
+              "lift": 1.75
+            },
+            {
+              "id": "sleeve",
+              "label": "Outer sleeve",
+              "sub": "One 300 gsm sheet, 184 x 216 mm flat",
+              "lift": 0
+            }
+          ]
         },
         {
-          "type": "stats",
+          "type": "flow",
+          "bg": "#1E1E1E",
           "items": [
             {
-              "n": 35,
-              "label": "expressions drawn before the characters"
+              "src": "media/salt-pepper/flow/08-dieline.webp",
+              "w": 2000,
+              "h": 1529,
+              "alt": "Same die, only the ink flips: the flat dielines of The Salt and The Pepper"
             },
             {
-              "n": 81,
-              "label": "shaker holes"
+              "src": "media/salt-pepper/flow/09-type-and-colour.webp",
+              "w": 2000,
+              "h": 1371,
+              "alt": "A loud name, a boring bit: Aveburg Grande, Courier New and the four colours"
             },
             {
-              "n": 6,
-              "label": "salts to collect"
+              "src": "media/salt-pepper/flow/10-out-in-the-world.webp",
+              "w": 2000,
+              "h": 2557,
+              "alt": "Out in the world: mailer, shop shelf, diner table, sachets and a shared meal"
+            },
+            {
+              "src": "media/salt-pepper/flow/11-closing.webp",
+              "w": 2000,
+              "h": 1800,
+              "alt": "Flavour your life: The Salt falling on an ochre ground"
             }
           ]
         },
         {
           "type": "text",
           "title": "About this project",
-          "body": "Student project for Packaging Design at USDI, GGSIPU, 2026.",
+          "body": "Student project for Packaging Design at USDI, GGSIPU, 2026. Some mockup scenes are AI-generated from my own renders. Drawing reference: Howard Pyle, Pepper & Salt, 1885. Comic reference: War and Peas.",
           "big": true
         }
       ]
