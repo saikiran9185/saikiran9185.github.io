@@ -447,7 +447,7 @@
     const facts = [['Year', p.year], ['Role', p.role], ['Tools', p.tools], ['Status', p.status]].filter((f) => f[1]);
     const list = `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
     caseBody.innerHTML = `
-      ${p.show ? packs(p) + `<div class="pk-facts">${list}</div>` : `<header class="ch ${p.cover ? 'covered' : arn < 1.05 ? 'split' : arn >= 1.5 ? 'stack wide' : 'stack'}">
+      ${p.show ? packs(p) + `<div class="pk-facts">${list}</div>` : `<header class="ch ${p.cover ? 'covered' : arn < 1.5 ? 'split' : 'stack wide'}">
         ${p.cover
     ? `<div class="ch-media ${coverClass(p)}" style="${coverStyle(p)}"><span class="cv-art">${p.cover.pair ? `<img class="cv-pair" src="${esc(p.cover.pair)}" alt="" decoding="async">` : ''}${coverArt(p)}</span></div>`
     : `<div class="ch-media" style="--arn:${arn};aspect-ratio:${t.w}/${t.h};${t.bg ? `background:${esc(t.bg)}` : ''}">${media(t, true)}</div>`}
@@ -700,7 +700,7 @@
 
     // The take-apart 3D pack. Without 3D, the picture and the list of parts stay.
     $$('.b-packs', root).forEach((pk) => {
-      import('./packs.js?v=1227z').then((m) => m.start(pk, JSON.parse(pk.dataset.cfg), reduced, caseScroll)).catch((err) => { console.error(err); pk.classList.add('flat'); });
+      import('./packs.js?v=1228a').then((m) => m.start(pk, JSON.parse(pk.dataset.cfg), reduced, caseScroll)).catch((err) => { console.error(err); pk.classList.add('flat'); });
     });
     // Pictures below the screen start loading well before they are reached.
     const early = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.loading = 'eager'; early.unobserve(e.target); } }), { root: caseScroll, rootMargin: '1400px 0px' });
