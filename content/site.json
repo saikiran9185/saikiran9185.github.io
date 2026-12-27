@@ -262,7 +262,7 @@
     },
     {
       "id": "euro-feast",
-      "pages": 12,
+      "pages": 14,
       "ext": "webp",
       "size": [
         297,
@@ -271,7 +271,12 @@
       "photo": "media/euro-feast/chef.webp",
       "fit": "object",
       "bg": "#B3202A",
-      "v": 1798387914
+      "fold": {
+        "at": 10,
+        "flap": 254.5,
+        "back": "#15191D"
+      },
+      "v": 1798387915
     },
     {
       "id": "calligraphy-day",
@@ -3323,19 +3328,28 @@
         {
           "type": "text",
           "title": "One story folds out",
-          "body": "The Alchemist of Memory opens to four A3 panels, 1183 mm wide."
+          "body": "In the middle of the magazine, two black flaps open to the sides. The Alchemist of Memory then runs across four panels, 1183 mm wide."
         },
         {
           "type": "image",
           "src": "media/euro-feast/fold-out.webp",
           "w": 2600,
           "h": 927,
-          "caption": "Fold-out, four panels"
+          "caption": "The Alchemist of Memory, all four panels open"
+        },
+        {
+          "type": "go",
+          "links": [
+            {
+              "label": "Open the fold-out in 3D",
+              "url": "magazine/?p=euro-feast#10"
+            }
+          ]
         },
         {
           "type": "text",
           "title": "About this project",
-          "body": "This is a layout project, not a magazine on sale. The photographs and the Pasta Pesto poster belong to the people credited on the pages. The interview and the advert are left out here."
+          "body": "This is a personal project, not a magazine on sale. I made the Pasta Pesto poster as an imitation, only to show the layout work. The photographs belong to the people credited on the pages. The interview and the advert are left out here."
         }
       ]
     },

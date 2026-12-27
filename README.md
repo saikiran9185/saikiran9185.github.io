@@ -138,6 +138,8 @@ In `content/site.json`:
   `photo` the product photo, `bg` the colour behind it, `fit` is `object` (whole object on colour) or `bottom`.
   The same photo is used in "Next project". `size` is the page size in mm if it is not 225 x 297 (Euro Feast is `[297, 420]`).
   Leave `pages` out for a project without a magazine (Zova).
+  `fold` adds a fold-out in the middle of a magazine (Euro Feast): `at` is its left page (an even number), `flap` the width of one flap in mm,
+  `back` the colour of the outside of the flaps. The two centre pages are normal pages; the flaps are `fold-left` and `fold-right` in the same folder.
 - Clicking a card opens the project. The small magazine on the photo and the **Open the magazine** button open the magazine.
 - At the end of a project, scrolling on opens the next one. The order is the order of `issues`, then the other projects;
   photo sets follow each other separately.

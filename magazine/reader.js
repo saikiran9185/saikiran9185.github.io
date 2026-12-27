@@ -1,6 +1,8 @@
 /* The 3D magazine. Pages are pictures in media/magazines/<project>/01, 02, 03...
    Which project: magazine/?p=<project id>. How many pages: `issues` in content/site.json.
-   Every sheet of paper is a real bending surface, so any page can be picked up, dragged over and let go. */
+   Every sheet of paper is a real bending surface, so any page can be picked up, dragged over and let go.
+   `fold` in `issues` adds a fold-out: a flap on the outer edge of both pages of one spread. The flaps lie closed over
+   their pages while the sheets turn, and open by themselves when the spread is reached. */
 import {
   Scene, PerspectiveCamera, WebGLRenderer, Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, ShadowMaterial, PlaneGeometry,
   BufferGeometry, BufferAttribute, CanvasTexture, Texture, Color, Vector3, DirectionalLight, AmbientLight, NoToneMapping,
@@ -38,15 +40,20 @@ async function boot() {
   $('#more').textContent = `Next: ${data.projects.find((p) => p.id === after.id).title}`;
   $('#more').href = `?p=${after.id}`;
 
-  try { read({ count, src }); } catch (err) {
+  // The fold-out: `at` is its left page, `flap` the width of a flap in mm, `back` the colour of the outside of the flaps.
+  const fold = issue.fold && { at: issue.fold.at, w: H * issue.fold.flap / issue.size[1], back: issue.fold.back || '#ffffff', src: (side) => src(1).replace('/01.', side < 0 ? '/fold-left.' : '/fold-right.') };
+
+  try { read({ count, src, fold }); } catch (err) {
     console.error(err);
     document.body.classList.add('plain');
     $('#flat').hidden = false;
-    $('#flat').innerHTML = Array.from({ length: count }, (_, i) => `<img src="${src(i + 1)}" alt="Page ${i + 1}" loading="lazy" width="1200" height="${Math.round(1200 * H / W)}">`).join('');
+    const flat = (url, alt, w) => `<img src="${url}" alt="${alt}" loading="lazy" width="1200" height="${Math.round(1200 * H / w)}">`;
+    $('#flat').innerHTML = Array.from({ length: count }, (_, i) => (fold?.at === i + 1 ? flat(fold.src(-1), 'Fold-out, left flap', fold.w) : '')
+      + flat(src(i + 1), `Page ${i + 1}`, W) + (fold?.at === i ? flat(fold.src(1), 'Fold-out, right flap', fold.w) : '')).join('');
   }
 }
 
-function read({ count, src }) {
+function read({ count, src, fold }) {
   const L = Math.ceil(count / 2);                       // sheets; sheet k carries pages 2k+1 (front) and 2k+2 (back)
   const TH = clamp(.1 / L, .0035, .014);                // distance between sheets in the pile
 
@@ -64,7 +71,8 @@ function read({ count, src }) {
   sun.position.set(-2.6, 3.4, 7.2);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -3.6, right: 3.6, top: 3.4, bottom: -3.4, near: 1, far: 16 });
+  const span = fold ? 4.6 : 3.6;                        // an open fold-out is wider than a spread
+  Object.assign(sun.shadow.camera, { left: -span, right: span, top: 3.4, bottom: -3.4, near: 1, far: 16 });
   sun.shadow.radius = 5; sun.shadow.bias = -.0006; sun.shadow.normalBias = .012;
   scene.add(sun);
   const behind = new DirectionalLight('#ffffff', Math.PI * .345);   // for the back cover
@@ -160,6 +168,60 @@ function read({ count, src }) {
     g.needsUpdate = true; spine.geometry.computeVertexNormals();
   }
 
+  /* ---------- the fold-out ---------- */
+
+  const NF = 18, GAP = TH * .3;                         // a closed flap lies this far above its page
+  const foldM = fold ? fold.at / 2 : -1;                // sheets turned when the fold-out shows
+  const flaps = !fold ? [] : [-1, 1].map((side) => {
+    const n = (NF + 1) * (NY + 1), pos = new BufferAttribute(new Float32Array(n * 3), 3), nor = new BufferAttribute(new Float32Array(n * 3), 3);
+    const ix = [], uv = new Float32Array(n * 2);
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NF; i++) { const a = j * (NF + 1) + i, b = a + 1, c = a + NF + 1, d = c + 1; ix.push(a, b, d, a, d, c); }
+    for (let j = 0; j <= NY; j++) for (let i = 0; i <= NF; i++) { const q = (j * (NF + 1) + i) * 2; uv[q] = side > 0 ? i / NF : 1 - i / NF; uv[q + 1] = j / NY; }
+    const make = (face, mat) => {
+      const g = new BufferGeometry();
+      g.setIndex(ix); g.setAttribute('position', pos); g.setAttribute('normal', nor); g.setAttribute('uv', new BufferAttribute(uv, 2));
+      const m = new Mesh(g, new MeshPhysicalMaterial({ ...mat, side: face, shadowSide: DoubleSide }));
+      m.frustumCulled = false; m.receiveShadow = true; book.add(m); return m;
+    };
+    // The printed side carries on from the page it hangs on: the back of the left sheet, the front of the right one.
+    const art = make(side > 0 ? FrontSide : BackSide, { map: paper, roughness: .7, specularIntensity: .22 });
+    const back = make(side > 0 ? BackSide : FrontSide, { color: new Color(fold.back), roughness: .46, specularIntensity: .5 });
+    back.castShadow = true;
+    const shade = new Mesh(new PlaneGeometry(fold.w * 256 / 188, H * 338 / 270), new MeshBasicMaterial({ map: soft, transparent: true, depthWrite: false, opacity: 0 }));
+    shade.position.set(side * (W + fold.w / 2), -.05, -.021); scene.add(shade);
+    return { side, sheet: sheets[side < 0 ? foldM - 1 : foldM], pos, nor, art, back, shade, o: 0, v: 0, to: 0 };   // o: 0 closed, 1 open
+  });
+  let beat = 0;                                         // the short wait before the flaps open by themselves
+  const atFold = () => !!fold && goal() === foldM;
+  const shutFlaps = () => flaps.every((f) => f.o < .03 && !f.to);
+  const flapTo = (o, now) => { for (const f of flaps) { f.to = o; if (now) { f.o = o; f.v = 0; } } };
+
+  function hang(f) {
+    const { side, sheet, o } = f, S = sheet.pos.array, N = sheet.nor.array, p = f.pos.array, n = f.nor.array, row = NX + 1;
+    const w = smooth((.14 - o) / .14), ds = fold.w / NF, lag = clamp(f.v * .16, -.7, .7) * Math.sin(Math.PI * o), arc = .34 * Math.sin(Math.PI * o);
+    for (let j = 0; j <= NY; j++) {
+      const e = (j * row + NX) * 3; let th = Math.atan2(S[e + 2] - S[e - 1], S[e] - S[e - 3]); if (th < -Math.PI / 2) th += 2 * Math.PI;
+      let x = S[e], z = S[e + 2];
+      for (let i = 0; i <= NF; i++) {
+        const t = i / NF, q = (j * (NF + 1) + i) * 3;
+        if (i) { const a = th + side * ((1 - o) * Math.PI + .05 * o + (lag - arc) * (t - .5 / NF - .5)); x += Math.cos(a) * ds; z += Math.sin(a) * ds; }
+        let X = x, Z = mix(z, TH * .5, o * o * smooth(t));                      // an open flap comes down to the table
+        if (w > 0) {                                                            // a closed flap follows the page under it
+          const u = NX * (1 - t * fold.w / W), i0 = Math.min(NX - 1, Math.floor(u)), k = u - i0, A = (j * row + i0) * 3, B = A + 3;
+          X = mix(X, mix(S[A], S[B], k) + side * GAP * mix(N[A], N[B], k), w); Z = mix(Z, mix(S[A + 2], S[B + 2], k) + side * GAP * mix(N[A + 2], N[B + 2], k), w);
+        }
+        p[q] = X; p[q + 1] = S[e + 1]; p[q + 2] = Z;
+      }
+      for (let i = 0; i <= NF; i++) {
+        const r = j * (NF + 1), A = (r + Math.max(0, i - 1)) * 3, B = (r + Math.min(NF, i + 1)) * 3, q = (r + i) * 3;
+        const dx = p[B] - p[A], dz = p[B + 2] - p[A + 2], l = Math.hypot(dx, dz) || 1;
+        n[q] = -dz / l; n[q + 1] = 0; n[q + 2] = dx / l;
+      }
+    }
+    f.pos.needsUpdate = f.nor.needsUpdate = true;
+    f.shade.material.opacity = smooth(o * 1.6 - .6);
+  }
+
   /* ---------- pictures ---------- */
 
   const tex = new Map(); const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -178,9 +240,18 @@ function read({ count, src }) {
     }).catch(() => { tex.delete(n); });
     return rec.done;
   }
+  function fetchFlap(f) {
+    if (f.im) return;
+    const im = f.im = new Image(); im.src = fold.src(f.side);
+    im.decode().then(() => {
+      const t = new Texture(im); t.colorSpace = SRGBColorSpace; t.anisotropy = aniso; t.needsUpdate = true;
+      renderer.initTexture(t); f.art.material.map = t; wake();
+    }).catch(() => { f.im = null; });
+  }
   // Only the pages near the open one are kept in memory.
   function keepNear() {
     const at = Math.round(goal()) * 2, reach = narrow() ? 6 : 8;
+    if (fold && Math.abs(at - fold.at) <= reach) flaps.forEach(fetchFlap);
     for (let d = 0; d <= reach; d++) { fetchPage(at + 1 + d); fetchPage(at - d); }
     for (const [n, r] of tex) if (Math.abs(n - at) > reach + 6) { target(n).material.map = paper; r.t?.dispose(); tex.delete(n); }
   }
@@ -198,24 +269,33 @@ function read({ count, src }) {
   const goal = () => sheets.reduce((n, s) => n + s.to, 0);
   const leafOf = (n) => Math.floor(n / 2);              // how many sheets are turned when page n shows
 
+  const single = () => narrow() && !atFold();           // the fold-out always shows both its pages
   function show(n, quick) {
+    const was = page;
     page = clamp(Math.round(n), 1, count);
-    const m = leafOf(page);
-    for (const s of sheets) { s.to = s.k < m ? 1 : 0; if (quick || calm) { s.a = s.to; s.v = 0; } }
+    if (fold && narrow() && page === fold.at + 1) page = was === fold.at ? Math.min(count, page + 1) : fold.at;
+    const m = leafOf(page), now = quick || calm, stay = atFold() && m === foldM && !quick;
+    for (const s of sheets) { s.to = s.k < m ? 1 : 0; if (now) { s.a = s.to; s.v = 0; } }
+    if (fold && !stay) {
+      beat = m === foldM && !now ? .7 : 0;
+      flapTo(m === foldM && now ? 1 : 0, now);
+      if (m === foldM) tell('Click a flap to fold it in or out.', 'Swipe to go on. Pinch to zoom.');
+      else if (leafOf(was) === foldM) quiet();
+    }
     label(); keepNear(); wake();
   }
   function step(d) {
-    if (narrow()) return show(page + d);
+    if (narrow()) return show(page + (d > 0 && fold?.at === page ? 2 : d));
     const m = clamp(leafOf(page) + d, 0, L);
     show(m === 0 ? 1 : Math.min(count, m * 2));
   }
   function label() {
-    const m = leafOf(page), one = narrow();
+    const m = leafOf(page), one = single();
     const text = one || m === 0 || m * 2 >= count ? `${page} of ${count}` : `${m * 2}\u2013${m * 2 + 1} of ${count}`;
     $('#where').textContent = text;
     $('#prev').disabled = page === 1; $('#next').disabled = one ? page === count : m === L;
     document.body.classList.toggle('end', page === count);
-    const r = $('#slide'); r.max = one ? count - 1 : L; r.value = one ? page - 1 : m; r.setAttribute('aria-valuetext', `Page ${text}`);
+    const r = $('#slide'); r.max = narrow() ? count - 1 : L; r.value = narrow() ? page - 1 : m; r.setAttribute('aria-valuetext', `Page ${text}`);
     history.replaceState(null, '', page > 1 ? `#${page}` : location.pathname + location.search);
   }
 
@@ -228,11 +308,12 @@ function read({ count, src }) {
   let free = 1;                                         // share of the window height between the two lines of controls
 
   function aim(dt) {
-    const P = openness(), one = narrow();
+    const P = openness(), one = single();
     const shutF = 1 - clamp(P), shutB = clamp(P - (L - 1)), shut = Math.max(shutF, shutB);
     const f = clamp((zoomed - 1) * 1.4);
-    const cx = one && shut < .5 ? (page % 2 ? W / 2 : -W / 2) : mix(0, W / 2, shutF) - W / 2 * shutB;
-    const wide = one ? W : mix(W * 2, W, shut);
+    const [fl, fr] = flaps.map((f) => fold.w * Math.max(f.o, f.to));      // the camera makes room before a flap opens
+    const cx = one && shut < .5 ? (page % 2 ? W / 2 : -W / 2) : mix(0, W / 2, shutF) - W / 2 * shutB + ((fr || 0) - (fl || 0)) / 2;
+    const wide = (one ? W : mix(W * 2, W, shut)) + (fr || 0) + (fl || 0);
     const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
     const base = Math.max(H * (one ? 1.06 : mix(1.04, 1.14, shut)) / (2 * tanV * free), wide * (one ? 1.08 : 1.12) / (2 * tanV * aspect)) + .3;
     const yaw = look.yaw ?? mix(0, shutB > shutF ? .3 : -.34, smooth(shut * 1.2 - .1));
@@ -256,6 +337,15 @@ function read({ count, src }) {
     const gap = .16;
     const waiting = sheets.filter((s) => s.a !== s.to).length;
     const k = 30 + Math.min(80, waiting * 9), c = 2 * Math.sqrt(k) * .92;
+    if (beat && !waiting && !held) { beat = Math.max(0, beat - dt); busy = true; if (!beat) flapTo(1); }
+    for (const f of flaps) {
+      if (held?.flap === f) { busy = true; continue; }
+      if (f.o === f.to && !f.v) continue;
+      const kf = waiting ? 90 : 15;                     // quick when a page is waiting to turn
+      f.v += ((f.to - f.o) * kf - f.v * 2 * Math.sqrt(kf) * .95) * dt; f.o = clamp(f.o + f.v * dt);
+      if (Math.abs(f.to - f.o) < .0015 && Math.abs(f.v) < .05) { f.o = f.to; f.v = 0; } else busy = true;
+    }
+    if (waiting && !shutFlaps()) return true;           // no sheet turns before the flaps are in
     for (const s of sheets) {
       if (held?.sheet === s) { busy = true; continue; }
       if (s.a === s.to && !s.v) continue;
@@ -271,6 +361,7 @@ function read({ count, src }) {
   function draw(dt) {
     const P = openness(), open = smooth(clamp(Math.min(P, L - P)));
     for (const s of sheets) bend(s, open);
+    for (const f of flaps) hang(f);
     wrapSpine(P);
     pool[0].material.opacity = clamp(L - P); pool[1].material.opacity = clamp(P);
     const moving = aim(dt);
@@ -284,12 +375,15 @@ function read({ count, src }) {
     if (a || b || d || held || Math.abs(spinV) > .0005) requestAnimationFrame(frame); else going = false;
   }
   function wake() {
-    if (document.hidden) { for (const s of sheets) if (held?.sheet !== s) { s.a = s.to; s.v = 0; } draw(10); return; }   // hidden tabs get no frames
+    if (document.hidden) { if (beat) { beat = 0; flapTo(1); } for (const s of [...sheets, ...flaps]) if (held?.sheet !== s && held?.flap !== s) { if ('o' in s) s.o = s.to; else s.a = s.to; s.v = 0; } draw(10); return; }   // hidden tabs get no frames
     if (!going) { going = true; last = performance.now(); requestAnimationFrame(frame); }
   }
   document.addEventListener('visibilitychange', () => { going = false; wake(); });
 
   /* ---------- hands ---------- */
+
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  function tell(mouse, touch) { const h = $('#hint'); h.textContent = coarse ? touch : mouse; h.classList.remove('gone'); }
 
   const ray = new Vector3(), dirv = new Vector3();
   function spot(e) {                                    // where the pointer touches the table, in magazine units
@@ -300,8 +394,14 @@ function read({ count, src }) {
     if (!(t > 0)) return null;
     return { x: camera.position.x + dirv.x * t, y: camera.position.y + dirv.y * t };
   }
+  const flapAt = (side) => (atFold() ? flaps.find((f) => f.side === side) : null);
+  // The flap under the pointer: beyond the page when it is open, on the page when it is closed.
+  function overFlap(q, side) {
+    const f = flapAt(side); if (!f || beat) return null;
+    const x = Math.abs(q.x); return (f.o > .5 ? x > W : x > W - fold.w) ? f : null;
+  }
   function pageAt(q) {                                  // 1 = the right page, -1 = the left page, 0 = off the paper
-    if (!q || Math.abs(q.y) > H / 2 || Math.abs(q.x) > W) return 0;
+    if (!q || Math.abs(q.y) > H / 2 || Math.abs(q.x) > W + (flapAt(Math.sign(q.x))?.o > .5 ? fold.w : 0)) return 0;
     const m = goal();
     if (q.x >= 0) return m < L ? 1 : 0;
     return m > 0 ? -1 : 0;
@@ -312,13 +412,13 @@ function read({ count, src }) {
     if (zoomed < 1.04) { zoomed = 1; panX = panY = 0; } else if (q && was === 1) { const cx = cam.x; panX = clamp(q.x - cx, -W, W) * .7; panY = clamp(q.y, -H / 2, H / 2) * .7; }
     limit(); if (zoomed > 1) quiet(); document.body.classList.toggle('close', zoomed > 1); $('#zoom').textContent = zoomed > 1 ? 'Zoom out' : 'Zoom in'; $('#zoom').setAttribute('aria-pressed', String(zoomed > 1)); wake();
   }
-  const limit = () => { const w = narrow() ? W / 2 : W; panX = clamp(panX, -w, w); panY = clamp(panY, -H / 2, H / 2); };
+  const limit = () => { const w = single() ? W / 2 : W + (atFold() ? fold.w : 0); panX = clamp(panX, -w, w); panY = clamp(panY, -H / 2, H / 2); };
   const quiet = () => $('#hint').classList.add('gone');
 
   canvas.addEventListener('pointerdown', (e) => {
     if (e.button) return;
     canvas.setPointerCapture(e.pointerId); fingers.set(e.pointerId, e); spinV = 0;
-    if (fingers.size === 2) { const [a, b] = [...fingers.values()]; if (held?.sheet) letGo(0); held = null; pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), z: zoomed }; return; }
+    if (fingers.size === 2) { const [a, b] = [...fingers.values()]; if (held?.sheet) letGo(0); if (held?.flap) held.flap.to = Number(held.flap.o > .5); held = null; pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), z: zoomed }; return; }
     const q = spot(e), side = pageAt(q);
     held = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, side, q, moved: 0, sheet: null, dx: 0, t: e.timeStamp };
     canvas.classList.add('held'); wake();
@@ -330,9 +430,28 @@ function read({ count, src }) {
     const dx = e.clientX - held.lx, dy = e.clientY - held.ly; held.lx = e.clientX; held.ly = e.clientY;
     held.moved = Math.max(held.moved, Math.hypot(e.clientX - held.x, e.clientY - held.y));
     held.dx = held.dx * .6 + dx * .4;
-    if (held.moved < 5) return;
+    if (held.moved < 5 || held.done) return;
     if (zoomed > 1) { const u = 2 * cam.d * tanV / canvas.clientHeight; panX -= dx * u; panY += dy * u; limit(); return wake(); }
     if (!held.side) { look.yaw = (look.yaw ?? cam.yaw) - dx * .008; look.pitch = clamp((look.pitch ?? cam.pitch) + dy * .006, -.5, 1.15); return wake(); }
+    if (narrow() && !held.sheet && (e.clientX - held.x) * held.side > 0) {      // a swipe away from the fold: the other page of the spread
+      if (held.moved > 36) { held.done = true; quiet(); step(e.clientX < held.x ? 1 : -1); }
+      return;
+    }
+    if (held.flap) {
+      const q = spot(e); if (!q) return;
+      const f = held.flap, was = f.o;
+      f.o = clamp(1 - Math.acos(clamp((q.x * f.side - W) / held.grab, -1, 1)) / Math.PI, .004, .996); f.v = (f.o - was) * 20;
+      quiet(); return wake();
+    }
+    if (!held.sheet && atFold()) {
+      const out = (e.clientX - held.x) * held.side > 0, f = narrow() ? null : overFlap(held.q, held.side);
+      if (f && (f.o > .5) !== out) { held.flap = f; held.grab = Math.max(fold.w * .35, Math.abs(Math.abs(held.q.x) - W)); f.v = 0; return wake(); }
+      if (!shutFlaps() || beat) {                       // the flaps go in first, then the page turns by itself
+        if (held.moved > 36) { held.done = true; quiet(); step(e.clientX < held.x ? 1 : -1); }
+        return;
+      }
+      if (out) return;
+    }
     if (!held.sheet) {
       const m = goal(), s = sheets[held.side > 0 ? m : m - 1];
       if (!s) return;
@@ -357,9 +476,13 @@ function read({ count, src }) {
     const h = held;
     if (h.sheet) return letGo(e.type === 'pointercancel' ? 0 : h.dx);
     held = null;
+    if (h.flap) { const dx = h.dx * h.flap.side; h.flap.to = Math.abs(dx) > 3 ? Number(dx > 0) : Number(h.flap.o > .5); return wake(); }
+    if (h.done) return;
     if (e.type === 'pointercancel') return;
     if (h.moved < 5) {
       if (zoomed > 1) return zoomTo(1);
+      const f = h.side && !narrow() && overFlap(h.q, h.side);
+      if (f) { quiet(); f.to = f.o > .5 ? 0 : 1; return wake(); }
       if (h.side) { quiet(); step(h.side); }
     } else if (zoomed === 1 && !h.side) { spinV = calm ? 0 : -h.dx * .008; quiet(); wake(); }
   };
@@ -378,7 +501,7 @@ function read({ count, src }) {
   $('#prev').onclick = () => step(-1);
   $('#next').onclick = () => step(1);
   $('#slide').oninput = (e) => { const v = Number(e.target.value); show(narrow() ? v + 1 : v === 0 ? 1 : Math.min(count, v * 2)); };
-  $('#zoom').onclick = () => zoomTo(zoomed > 1 ? 1 : narrow() ? 2.1 : 1.9);
+  $('#zoom').onclick = () => zoomTo(zoomed > 1 ? 1 : narrow() ? (atFold() ? 3.2 : 2.1) : 1.9);
   addEventListener('keydown', (e) => {
     if (e.target.id === 'slide' || e.metaKey || e.ctrlKey || e.altKey) return;
     const f = { ArrowRight: () => step(1), ArrowLeft: () => step(-1), Home: () => show(1), End: () => show(count), '+': () => zoomTo(zoomed * 1.4), '=': () => zoomTo(zoomed * 1.4), '-': () => zoomTo(zoomed / 1.4), Escape: () => { look.yaw = look.pitch = null; zoomTo(1); } }[e.key];
@@ -392,9 +515,9 @@ function read({ count, src }) {
     camera.aspect = w / h; camera.updateProjectionMatrix(); label(); wake();
   }
   $('#foot').hidden = false;
+  tell($('#hint').textContent, 'Swipe a page to turn it. Pinch to zoom.');
   show(Number(location.hash.slice(1)) || 1, true);
   new ResizeObserver(size).observe(canvas);
   size();
-  if (matchMedia('(pointer: coarse)').matches) $('#hint').textContent = 'Swipe a page to turn it. Pinch to zoom.';
   Promise.race([fetchPage(page) || Promise.resolve(), new Promise((r) => setTimeout(r, 2500))]).then(() => { document.body.classList.add('on'); wake(); });
 }
