@@ -67,7 +67,7 @@
     ],
     "closing": "Need a designer from January to June 2027?",
     "closingAction": "Write to me",
-    "bestNote": "Each project has a magazine. Open it and turn the pages in 3D.",
+    "bestNote": "Most projects have a magazine. Open it and turn the pages in 3D.",
     "hero": {
       "front": "media/lota-spray/front-bottle.webp",
       "open": "lota-spray",
@@ -117,6 +117,7 @@
     "Photography",
     "Type",
     "Packaging",
+    "Publication",
     "UX",
     "Identity",
     "Tools"
@@ -252,6 +253,31 @@
       "photo": "media/dielineforge/app.jpg",
       "bg": "#E4E4E0",
       "v": 12272
+    },
+    {
+      "id": "zova",
+      "photo": "media/zova/shoebox.webp?v=2",
+      "bg": "#111111",
+      "v": 2
+    },
+    {
+      "id": "euro-feast",
+      "pages": 12,
+      "ext": "webp",
+      "size": [
+        297,
+        420
+      ],
+      "photo": "media/euro-feast/chef.webp",
+      "fit": "object",
+      "bg": "#B3202A",
+      "v": 1798387914
+    },
+    {
+      "id": "calligraphy-day",
+      "photo": "media/calligraphy-day/09.webp",
+      "fit": "object",
+      "bg": "#0F3B57"
     }
   ],
   "best": [
@@ -1438,6 +1464,10 @@
             {
               "label": "Open the magazine",
               "url": "magazine/?p=lota-spray"
+            },
+            {
+              "label": "See it on Behance",
+              "url": "https://www.behance.net/gallery/260535023/Lota-Spray-a-hair-oil-bottle-you-hold-by-the-neck"
             }
           ]
         }
@@ -2367,6 +2397,19 @@
           "type": "say",
           "title": "Flavour your life.",
           "body": "Student project for Packaging Design at USDI, GGSIPU, 2026. Brand, characters, packaging and 3D by me. Some mockup scenes are AI-generated from my own renders. Drawing reference: Howard Pyle, Pepper & Salt, 1885. Comic reference: War and Peas."
+        },
+        {
+          "type": "go",
+          "links": [
+            {
+              "label": "Open the magazine",
+              "url": "magazine/?p=salt-pepper"
+            },
+            {
+              "label": "See it on Behance",
+              "url": "https://www.behance.net/gallery/260521765/Salt-Pepper-Packaging-Brand-Identity"
+            }
+          ]
         }
       ],
       "show": {
@@ -3007,6 +3050,797 @@
         "bg": "#C8006E",
         "fg": "#FFFFFF"
       }
+    },
+    {
+      "id": "zova",
+      "title": "Zova",
+      "year": 2025,
+      "cats": [
+        "Identity",
+        "Packaging"
+      ],
+      "one": "A footwear brand for Gen Z, built as a full identity system.",
+      "role": "Identity, guidelines, packaging",
+      "tools": "Illustrator, Photoshop",
+      "links": [
+        {
+          "label": "Behance",
+          "url": "https://www.behance.net/gallery/244325373/Zova-Brand-Guidline"
+        }
+      ],
+      "style": {
+        "bg": "#232427",
+        "fg": "#F6F2E6",
+        "muted": "#B9B8B2",
+        "line": "#3C3D42",
+        "accent": "#B0D236"
+      },
+      "cover": {
+        "src": "media/zova/box-wide.webp",
+        "bg": "#111111",
+        "fg": "#B0D236",
+        "fit": "fill"
+      },
+      "tiles": [
+        {
+          "type": "image",
+          "src": "media/zova/cover.webp",
+          "w": 1400,
+          "h": 987,
+          "caption": "Overview"
+        },
+        {
+          "type": "image",
+          "src": "media/zova/tee.webp",
+          "w": 1400,
+          "h": 987,
+          "caption": "Tee, swing tag and app icon"
+        },
+        {
+          "type": "image",
+          "src": "media/zova/billboard.webp",
+          "w": 1400,
+          "h": 987,
+          "caption": "Billboard"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "title": "Step. Chill. Repeat.",
+          "body": "Zova is a sneaker brand for 13 to 25 year olds. I took it from strategy to guidelines: audience, mission and story, logo, colour, type, imagery and applications. The line sets the tone, relaxed but sure of itself."
+        },
+        {
+          "type": "image",
+          "src": "media/zova/ideation.webp",
+          "w": 1400,
+          "h": 987,
+          "caption": "How the letters are built"
+        },
+        {
+          "type": "text",
+          "title": "Acid lime and violet on charcoal",
+          "body": "Each colour is given in CMYK, RGB and HEX, so it holds on screen, in print and on the product. Bebas Neue is the display type."
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "media/zova/palette.webp",
+              "w": 1400,
+              "h": 987,
+              "caption": "Brand palette"
+            },
+            {
+              "src": "media/zova/colors.webp",
+              "w": 1400,
+              "h": 987,
+              "caption": "Colour system and tints"
+            },
+            {
+              "src": "media/zova/swatch.webp",
+              "w": 1200,
+              "h": 846,
+              "caption": "Swatches"
+            },
+            {
+              "src": "media/zova/type.webp",
+              "w": 1200,
+              "h": 846,
+              "caption": "Display type"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "The box wears the logo",
+          "body": "A lime Z wraps the violet box like a sole. It folds from one flat piece."
+        },
+        {
+          "type": "image",
+          "src": "media/zova/box.webp",
+          "w": 1400,
+          "h": 987,
+          "caption": "Shoebox"
+        },
+        {
+          "type": "image",
+          "src": "media/zova/dieline.webp",
+          "w": 1400,
+          "h": 987,
+          "caption": "The box, flat"
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "media/zova/tee.webp",
+              "w": 1400,
+              "h": 987,
+              "caption": "Tee, swing tag and app icon"
+            },
+            {
+              "src": "media/zova/cards.webp",
+              "w": 1400,
+              "h": 987,
+              "caption": "Business cards"
+            },
+            {
+              "src": "media/zova/billboard.webp",
+              "w": 1400,
+              "h": 987,
+              "caption": "Billboard"
+            },
+            {
+              "src": "media/zova/letter.webp",
+              "w": 1200,
+              "h": 846,
+              "caption": "Letterhead"
+            },
+            {
+              "src": "media/zova/envelope.webp",
+              "w": 1200,
+              "h": 846,
+              "caption": "Envelope"
+            },
+            {
+              "src": "media/zova/mission.webp",
+              "w": 1200,
+              "h": 846,
+              "caption": "Mission"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "euro-feast",
+      "title": "Euro Feast",
+      "year": 2025,
+      "cats": [
+        "Publication"
+      ],
+      "one": "A food magazine at A3, with a story that folds out to four pages.",
+      "role": "Editorial design and layout",
+      "tools": "Illustrator",
+      "style": {
+        "bg": "#FBF7EE",
+        "fg": "#231815",
+        "muted": "#75625A",
+        "line": "#E7DCC9",
+        "accent": "#B3202A"
+      },
+      "cover": {
+        "src": "media/euro-feast/cover.webp",
+        "bg": "#B3202A",
+        "fg": "#FFFFFF",
+        "fit": "object"
+      },
+      "tiles": [
+        {
+          "type": "image",
+          "src": "media/euro-feast/cover.webp",
+          "w": 1100,
+          "h": 1556,
+          "caption": "Cover"
+        },
+        {
+          "type": "image",
+          "src": "media/euro-feast/chef.webp",
+          "w": 1800,
+          "h": 1273,
+          "caption": "Chef story"
+        },
+        {
+          "type": "image",
+          "src": "media/euro-feast/pasta.webp",
+          "w": 1800,
+          "h": 1273,
+          "caption": "Italian feature"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "title": "Every story gets its own look",
+          "body": "Euro Feast is a food magazine I laid out at 297 x 420 mm, with a 30 mm spine. The Italian feature opens like a poster, the ratatouille recipe runs in plain white columns, and the chef story is dark with yellow type."
+        },
+        {
+          "type": "image",
+          "src": "media/euro-feast/pasta.webp",
+          "w": 1800,
+          "h": 1273,
+          "caption": "Italian feature"
+        },
+        {
+          "type": "image",
+          "src": "media/euro-feast/chef.webp",
+          "w": 1800,
+          "h": 1273,
+          "caption": "Chef story: the headline crosses the fold"
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "media/euro-feast/cover.webp",
+              "w": 1100,
+              "h": 1556,
+              "caption": "Cover"
+            },
+            {
+              "src": "media/euro-feast/contents.webp",
+              "w": 1100,
+              "h": 1556,
+              "caption": "Contents"
+            },
+            {
+              "src": "media/euro-feast/ratatouille.webp",
+              "w": 1800,
+              "h": 1273,
+              "caption": "French ratatouille"
+            },
+            {
+              "src": "media/euro-feast/pictures.webp",
+              "w": 1100,
+              "h": 1556,
+              "caption": "Europe in pictures"
+            },
+            {
+              "src": "media/euro-feast/al-dente.webp",
+              "w": 1100,
+              "h": 1556,
+              "caption": "How to cook pasta"
+            },
+            {
+              "src": "media/euro-feast/back.webp",
+              "w": 1100,
+              "h": 1556,
+              "caption": "Back cover"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "One story folds out",
+          "body": "The Alchemist of Memory opens to four A3 panels, 1183 mm wide."
+        },
+        {
+          "type": "image",
+          "src": "media/euro-feast/fold-out.webp",
+          "w": 2600,
+          "h": 927,
+          "caption": "Fold-out, four panels"
+        },
+        {
+          "type": "text",
+          "title": "About this project",
+          "body": "This is a layout project, not a magazine on sale. The photographs and the Pasta Pesto poster belong to the people credited on the pages. The interview and the advert are left out here."
+        }
+      ]
+    },
+    {
+      "id": "type-book",
+      "title": "TYPE",
+      "year": 2025,
+      "cats": [
+        "Publication",
+        "Type"
+      ],
+      "one": "A book cover where ribbons fold into letters.",
+      "role": "Cover design, lettering, layout",
+      "tools": "Illustrator",
+      "style": {
+        "bg": "#FFFFFF",
+        "fg": "#1B1517",
+        "muted": "#6F6266",
+        "line": "#F0DDE1",
+        "accent": "#D4224C"
+      },
+      "cover": {
+        "src": "media/type-book/front.webp",
+        "bg": "#F3F0F0",
+        "fg": "#1B1517",
+        "fit": "object"
+      },
+      "tiles": [
+        {
+          "type": "image",
+          "src": "media/type-book/front.webp",
+          "w": 1200,
+          "h": 1697,
+          "caption": "Front cover"
+        },
+        {
+          "type": "image",
+          "src": "media/type-book/overlap.webp",
+          "w": 1800,
+          "h": 1244,
+          "caption": "Second cover"
+        },
+        {
+          "type": "image",
+          "src": "media/type-book/alphabet.webp",
+          "w": 1800,
+          "h": 1244,
+          "caption": "Third cover"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "title": "One ribbon, all the way round",
+          "body": "Each letter on the front is a ribbon that folds and twists. The ribbon then runs along the spine, over the back and into the first chapter."
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "media/type-book/front.webp",
+              "w": 1200,
+              "h": 1697,
+              "caption": "Front"
+            },
+            {
+              "src": "media/type-book/spine.webp",
+              "w": 120,
+              "h": 1980,
+              "caption": "Spine"
+            },
+            {
+              "src": "media/type-book/back.webp",
+              "w": 1200,
+              "h": 1697,
+              "caption": "Back"
+            },
+            {
+              "src": "media/type-book/chapter.webp",
+              "w": 1200,
+              "h": 1697,
+              "caption": "Chapter 1"
+            },
+            {
+              "src": "media/type-book/page.webp",
+              "w": 1200,
+              "h": 1697,
+              "caption": "Inside page"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Two more covers for the same book",
+          "body": "The first lets big flat letters overlap and mix their colours, then turns them into 3D blocks. The second sets the alphabet in many typefaces, with one red f that breaks the grid."
+        },
+        {
+          "type": "image",
+          "src": "media/type-book/overlap.webp",
+          "w": 1800,
+          "h": 1244,
+          "caption": "Overlapping letters"
+        },
+        {
+          "type": "image",
+          "src": "media/type-book/alphabet.webp",
+          "w": 1800,
+          "h": 1244,
+          "caption": "The red f"
+        }
+      ]
+    },
+    {
+      "id": "calligraphy-day",
+      "title": "Calligraphy Day",
+      "year": 2024,
+      "cats": [
+        "Type"
+      ],
+      "one": "Posters for World Calligraphy Day in three directions.",
+      "role": "Poster design, lettering",
+      "tools": "Illustrator, Photoshop",
+      "links": [
+        {
+          "label": "Behance",
+          "url": "https://www.behance.net/gallery/206907975/Typography"
+        }
+      ],
+      "style": {
+        "bg": "#101012",
+        "fg": "#F2EFEA",
+        "muted": "#ACA8A2",
+        "line": "#2E2E33",
+        "accent": "#D9B62B"
+      },
+      "cover": {
+        "src": "media/calligraphy-day/09.webp",
+        "bg": "#0F3B57",
+        "fg": "#FFFFFF",
+        "fit": "object"
+      },
+      "tiles": [
+        {
+          "type": "image",
+          "src": "media/calligraphy-day/09.webp",
+          "w": 597,
+          "h": 842,
+          "caption": "Blackletter"
+        },
+        {
+          "type": "image",
+          "src": "media/calligraphy-day/07.webp",
+          "w": 596,
+          "h": 842,
+          "caption": "Helvetica"
+        },
+        {
+          "type": "image",
+          "src": "media/calligraphy-day/01.webp",
+          "w": 596,
+          "h": 842,
+          "caption": "Glass rose"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "title": "A letter in an ornate frame",
+          "body": "Blackletter for 14 August 2024, with leaves, ribbons and a round window. Four colour versions."
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "media/calligraphy-day/09.webp",
+              "w": 597,
+              "h": 842
+            },
+            {
+              "src": "media/calligraphy-day/08.webp",
+              "w": 596,
+              "h": 842
+            },
+            {
+              "src": "media/calligraphy-day/10.webp",
+              "w": 596,
+              "h": 842
+            },
+            {
+              "src": "media/calligraphy-day/11.webp",
+              "w": 596,
+              "h": 843
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "A rose you can see through",
+          "body": "The line on the poster says typography is invisible but luminous, so the flower is made of light."
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "media/calligraphy-day/01.webp",
+              "w": 596,
+              "h": 842
+            },
+            {
+              "src": "media/calligraphy-day/02.webp",
+              "w": 596,
+              "h": 842
+            },
+            {
+              "src": "media/calligraphy-day/03.webp",
+              "w": 596,
+              "h": 843
+            },
+            {
+              "src": "media/calligraphy-day/04.webp",
+              "w": 596,
+              "h": 843
+            },
+            {
+              "src": "media/calligraphy-day/05.webp",
+              "w": 596,
+              "h": 843
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "media/calligraphy-day/06.webp",
+              "w": 1400,
+              "h": 1980
+            },
+            {
+              "src": "media/calligraphy-day/12.webp",
+              "w": 1400,
+              "h": 1980
+            },
+            {
+              "src": "media/calligraphy-day/13.webp",
+              "w": 1400,
+              "h": 1980
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "One Helvetica a",
+          "body": "A calligraphy poster without calligraphy. It is everywhere and you don’t even notice it."
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "media/calligraphy-day/07.webp",
+              "w": 596,
+              "h": 842
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "book-covers",
+      "title": "Book Covers",
+      "year": 2025,
+      "cats": [
+        "Publication"
+      ],
+      "one": "A children’s book drawn in blue pen, and a book about everyday creativity.",
+      "role": "Cover design, illustration",
+      "tools": "Illustrator",
+      "tiles": [
+        {
+          "type": "image",
+          "src": "media/book-covers/explorers.webp",
+          "w": 1200,
+          "h": 1697,
+          "caption": "Little Explorers"
+        },
+        {
+          "type": "image",
+          "src": "media/book-covers/everyday.webp",
+          "w": 1800,
+          "h": 1244,
+          "caption": "The Art of Everyday Creativity"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "title": "Little Explorers",
+          "body": "A cover for kindergarten children that looks like their own notebook: a lined page with rockets, planets and a small house in blue pen."
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "media/book-covers/explorers.webp",
+              "w": 1200,
+              "h": 1697
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "The Art of Everyday Creativity",
+          "body": "A woven stool on the front, and the same weave seen from close by on the back."
+        },
+        {
+          "type": "image",
+          "src": "media/book-covers/everyday.webp",
+          "w": 1800,
+          "h": 1244,
+          "caption": "Front, spine and back"
+        }
+      ]
+    },
+    {
+      "id": "wedding-invitation",
+      "title": "Save the Date",
+      "year": 2025,
+      "cats": [
+        "Publication"
+      ],
+      "one": "One wedding invitation from Andhra Pradesh, tried six ways.",
+      "role": "Invitation design",
+      "tools": "Illustrator",
+      "style": {
+        "bg": "#FAF1E4",
+        "fg": "#2F1A17",
+        "muted": "#7D645A",
+        "line": "#E8D7C1",
+        "accent": "#B5471F"
+      },
+      "tiles": [
+        {
+          "type": "image",
+          "src": "media/wedding-invitation/02.webp",
+          "w": 1200,
+          "h": 1697,
+          "caption": "Temple arch"
+        },
+        {
+          "type": "image",
+          "src": "media/wedding-invitation/05.webp",
+          "w": 1200,
+          "h": 1697,
+          "caption": "The knot"
+        },
+        {
+          "type": "image",
+          "src": "media/wedding-invitation/06.webp",
+          "w": 1200,
+          "h": 1697,
+          "caption": "Temple pillar"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "title": "From a temple arch to a single brown",
+          "body": "The first two stand inside an arch with marigold garlands. The next three move to pale watercolour, banana leaves and a painted wedding scene. The last one uses one brown and a carved pillar. The names and the date are samples."
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "media/wedding-invitation/01.webp",
+              "w": 1200,
+              "h": 1697,
+              "caption": "Round arch"
+            },
+            {
+              "src": "media/wedding-invitation/02.webp",
+              "w": 1200,
+              "h": 1697,
+              "caption": "Temple arch"
+            },
+            {
+              "src": "media/wedding-invitation/03.webp",
+              "w": 1200,
+              "h": 1697,
+              "caption": "Watercolour"
+            },
+            {
+              "src": "media/wedding-invitation/04.webp",
+              "w": 1200,
+              "h": 1697,
+              "caption": "Gold names"
+            },
+            {
+              "src": "media/wedding-invitation/05.webp",
+              "w": 1200,
+              "h": 1697,
+              "caption": "The knot"
+            },
+            {
+              "src": "media/wedding-invitation/06.webp",
+              "w": 1200,
+              "h": 1697,
+              "caption": "Temple pillar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varnok",
+      "title": "Varnok",
+      "year": 2025,
+      "cats": [
+        "Identity"
+      ],
+      "one": "A Stone Age blacksmith brand, told as a legend.",
+      "role": "Concept and visual design, with Keshav Gupta",
+      "tools": "Illustrator, Photoshop",
+      "links": [
+        {
+          "label": "Behance",
+          "url": "https://www.behance.net/gallery/219041593/VarnaOK-The-Fire-That-Remembers"
+        }
+      ],
+      "style": {
+        "bg": "#120D0A",
+        "fg": "#F1E7DC",
+        "muted": "#B5A494",
+        "line": "#33271F",
+        "accent": "#E0702A"
+      },
+      "tiles": [
+        {
+          "type": "image",
+          "src": "media/varnok/01.webp",
+          "w": 1400,
+          "h": 788,
+          "caption": "The fire that remembers"
+        },
+        {
+          "type": "image",
+          "src": "media/varnok/03.webp",
+          "w": 1400,
+          "h": 788,
+          "caption": "The seal"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "title": "The fire that remembers",
+          "body": "Varnok is a forge from the Stone Age. We gave it a backstory, a seal, an oath on a stone tablet, a tool, a loyalty token and a workshop. Made with Keshav Gupta."
+        },
+        {
+          "type": "flow",
+          "items": [
+            {
+              "src": "media/varnok/01.webp",
+              "w": 1400,
+              "h": 788,
+              "alt": "Varnok wordmark on burning rock"
+            },
+            {
+              "src": "media/varnok/02.webp",
+              "w": 1400,
+              "h": 788,
+              "alt": "The legend of Varnok"
+            },
+            {
+              "src": "media/varnok/03.webp",
+              "w": 1400,
+              "h": 788,
+              "alt": "The seal of Varnok, a sun with a spiral"
+            },
+            {
+              "src": "media/varnok/04.webp",
+              "w": 1400,
+              "h": 788,
+              "alt": "The warrior’s oath on a stone tablet"
+            },
+            {
+              "src": "media/varnok/05.webp",
+              "w": 1400,
+              "h": 788,
+              "alt": "Gonthar, a tool made from antlers"
+            },
+            {
+              "src": "media/varnok/06.webp",
+              "w": 1400,
+              "h": 788,
+              "alt": "The elk token"
+            },
+            {
+              "src": "media/varnok/07.webp",
+              "w": 1400,
+              "h": 788,
+              "alt": "The workshop, seen from above"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "filter-nodes",

@@ -13,7 +13,7 @@ const mix = (a, b, t) => a + (b - a) * t;
 const smooth = (t) => { const x = clamp(t); return x * x * (3 - 2 * x); };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const W = 2.25, H = 2.97;          // 225 x 297 mm
+let W = 2.25; const H = 2.97;      // 225 x 297 mm; `size` in `issues` ([width, height] in mm) sets another shape
 const NX = 34, NY = 8;             // how finely a sheet can bend
 
 const canvas = $('#view');
@@ -27,6 +27,7 @@ async function boot() {
   const issue = list.find((x) => x.id === want) || list[0];
   const project = data.projects.find((p) => p.id === issue.id);
   const count = issue.pages;
+  if (issue.size) W = H * issue.size[0] / issue.size[1];
   const src = (n) => `../media/magazines/${issue.id}/${String(n).padStart(2, '0')}.${issue.ext || 'jpg'}${issue.v ? `?v=${issue.v}` : ''}`;
 
   document.title = `${project.title} magazine · Saikiran Chepuri`;
@@ -41,7 +42,7 @@ async function boot() {
     console.error(err);
     document.body.classList.add('plain');
     $('#flat').hidden = false;
-    $('#flat').innerHTML = Array.from({ length: count }, (_, i) => `<img src="${src(i + 1)}" alt="Page ${i + 1}" loading="lazy" width="1200" height="1584">`).join('');
+    $('#flat').innerHTML = Array.from({ length: count }, (_, i) => `<img src="${src(i + 1)}" alt="Page ${i + 1}" loading="lazy" width="1200" height="${Math.round(1200 * H / W)}">`).join('');
   }
 }
 

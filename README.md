@@ -136,7 +136,8 @@ In `content/site.json`:
 
 - `issues`: the products on the front page, in order. `pages` is the number of pages, `ext` the picture type,
   `photo` the product photo, `bg` the colour behind it, `fit` is `object` (whole object on colour) or `bottom`.
-  The same photo is used in "Next project".
+  The same photo is used in "Next project". `size` is the page size in mm if it is not 225 x 297 (Euro Feast is `[297, 420]`).
+  Leave `pages` out for a project without a magazine (Zova).
 - Clicking a card opens the project. The small magazine on the photo and the **Open the magazine** button open the magazine.
 - At the end of a project, scrolling on opens the next one. The order is the order of `issues`, then the other projects;
   photo sets follow each other separately.

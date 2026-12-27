@@ -673,7 +673,7 @@ canvas:focus-visible ~ .pk-ring { box-shadow: inset 0 0 0 3px #1E1E1E; }
 .b-big { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px clamp(32px, 6vw, 120px); }
 .b-big div { display: flex; align-items: flex-end; gap: clamp(12px, 1.4vw, 24px); } .b-big b { font-family: var(--f-display); font-weight: 800; font-variation-settings: "wdth" 78; font-size: clamp(88px, calc(var(--page) * .15), 260px); letter-spacing: -.035em; line-height: .78; } .b-big span { font-size: clamp(17px, 1.5vw, 24px); line-height: 1.3; max-width: 13ch; }
 .b-big .quiet { color: #77787D; }
-.b-go { display: flex; flex-wrap: wrap; gap: 14px; } .product .buy, .beside .buy { border-radius: 99px; background: var(--c-fg); color: #fff; }
+.b-go { display: flex; flex-wrap: wrap; gap: 14px; } .b-go .buy { background: var(--c-fg); color: var(--c-bg); } .product .buy, .beside .buy { border-radius: 99px; background: var(--c-fg); color: #fff; }
 .product .pk-facts .facts { padding-top: 22px; } .product .facts dt { font-size: 14px; } .product .facts dd { font-size: 17px; }
 @media (max-width: 1000px) { .product .b-tally ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; } }
 @media (max-width: 760px) { .product .b-tally .dots { gap: 4px; } .product .b-tally .dots i { width: 9px; height: 9px; } .product .b-versus th, .product .b-versus td { font-size: 16px; } .product .b-heat i { height: 24px; border-radius: 4px; } .product .b-heat th, .product .b-heat td { padding: 2px 1.5px; } .product .b-heat thead th { font-size: 12.5px; letter-spacing: -.01em; } }
