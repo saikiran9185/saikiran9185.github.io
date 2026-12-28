@@ -121,7 +121,8 @@
         + (t.sub ? `<div class="sub">${esc(t.sub)}</div>` : '')
         + `<span class="fname">${esc(fonts[0])}</span></div>`;
     }
-    return `<img src="${esc(t.src)}" alt="${esc(t.caption || t.alt || '')}"${eager ? '' : ' loading="lazy"'} decoding="async">`;
+    const light = !eager && t.small?.startsWith(t.src.replace(/\.\w+$/, '')) ? t.small : t.src;       // `small` is a lighter copy for the front page
+    return `<img src="${esc(light)}" alt="${esc(t.caption || t.alt || '')}"${eager ? '' : ' loading="lazy"'} decoding="async">`;
   }
 
   // Videos play only while on screen; live type tiles cycle fonts only while on screen.
@@ -198,18 +199,18 @@
   const issueCover = (x) => `media/magazines/${x.id}/01.${x.ext || 'jpg'}${x.v ? `?v=${x.v}` : ''}`;
   // The one picture that stands for a project: its photo in `issues`, or its cover, or its first picture.
   const photoStyle = (p) => { const x = (DATA.issues || []).find((y) => y.id === p.id) || {}; return `--cv-bg:${esc(x.bg || p.cover?.bg || 'var(--tile)')};--cv-fg:${esc(p.cover?.fg || '#fff')}`; };
-  function photo(p) {
+  function photo(p, lazy) {
     const x = (DATA.issues || []).find((y) => y.id === p.id) || {};
     const fit = x.photo ? x.fit || 'fill' : p.cover?.text ? 'text' : 'fill';
-    return `<span class="m pic fit-${esc(fit)}">${x.photo ? `<img src="${esc(x.photo)}" alt="${esc(p.title)}" decoding="async"${x.pos ? ` style="object-position:${esc(x.pos)}"` : ''}>` : coverArt(p)}</span>`;
+    return `<span class="m pic fit-${esc(fit)}">${x.photo ? `<img src="${esc(x.photo)}" alt="${esc(p.title)}"${lazy ? ' loading="lazy"' : ''} decoding="async"${x.pos ? ` style="object-position:${esc(x.pos)}"` : ''}>` : coverArt(p)}</span>`;
   }
   function buildCovers() {
     const list = (DATA.issues || []).filter((x) => byId[x.id]);
-    $('#covers').innerHTML = list.map((x) => {
+    $('#covers').innerHTML = list.map((x, n) => {
       const p = byId[x.id], url = `magazine/?p=${encodeURIComponent(x.id)}`;
       const book = x.pages ? `<a class="bk" href="${esc(url)}" title="Open the magazine" tabindex="-1" aria-hidden="true"><span class="bk-in"><span class="bk-back"></span><span class="bk-pages"></span><span class="bk-spine"></span><span class="bk-front"><img src="${esc(issueCover(x))}" alt="" loading="lazy" decoding="async"></span></span></a>` : '';
       return `<article class="prod" data-id="${esc(x.id)}" style="${photoStyle(p)}">`
-        + `<div class="prod-pic"><a class="shot" href="#${esc(x.id)}" tabindex="-1" aria-hidden="true">${photo(p)}</a>${book}</div>`
+        + `<div class="prod-pic"><a class="shot" href="#${esc(x.id)}" tabindex="-1" aria-hidden="true">${photo(p, n > 2)}</a>${book}</div>`
         + `<div class="prod-x"><h3>${whole(p.title)}</h3><p>${esc(p.one)}</p>`
         + `<div class="prod-go">${x.pages ? `<a class="buy" href="${esc(url)}">Open the magazine</a>` : ''}<button type="button" class="see" data-pid="${esc(x.id)}" data-ti="0">See the project</button></div></div></article>`;
     }).join('');
@@ -248,7 +249,8 @@
     // Without 3D, or when the visitor asks for less motion, the steps stay as a plain list with the picture.
     if (reduced) return;
     el.classList.add('live');
-    import('./stage.js?v=1231m').then((m) => m.start(el, s)).catch((err) => { el.classList.remove('live'); console.error(err); });
+    const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); whenHome(() => import('./stage.js?v=1232e').then((m) => m.start(el, s)).catch((err) => { el.classList.remove('live'); console.error(err); })); } }, { rootMargin: '1200px 0px' });
+    near.observe(el);
   }
   new IntersectionObserver((es) => $('#top').classList.toggle('stuck', !es[0].isIntersecting)).observe($('.mast'));
 
@@ -375,11 +377,12 @@
   const film = (x) => `<video data-film data-src="${esc(x.src)}" data-start="${esc(x.start)}" data-end="${esc(x.end)}"${x.phone ? ` data-phone="${esc(JSON.stringify(x.phone))}"` : ''} poster="${esc(x.phone && matchMedia('(max-width: 760px)').matches ? x.phone.start : x.start)}" playsinline preload="auto" aria-label="${esc(x.alt)}"></video>`;
   const filmKeys = (x) => `<span class="fm-ctl"><button type="button" data-fm="again" data-word="${esc(x.again || 'Play again')}">Play</button><button type="button" data-fm="sound">Turn on sound</button></span>`;
 
+  const stand = (p, alt) => `<img class="tm-f" src="${esc(p.flower)}" alt="" loading="lazy" decoding="async">${p.src ? `<img class="tm-p" src="${esc(p.src)}" alt="${esc(alt)}" loading="lazy" decoding="async">` : ''}`;      // a person in front of a flower
   function block(b) {
     const cap = b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : '';
     switch (b.type) {
       case 'text':
-        return `<section class="blk b-text${b.big ? ' big' : ''}"><h3>${esc(b.title || '')}</h3><p>${esc(b.body)}</p></section>`;
+        return `<section class="blk b-text${b.big ? ' big' : ''}"><h3>${esc(b.title || '')}</h3>${b.body ? `<p>${esc(b.body)}</p>` : ''}</section>`;
       case 'quote':
         return `<blockquote class="blk b-quote">${esc(b.text)}</blockquote>`;
       case 'flow':      // full-width pictures, one under the other, never cropped
@@ -444,6 +447,8 @@
         return `<section class="blk b-split${long(b.title)}"><h3 ${line(b.title)}>${esc(b.title)}</h3><p>${esc(b.body)}</p></section>`;
       case 'full':        // a picture from edge to edge
         return `<figure class="blk b-full"><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" width="${b.w}" height="${b.h}" loading="lazy" decoding="async"></figure>`;
+      case 'team':        // the people: each stands in front of a flower. Without `src` the flower stands alone.
+        return `<ul class="blk b-team">${b.people.map((p) => `<li><div class="tm">${stand(p, p.name)}</div><strong>${esc(p.name)}</strong>${p.role ? `<span>${esc(p.role)}</span>` : ''}</li>`).join('')}</ul>`;
       case 'row':         // pictures side by side in one shape. `cols` on a computer, `phone` columns on a phone (0 = one row to swipe).
         return `<figure class="blk b-row${b.phone === 0 ? ' swipe' : ''}" style="--n:${b.cols || b.items.length};--p:${b.phone || 1};--ar:${esc(b.shape || '4 / 5')}">${b.items.map((i) => `<div><img src="${esc(i.src)}" alt="${esc(i.alt || '')}" style="${i.pos ? `object-position:${esc(i.pos)}` : ''}" loading="lazy" decoding="async">${i.text ? `<p${i.text[0] === '“' ? ' class="said"' : ''}>${i.lead ? `<b>${esc(i.lead)}.</b> ` : ''}${esc(i.text)}</p>` : ''}</div>`).join('')}</figure>`;
       case 'play':        // a small page you can play with (`src`), inside the story. The still shows first; it starts by itself on a computer and with a tap on a phone. `clear` lets the page behind show through, `wide` goes to both edges of the window.
@@ -526,6 +531,8 @@
     const t = p.tiles[ti] || p.tiles[0];
     const arn = t.w / t.h;
     const next = neighbour(p, 1);
+    const crew = p.overview ? p.blocks.find((b) => b.type === 'team')?.people || [] : [];       // [[Name]] in the overview: the person appears beside the text
+    const named = (t) => t.replace(/\[\[(.+?)\]\]/g, (_, n) => { const i = crew.findIndex((m) => esc(m.name) === n); return i < 0 ? n : `<button type="button" class="who" data-who="${i}" style="--wc:${esc(crew[i].color)}">${n}</button>`; });
     const facts = [['Year', p.year], ['Role', p.role], ['Tools', p.tools], ['Status', p.status]].filter((f) => f[1]);
     const list = `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
     caseBody.innerHTML = `
@@ -535,7 +542,7 @@
     ? `<div class="ch-media ${coverClass(p)}" style="${coverStyle(p)}"><span class="cv-art">${coverArt(p)}</span></div>`
     : `<div class="ch-media" style="--arn:${arn};aspect-ratio:${t.w}/${t.h};${t.bg ? `background:${esc(t.bg)}` : ''}">${media(t, true)}</div>`}
         <div class="ch-meta${p.overview ? ' over' : ''}">
-          ${p.overview ? `<h1 class="eyebrow" id="caseTitle">${whole(p.title)}</h1><h2>${esc(p.overview.title)}</h2><p class="sub">${esc(p.overview.sub)}</p>${p.overview.body.map((t) => `<p>${esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`).join('')}`
+          ${p.overview ? `<h1 class="eyebrow" id="caseTitle">${whole(p.title)}</h1><h2>${esc(p.overview.title)}</h2><p class="sub">${esc(p.overview.sub)}</p>${p.overview.body.map((t) => `<p>${named(esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'))}</p>`).join('')}${crew.map((m, i) => `<div class="tm who-p" data-who="${i}" aria-hidden="true">${stand(m, '')}</div>`).join('')}`
     : `<p class="eyebrow">${p.cats.map(esc).join(' · ')}</p>
           <h1 id="caseTitle">${whole(p.title)}</h1>
           <p class="one">${esc(p.one)}</p>`}
@@ -558,22 +565,44 @@
     hydrate(caseBody);
     watchMedia(caseBody);
     $$('video[data-auto]', caseBody).forEach((v) => videoIO.observe(v));
-    snapping?.disconnect();
+    snapping?.disconnect(); snapping = null;
     if (gr) { snapping = new ResizeObserver(() => snap()); [caseScroll, ...$$('.ch-meta, .blocks > .blk', caseBody)].forEach((el) => snapping.observe(el)); snap(); }
+  }
+
+  // The opening film holds letters on black. It is drawn with the black taken out, so the letters stand on the lines and the light of the page.
+  function seeThrough(v, box, end) {
+    const c = document.createElement('canvas'), gl = c.getContext('webgl', { antialias: false, preserveDrawingBuffer: true });
+    box.insertAdjacentHTML('beforeend', `<img class="fm-end" src="${esc(end)}" alt="" decoding="async">`);
+    if (!gl) return;      // the film is then laid over the page with `mix-blend-mode: lighten`
+    c.className = 'fm-see'; c.width = 1920; c.height = 1080; c.setAttribute('aria-hidden', 'true'); v.after(c); box.classList.add('see');
+    const P = gl.createProgram();
+    [[gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 u;void main(){u=p*.5+.5;gl_Position=vec4(p,0.,1.);}'], [gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(u.x,1.-u.y)).rgb;float m=max(c.r,max(c.g,c.b));float a=smoothstep(.02,.6,m);gl_FragColor=vec4(min(c,vec3(a)),a);}']].forEach(([k, s]) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(P, o); });
+    gl.linkProgram(P); gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const at = gl.getAttribLocation(P, 'p'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    for (const [k, x] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
+    let loop = 0;
+    const draw = () => { if (v.readyState < 2 || !v.videoWidth) return; if (c.width !== v.videoWidth) { c.width = v.videoWidth; c.height = v.videoHeight; } gl.viewport(0, 0, c.width, c.height); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    const run = () => { cancelAnimationFrame(loop); draw(); if (!v.isConnected) return gl.getExtension('WEBGL_lose_context')?.loseContext(); if (!v.paused && !v.ended) loop = requestAnimationFrame(run); };
+    ['playing', 'pause', 'ended', 'seeked', 'timeupdate'].forEach((n) => v.addEventListener(n, run));
   }
 
   // On a page with a grid every part starts on a line. Phones have four wide columns, and only the pictures snap there.
   let snapping = null;
+  const again = () => { if (snapping && !caseEl.hidden) snap(); };       // a font that comes late changes the heights; a tab opened in the background is measured when it is looked at
+  document.fonts?.addEventListener?.('loadingdone', again); document.addEventListener('visibilitychange', () => { if (!document.hidden) again(); });
   function snap() {
     const top = $('.ch-media.film', caseBody);
     if (!top || !caseBody.clientWidth) return;
-    const narrow = matchMedia('(max-width: 760px)').matches, cell = caseBody.clientWidth / (narrow ? 4 : 21), y0 = top.offsetTop;
-    const list = [$('.ch-meta', caseBody), ...$$('.blocks > .blk', caseBody)];
+    const narrow = matchMedia('(max-width: 760px)').matches, dot = `${1 / devicePixelRatio}px`;
+    if (caseEl.style.getPropertyValue('--dot') !== dot) caseEl.style.setProperty('--dot', dot);       // one real pixel of the screen: squares are whole pixels at every browser zoom, so all lines are equally thin
+    const cell = parseFloat(getComputedStyle(caseBody).getPropertyValue('width')) / (narrow ? 4 : 21);
+    const at = (el) => { let y = 0; for (; el && el !== caseBody; el = el.offsetParent) y += el.offsetTop; return y; }, y0 = at(top);       // step by step up to the page: while a part is moving in, the browser counts offsetTop from that part
+    const list = [$('.ch-meta', caseBody), ...$$('.over .facts, .over .buy, .blocks > .blk', caseBody)];
     $$('.b-image .frame', caseBody).forEach((f) => { const r = 1 / parseFloat(f.style.getPropertyValue('--arn')) * (narrow ? 4 : 21), n = Math.round(r); f.style.aspectRatio = Math.abs(n - r) / r < .025 ? `${narrow ? 4 : 21} / ${n}` : 'var(--ar)'; });
     list.forEach((el) => { el.style.marginTop = ''; });
     list.forEach((el) => {
-      if (narrow && el.matches('.b-text, .b-stats, .ch-meta')) return;
-      const off = (el.offsetTop - y0) % cell;
+      if (narrow && el.matches('.b-text, .b-stats, .ch-meta, .over *')) return;
+      const off = (at(el) - y0) % cell;
       if (off > 1 && cell - off > 1) el.style.marginTop = `${(parseFloat(getComputedStyle(el).marginTop) || 0) + cell - off}px`;
     });
   }
@@ -678,6 +707,7 @@
       caseEl.hidden = false;
       document.documentElement.classList.add('locked');
       pageWidth();
+      snap();                                             // it had no width until now
       caseScroll.scrollTop = 0;
       caseEl.classList.remove('leaving');
       if (!document.hidden) { caseEl.classList.add('entering'); if (fly) flight(fromEl, p, false).then(land); else morph(fromEl, $('.ch-media', caseBody), false); }
@@ -708,6 +738,10 @@
     return [...$$(`.tile[data-pid="${p.id}"][data-ti="${ti}"]:not(.out) .m`), ...$$(`.prod[data-id="${p.id}"] .m, .tool[data-pid="${p.id}"] .m`)].find(visible) || null;
   }
 
+  // Heavy things on the front page wait while a project covers it.
+  const atHome = [];
+  const whenHome = (fn) => { if (caseEl.hidden) fn(); else atHome.push(fn); };
+
   function closeCase(fromHistory = false) {
     if (caseEl.hidden || caseEl.classList.contains('leaving')) return;
     state.endFlight?.();
@@ -729,6 +763,7 @@
       } catch { /* sandboxed */ }
       state.pushed = false;
       state.lastFocus?.focus?.({ preventScroll: true });
+      atHome.splice(0).forEach((fn) => fn());
     };
     const calm = reduced || document.hidden;
     if (target && state.current.p.show?.box && caseScroll.scrollTop < 60 && !calm) flight(target, state.current.p, true).then(done);
@@ -847,6 +882,17 @@
   };
 
   function hydrate(root) {
+    // Names in the overview: point at one and the person appears in the empty squares beside the text. A click or a tap goes to them in the team.
+    const names = $$('.who', root), beside = $$('.who-p', root);
+    names.forEach((b) => {
+      const pic = beside[b.dataset.who], show = (on) => {
+        if (on) { const m = pic.parentElement.getBoundingClientRect(), r = names.map((n) => n.getBoundingClientRect()), g = m.width / 13; pic.style.top = `${Math.max(0, Math.round(((r[0].top + r[r.length - 1].bottom) / 2 - m.top) / g - 2) * g)}px`; }      // one place for all four, standing on a line
+        beside.forEach((o) => o.classList.toggle('on', on && o === pic)); names.forEach((o) => o.classList.toggle('on', on && o === b));
+      };
+      b.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') show(true); }); b.addEventListener('pointerleave', () => show(false));
+      b.addEventListener('focus', () => { if (b.matches(':focus-visible')) show(true); }); b.addEventListener('blur', () => show(false));
+      b.addEventListener('click', () => { const li = $$('.b-team li', root)[b.dataset.who]; if (!li) return; li.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' }); li.classList.add('hi'); setTimeout(() => li.classList.remove('hi'), 2200); });
+    });
     $$('.cmp', root).forEach((cmp) => {
       const at = (e) => { const r = cmp.getBoundingClientRect(); setCmp(cmp, ((e.clientX - r.left) / r.width) * 100); };
       cmp.addEventListener('pointerdown', (e) => { cmp.dataset.touched = '1'; cmp.setPointerCapture(e.pointerId); at(e); });
@@ -876,14 +922,14 @@
 
     // The take-apart 3D pack. Without 3D, the picture and the list of parts stay.
     $$('.b-packs', root).forEach((pk) => {
-      const file = import(`./${pk.dataset.scene}.js?v=1231m`);
+      const file = import(`./${pk.dataset.scene}.js?v=1232e`);
       state.landed.then(() => { const now = state.current?.p; if (now?.show?.box && !reduced && pk.isConnected) seat(now); return file; }).then((m) => pk.isConnected && m.start(pk, JSON.parse(pk.dataset.cfg), reduced, caseScroll)).catch((err) => { console.error(err); pk.classList.add('flat'); });
     });
     // Pictures below the screen start loading well before they are reached.
     const early = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.loading = 'eager'; early.unobserve(e.target); } }), { root: caseScroll, rootMargin: '1400px 0px' });
     $$('img[loading="lazy"]', root).forEach((i) => early.observe(i));
     $$('.b-anatomy', root).forEach((an) => {
-      import('./anatomy.js?v=1227p').then((m) => m.start(an, JSON.parse(an.dataset.cfg), reduced)).catch((err) => console.error(err));
+      import('./anatomy.js?v=1232e').then((m) => m.start(an, JSON.parse(an.dataset.cfg), reduced)).catch((err) => console.error(err));
     });
 
     $$('.b-anat', root).forEach(async (fig) => {
@@ -929,6 +975,7 @@
       const end = ph?.end || v.dataset.end;
       let begun = false, sent = false;
       v.muted = !sound.on;
+      if (!box.classList.contains('film')) { v.preload = 'none'; const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); v.preload = 'auto'; } }, { root: caseScroll, rootMargin: '1400px 0px' }); near.observe(v); }
       v.src = ph?.src || v.dataset.src;
       const show = () => {
         again.textContent = begun ? again.dataset.word : 'Play';
@@ -941,7 +988,7 @@
         try { await v.play(); } catch (e) {
           if (e.name !== 'NotAllowedError') return;
           v.muted = true;
-          await v.play().catch(() => { begun = false; v.poster = end; v.load(); if (box.classList.contains('film')) caseBody.classList.add('lit'); });
+          await v.play().catch(() => { begun = false; v.poster = end; v.load(); if (box.classList.contains('film')) { caseBody.classList.add('lit'); box.classList.add('still'); } });
         }
         show();
       };
@@ -953,8 +1000,9 @@
       if (clicked) v.load();
       if (reduced) v.poster = end;
       if (box.classList.contains('film')) {
-        const lit = byId[state.current?.p.id]?.film?.grid?.lit || 0;
-        const light = () => { caseBody.classList.toggle('lit', v.ended || v.currentTime >= lit || (!begun && v.poster.endsWith(end))); if (!v.paused && !v.ended && v.isConnected) requestAnimationFrame(light); };
+        const grid = byId[state.current?.p.id]?.film?.grid, lit = grid?.lit || 0;
+        if (grid) seeThrough(v, box, end);
+        const light = () => { const still = !begun && v.poster.endsWith(end); box.classList.toggle('still', still); caseBody.classList.toggle('lit', v.ended || still || v.currentTime >= lit); if (!v.paused && !v.ended && v.isConnected) requestAnimationFrame(light); };
         ['play', 'playing', 'pause', 'ended', 'seeked', 'timeupdate'].forEach((n) => v.addEventListener(n, light));
         light();
       }
@@ -972,19 +1020,33 @@
       io.observe(v);
     });
 
+    // The play sections start by themselves: one after the other, long before they are reached, and never while the opening film plays.
+    // One that is about to show, or that the pointer enters, starts at once. The picture stays until the section moves, then the two change over softly.
+    // Only visitors who ask for less motion or less data get a button.
+    const opening = $('.film video[data-film]', root), playing = () => opening?.isConnected && !opening.paused && !opening.ended;
+    const ask = reduced || navigator.connection?.saveData; let turn = Promise.resolve();
     $$('.b-play', root).forEach((fig) => {
-      const go = $('.pl-go', fig), f = document.createElement('iframe');
+      const go = $('.pl-go', fig); let f = null, done = () => {};
       const hear = (e) => {
         if (!fig.isConnected) return removeEventListener('message', hear);
-        if (e.source !== f.contentWindow) return;
-        if (e.data === 'play-ready') fig.classList.add('ready');
+        if (!f || e.source !== f.contentWindow) return;
+        if (e.data === 'play-ready') { fig.classList.add('ready'); done(); }
         if (e.data === 'play-esc') { caseScroll.focus(); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); }
       };
-      const start = () => { if (f.src) return; fig.classList.add('wait'); go.textContent = 'Loading'; f.title = fig.dataset.name; f.src = `${fig.dataset.src}?embed=1`; addEventListener('message', hear); $('.pl', fig).append(f); };
-      go.addEventListener('click', start);
-      if (reduced || navigator.connection?.saveData || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-      const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); start(); } }, { root: caseScroll, rootMargin: '500px 0px' });
-      near.observe(fig);
+      addEventListener('message', hear);
+      const start = () => new Promise((ok) => {
+        if (f || !fig.isConnected) return ok();
+        f = document.createElement('iframe'); f.title = fig.dataset.name; f.src = `${fig.dataset.src}?embed=1`; done = ok; $('.pl', fig).append(f); const mine = f;
+        setTimeout(() => { if (f === mine && !fig.classList.contains('ready')) { f.remove(); f = null; go.hidden = !ask; } ok(); }, 20000);       // it did not come: the picture stays, and the next visit tries again
+      });
+      go.hidden = !ask;
+      go.addEventListener('click', () => { go.hidden = true; start(); });
+      if (ask) return;
+      fig.addEventListener('pointerenter', start);
+      const seen = (margin, fn) => { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, { root: caseScroll, rootMargin: `${margin}px 0px` }); io.observe(fig); };
+      const close = () => { const r = fig.getBoundingClientRect(); return r.top < innerHeight * 1.6 && r.bottom > -innerHeight * .6; };
+      seen(700, start);
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) seen(4500, () => { turn = turn.then(async () => { while (fig.isConnected && playing() && !close()) await new Promise((r) => setTimeout(r, 200)); await start(); await new Promise((r) => setTimeout(r, 120)); }); });
     });
 
     $$('.b-tester', root).forEach((tb) => {
@@ -1328,7 +1390,7 @@
 
   /* ---------------- boot ---------------- */
 
-  fetch('content/site.json', { cache: 'no-cache' })
+  (window.siteJson || fetch('content/site.json', { cache: 'no-cache' }))       // index.html already asked for it, before this file arrived
     .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
     .then((json) => {
       BASE = json;
@@ -1340,17 +1402,13 @@
       projects.forEach((p) => p.tiles.forEach((t) => { t.alt = p.title; }));
       byId = Object.fromEntries(projects.map((p) => [p.id, p]));
       applyText();
+      const home = () => { buildPair(); buildStage(); projects.forEach((p) => { if (p.show?.box) new Image().src = p.show.still; }); buildCovers(); buildTools(); buildWall(); };
+      const id = decodeURIComponent(location.hash.slice(1));
       buildChips();
-      buildPair();
-      buildStage();
-      projects.forEach((p) => { if (p.show?.box) new Image().src = p.show.still; });
-      buildCovers();
-      buildTools();
-      buildWall();
+      if (!byId[id]) home();
       applyTheme();
       setTimeout(() => document.documentElement.classList.add('live'), 50);
-      const id = decodeURIComponent(location.hash.slice(1));
-      if (byId[id]) openCase(id, 0, null, true);
+      if (byId[id]) { openCase(id, 0, null, true); setTimeout(home, 1500); }       // a direct link: the project first, the front page behind it a moment later
     })
     .catch((err) => {
       $('.headline').textContent = 'Could not load content/site.json.';

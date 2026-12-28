@@ -125,6 +125,7 @@
   "stage": {
     "id": "lota-spray",
     "model": "media/lota-spray/spray.glb",
+    "packed": "media/lota-spray/spray.glb.gz",
     "still": "media/lota-spray/bottle.webp",
     "alt": "Lota Spray, a white hair-oil bottle with a slanted spray head",
     "bg": "#D9D9DA",
@@ -201,7 +202,7 @@
       "id": "ruby",
       "pages": 12,
       "ext": "webp",
-      "photo": "media/ruby/box.jpg",
+      "photo": "media/ruby/box-cover.webp",
       "bg": "#2A1410",
       "v": 12272
     },
@@ -209,7 +210,7 @@
       "id": "real-juice",
       "pages": 10,
       "ext": "webp",
-      "photo": "media/real-juice/trio.jpg",
+      "photo": "media/real-juice/trio-cover.webp",
       "bg": "#FFB3BF",
       "v": 12272
     },
@@ -217,7 +218,7 @@
       "id": "salt-pepper",
       "pages": 24,
       "ext": "webp",
-      "photo": "media/salt-pepper/sealed.jpg",
+      "photo": "media/salt-pepper/sealed-cover.webp",
       "pos": "38% 50%",
       "bg": "#BFC0BD",
       "v": 1798346252
@@ -226,7 +227,7 @@
       "id": "synesthesia",
       "pages": 12,
       "ext": "webp",
-      "photo": "media/synesthesia/t-shirt.jpg",
+      "photo": "media/synesthesia/t-shirt.webp",
       "bg": "#00C6B4",
       "v": 12272
     },
@@ -234,7 +235,7 @@
       "id": "pramaan",
       "pages": 10,
       "ext": "webp",
-      "photo": "media/pramaan/cover-phones.webp",
+      "photo": "media/pramaan/cover-phones-cover.webp",
       "fit": "bottom",
       "bg": "#433270",
       "v": 12272
@@ -250,7 +251,7 @@
       "id": "dielineforge",
       "pages": 8,
       "ext": "webp",
-      "photo": "media/dielineforge/app.jpg",
+      "photo": "media/dielineforge/app-cover.webp",
       "bg": "#E4E4E0",
       "v": 12272
     },
@@ -268,7 +269,7 @@
         297,
         420
       ],
-      "photo": "media/euro-feast/chef.webp",
+      "photo": "media/euro-feast/chef-cover.webp",
       "fit": "object",
       "bg": "#B3202A",
       "fold": {
@@ -280,7 +281,7 @@
     },
     {
       "id": "calligraphy-day",
-      "photo": "media/calligraphy-day/09.webp",
+      "photo": "media/calligraphy-day/09-cover.webp",
       "fit": "object",
       "bg": "#0F3B57"
     }
@@ -496,6 +497,7 @@
       "show": {
         "scene": "bottle",
         "model": "media/lota-spray/spray.glb",
+        "packed": "media/lota-spray/spray.glb.gz",
         "still": "media/lota-spray/show-still.webp",
         "box": {
           "desk": [
@@ -2576,6 +2578,7 @@
         {
           "type": "image",
           "src": "media/dielineforge/carton.png",
+          "small": "media/dielineforge/carton-cover.webp",
           "w": 1074,
           "h": 1100,
           "bg": "#FFFFFF",
@@ -2877,11 +2880,43 @@
         "sub": "The design fest of USDI, GGSIPU East Delhi Campus. 21 and 22 October 2026.",
         "body": [
           "Synesthesia is when one sense awakens another: a sound appears as colour, a colour is felt as emotion. For Synesthesia 3.0 our theme was **“Feel the Unseen”**: the curiosity, struggle and joy that designers feel but rarely show.",
-          "As Visual Head I led a team of four, with Vansh Saha and two teammates. We built the identity and everything it touched: posters, social media, wayfinding, ID cards, certificates, merch and motion.",
+          "As Visual Head I led a team of four: [[Vansh Saha]], [[Divyanshi Jindal]], [[Smayra Dhiman]] and [[Ridhima Aery]]. We built the identity and everything it touched: posters, social media, wayfinding, ID cards, certificates, merch and motion.",
           "The system stands on seven colour tiles, each with its own flower. Each tile belongs to one of the seven events, and the same colours mark the ID cards, so you can tell which event is which, and who is who, at a glance."
         ]
       },
       "blocks": [
+        {
+          "type": "text",
+          "title": "The team",
+          "big": true
+        },
+        {
+          "type": "team",
+          "people": [
+            {
+              "name": "Vansh Saha",
+              "src": "media/synesthesia/team/vansh-saha.webp",
+              "flower": "media/synesthesia/team/warmth.svg",
+              "color": "#FDAF00"
+            },
+            {
+              "name": "Divyanshi Jindal",
+              "src": "media/synesthesia/team/divyanshi-jindal.webp",
+              "flower": "media/synesthesia/team/calm.svg",
+              "color": "#01C2B0"
+            },
+            {
+              "name": "Smayra Dhiman",
+              "flower": "media/synesthesia/team/passion.svg",
+              "color": "#FE4F00"
+            },
+            {
+              "name": "Ridhima Aery",
+              "flower": "media/synesthesia/team/trust.svg",
+              "color": "#1298FF"
+            }
+          ]
+        },
         {
           "type": "text",
           "title": "Sense to shape",
@@ -2948,7 +2983,7 @@
           "clear": true,
           "wide": true,
           "src": "posters/",
-          "name": "Posters made of cloth that you can pull and open",
+          "name": "Paper posters that you can pull and open",
           "still": "media/synesthesia/posters/cloth-desk.webp",
           "w": 2100,
           "h": 756,
@@ -2957,7 +2992,7 @@
             "w": 366,
             "h": 680
           },
-          "alt": "The seven Synesthesia 3.0 event posters as pieces of cloth in a row, with shiny foil on the wordmark, the titles and the flower strips",
+          "alt": "The seven Synesthesia 3.0 event posters as sheets of paper in a row, with shiny foil on the wordmark, the titles and the flower strips",
           "go": "Play with it",
           "caption": "Drag the empty space to move the row. The colours open a poster."
         },
@@ -3029,19 +3064,19 @@
               "h": 7,
               "items": [
                 {
-                  "src": "media/synesthesia/city-light.jpg",
+                  "src": "media/synesthesia/city-light.webp",
                   "w": 1600,
                   "h": 1200,
                   "caption": "Poster stand, mockup"
                 },
                 {
-                  "src": "media/synesthesia/road.jpg",
+                  "src": "media/synesthesia/road.webp",
                   "w": 913,
                   "h": 1185,
                   "caption": "Painted path, photo"
                 },
                 {
-                  "src": "media/synesthesia/photo-frame.jpg",
+                  "src": "media/synesthesia/photo-frame.webp",
                   "w": 1600,
                   "h": 1161,
                   "caption": "Photo frame, 3D render"
@@ -3052,19 +3087,19 @@
               "h": 6,
               "items": [
                 {
-                  "src": "media/synesthesia/t-shirt.jpg",
+                  "src": "media/synesthesia/t-shirt.webp",
                   "w": 1600,
                   "h": 1067,
                   "caption": "T-shirt, mockup"
                 },
                 {
-                  "src": "media/synesthesia/roll-up.jpg",
+                  "src": "media/synesthesia/roll-up.webp",
                   "w": 1600,
                   "h": 1200,
                   "caption": "Roll-up and banner, mockup"
                 },
                 {
-                  "src": "media/synesthesia/award.jpg",
+                  "src": "media/synesthesia/award.webp",
                   "w": 1600,
                   "h": 1200,
                   "caption": "Award, 3D render"
@@ -4068,6 +4103,7 @@
         {
           "type": "image",
           "src": "media/filter-nodes/grid.jpg",
+          "small": "media/filter-nodes/grid-cover.webp",
           "w": 1600,
           "h": 913,
           "caption": "Effect grid"
@@ -4187,6 +4223,7 @@
         {
           "type": "image",
           "src": "media/glassforge/object.jpg",
+          "small": "media/glassforge/object-cover.webp",
           "w": 1400,
           "h": 840,
           "caption": "Glass object"
@@ -4241,6 +4278,7 @@
         {
           "type": "image",
           "src": "media/jbl-control/menubar.jpg",
+          "small": "media/jbl-control/menubar-cover.webp",
           "w": 1800,
           "h": 520,
           "caption": "Menu bar"
@@ -4286,6 +4324,7 @@
         {
           "type": "image",
           "src": "media/teleprompter/app.jpg",
+          "small": "media/teleprompter/app-cover.webp",
           "w": 1000,
           "h": 678,
           "caption": "Recording view"

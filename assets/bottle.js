@@ -4,10 +4,10 @@
    The words stand beside the bottle, so it moves from the middle to the right, to the left and to the right again.
    Nothing waits here: the picture follows the scroll all the way (`free`). Only the mist runs by itself, once, when the spray comes into view. */
 import {
-  Group, Mesh, MeshStandardMaterial, MeshBasicMaterial, BufferGeometry, BufferAttribute, Box3, Vector3, GLTFLoader,
-} from './vendor/three.bundle.js';
-import { shinyGold } from './gold.js?v=1231m';
-import { run, clamp, ease, span, mix, move, part01, over, softDisc } from './scroll3d.js?v=1231m';
+  Group, Mesh, MeshStandardMaterial, MeshBasicMaterial, BufferGeometry, BufferAttribute, Box3, Vector3,
+} from './vendor/three.bundle.js?v=7b35949b';
+import { shinyGold, model } from './gold.js?v=1232e';
+import { run, clamp, ease, span, mix, move, part01, over, softDisc } from './scroll3d.js?v=1232e';
 
 const NECK = 1.05, RIDE = 1.35, FOOT = 2.95, SWAP = 3.05, PRESS = 3.95, BURST = 4.4, DONE = 5.5, MIST = 1700;      // where things happen on the scroll; how long the mist takes (ms)
 const plan = {
@@ -56,7 +56,7 @@ const INK = [11, 11, 12];
 async function build({ cfg, scene, renderer, wake }) {
   const paper = [1, 3, 5].map((i) => parseInt(cfg.tone.tile.slice(i, i + 2), 16)), sky = (k) => `rgb(${paper.map((v, i) => Math.round(mix(v, INK[i], k))).join(' ')})`;
   const S = 2.86;                 // the bottle stands about as tall in the studio as the Salt & Pepper pack
-  const gltf = await new GLTFLoader().loadAsync(cfg.model), own = {}, box = {};
+  const gltf = await model(cfg), own = {}, box = {};
   gltf.scene.updateMatrixWorld(true);
   const all = new Group(), white = grain(new MeshStandardMaterial({ color: '#f7f6f4', roughness: .6 }), .03), gold = shinyGold(renderer);
   gltf.scene.traverse((o) => { if (o.isMesh) own[o.name] = o; });

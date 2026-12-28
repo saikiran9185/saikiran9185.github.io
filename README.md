@@ -77,30 +77,37 @@ A `bento` has 24 columns. `rows` are row heights as a part of the page width (`0
 Use `src`, `w`, `h`, `alt` for a picture (`"fit": "contain"` shows it whole on `bg`), or `big` and `label` for a number or colour.
 
 ### Something to play with
-`play` puts a small page of its own inside the story (Synesthesia: the T-shirt with stickers, `stickers/index.html`, the ID cards, `idcards/index.html`, and the cloth posters, `posters/index.html`).
+`play` puts a small page of its own inside the story (Synesthesia: the T-shirt with stickers, `stickers/index.html`, the ID cards, `idcards/index.html`, and the paper posters, `posters/index.html`).
 `src` is its folder, `still` the picture shown first, `w` and `h` its shape, `phone` the still and shape for phones, `go` the words on the button.
-It starts by itself on a computer when you scroll near it. On a phone, and with "reduce motion" on, it starts with a tap.
+It starts by itself, long before it is reached, so there is no button to press. Sections start one after the other and wait while the opening film plays. The still stays until the live page moves, then the two change over softly.
+Only with "reduce motion" or "save data" on does a button show (`go`).
 The page is opened with `?embed=1`. It says `play-ready` when it can be shown, rests while it is out of view, and leaves up-and-down scrolling to the site.
-`stickers/index.html` is one built file. Its source is in the Synesthesia folder: `Behance/Sticker T-shirt Test/source`.
+All three share one 3D engine (`assets/vendor/three.bundle.js`) and one font, so a visitor loads them once. The source of each is in its `source` folder. After a change run `node assets/vendor/build.mjs`: it builds the engine and the three pages, and gives the engine a new address when it changed.
+`stickers/shirt.bin.gz` is the T-shirt, packed. The stickers and the print are separate pictures beside it.
 `"clear": true` lets the page behind show through (the ID cards hang over the grid). The still then needs a see-through background too. `"wide": true` lets it reach both edges of the window.
 `idcards/` holds the eight blank cards, the strap tiles and the wordmark as pictures. Its source is in `idcards/source`.
 `posters/` takes its pictures from `media/synesthesia/posters`. The `-foil` files say which parts shine: white is foil, black is plain print. Its source is in `posters/source`. Never put real names on them: people type their own.
-Take the stills again if the first view changes, so the picture and the live page still match.
+An open poster shows the exact print colours, without foil or light. Take the stills again if the first view changes, so the picture and the live page still match.
 
 ### A page on a grid (Synesthesia)
-Add `"grid": true` to `film` and the lines, grain and light of the film go on down the whole page.
+Add `"grid"` to `film` and the page draws the lines, grain and light, behind the film and all the way down. The film itself holds only the letters on pure black, no lines: `site.js` takes the black out while it plays. `lit` is the second when the light comes on.
 The page is 21 squares wide. Every block starts on a line by itself, so add blocks as usual. Give a height in squares where a block asks for one.
 - `overview` on the project puts a centred text after the film: `title`, `sub` and `body`. `**Two stars**` make words bold.
 - `stats` can explain each number with `pic` (icons you can count) and `text`.
 - `wordmark`: the wordmark as an SVG with its layers. Move over it and the part under the light turns to outlines with its anchor points.
+- `team`: the people. Each one has a `name`, a `flower` (an SVG) and, if you have it, a cut-out photo `src` (11 wide, 10 high, cut straight at the bottom). `role` is optional. Without a photo the flower stands alone. Only add people who said yes. `color` is the colour of their name in the overview: write a name there as `[[Name]]` and the person appears beside the text when somebody points at it.
 - `rows`: pictures side by side, never cropped. `h` is the height of the row in squares, with its captions. Choose pictures whose shapes together fill a whole number of squares.
 
 ### A short film with sound
 `film` on a project puts a video at the top of its page in place of the cover (Synesthesia: the slot-machine logo). The cover is still used on the cards.
 A block of type `film` puts one inside the story (Synesthesia: the seven flowers).
-`src` is the video, `start` and `end` its first and last picture, `again` the words on the replay button. A block also takes `w`, `h`, `labels` with `cols`, and `phone` with its own video, pictures and shape.
+`src` is the video, `start` and `end` its first and last picture (see-through on a page with a grid), `again` the words on the replay button. A block also takes `w`, `h`, `labels` with `cols`, and `phone` with its own video, pictures and shape.
 It plays once when it is reached and stays on its last picture. With "reduce motion" on, it shows the last picture and waits for a tap.
 The sound is on when the page is opened with a click. If someone comes straight from a link, browsers block sound, so it plays quietly and shows "Turn on sound". "Mute" is remembered.
+
+### Keep it quick to load
+Save pictures as webp. A tile can name a lighter picture with `small`; it is used on the front page only. A 3D model can have a packed copy (`packed`, a `.glb.gz`), which is about a third of the size; the plain file stays as the fallback.
+Films and 3D below the first screen wait until they are near.
 
 ### A page that opens in 3D
 Add `show` to a project (see Salt & Pepper and Lota Spray). `scene` names the file that builds it:
@@ -176,5 +183,5 @@ In `content/site.json`:
 - `site.hero`: the object beside the headline (`front`). Add `back` to stand a second one behind it. Both stand big on the right and are cut off exactly at the Projects line (`.pair` in `site.css`, sizes as shares of `--u`; `--sill` is measured by `site.js`). The soft shadow on the back object is part of its picture, so remake `front-lota.webp` if the sizes change.
 
 Files: `magazine/reader.js` is the 3D magazine, `assets/stage.js` the bottle, `assets/vendor/three.bundle.js` is
-three.js 0.188 (MIT). To rebuild it, bundle `three.entry.js` with esbuild. `magazine/sample/` is the source of the
+three.js 0.188 (MIT). To rebuild it, see "Something to play with". `magazine/sample/` is the source of the
 Lota Spray magazine (20 pages, one `.page` each; its pictures are saved as `media/magazines/lota-spray/01.webp` to `20.webp`, 1400 x 1848). Without 3D, the magazine shows its pages one under the other.

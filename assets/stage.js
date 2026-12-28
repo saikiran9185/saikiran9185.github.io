@@ -2,9 +2,9 @@
    Text and model path come from `stage` in content/site.json. The model is a .glb with one mesh per part. */
 import {
   Scene, PerspectiveCamera, WebGLRenderer, Group, Mesh, MeshPhysicalMaterial, MeshBasicMaterial, PlaneGeometry, CanvasTexture,
-  Color, Vector3, Box3, PMREMGenerator, DirectionalLight, NeutralToneMapping, SRGBColorSpace, BackSide, BoxGeometry, GLTFLoader,
-} from './vendor/three.bundle.js';
-import { shinyGold } from './gold.js?v=1231m';
+  Color, Vector3, Box3, PMREMGenerator, DirectionalLight, NeutralToneMapping, SRGBColorSpace, BackSide, BoxGeometry,
+} from './vendor/three.bundle.js?v=7b35949b';
+import { shinyGold, model } from './gold.js?v=1232e';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t) => t * t * (3 - 2 * t);
@@ -38,7 +38,7 @@ export async function start(el, cfg) {
   key.position.set(-3, 4, 4);
   scene.add(key);
 
-  const gltf = await new GLTFLoader().loadAsync(cfg.model);
+  const gltf = await model(cfg);
   const white = new MeshPhysicalMaterial({ color: '#fbfbfa', roughness: .36, clearcoat: .35, clearcoatRoughness: .3 }), gold = shinyGold(renderer);
   const spin = new Group();
   scene.add(spin);
