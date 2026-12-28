@@ -435,6 +435,9 @@
         return `<figure class="blk b-full"><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" width="${b.w}" height="${b.h}" loading="lazy" decoding="async"></figure>`;
       case 'row':         // pictures side by side in one shape. `cols` on a computer, `phone` columns on a phone (0 = one row to swipe).
         return `<figure class="blk b-row${b.phone === 0 ? ' swipe' : ''}" style="--n:${b.cols || b.items.length};--p:${b.phone || 1};--ar:${esc(b.shape || '4 / 5')}">${b.items.map((i) => `<div><img src="${esc(i.src)}" alt="${esc(i.alt || '')}" style="${i.pos ? `object-position:${esc(i.pos)}` : ''}" loading="lazy" decoding="async">${i.text ? `<p${i.text[0] === '“' ? ' class="said"' : ''}>${i.lead ? `<b>${esc(i.lead)}.</b> ` : ''}${esc(i.text)}</p>` : ''}</div>`).join('')}</figure>`;
+      case 'play':        // a small page you can play with (`src`), inside the story. The still shows first; it starts by itself on a computer and with a tap on a phone.
+        return `<figure class="blk b-play" data-src="${esc(b.src)}" data-name="${esc(b.name)}">${head(b)}<div class="pl" style="--ar:${b.w}/${b.h};--arp:${b.phone.w}/${b.phone.h}"><picture><source media="(max-width: 760px)" srcset="${esc(b.phone.src)}"><img src="${esc(b.still)}" alt="${esc(b.alt)}" loading="lazy" decoding="async"></picture><button type="button" class="pl-go">${esc(b.go)}</button></div>`
+          + `<figcaption>${esc(b.caption || '')} <a href="${esc(b.src)}">Open it full screen</a></figcaption></figure>`;
       case 'reach':       // the X-ray: a bottle makes one turn along a hand and leaves its length behind
         return `<figure class="blk b-reach" data-cfg="${esc(JSON.stringify({ hand: b.hand, items: b.items }))}"><div class="rc-w"><div class="pick" role="group" aria-label="Which bottle">${b.items.map((i, k) => `<button type="button" data-k="${k}" aria-pressed="${!k}">${esc(i.label)}</button>`).join('')}</div><b class="rc-n"><span>0</span> mm</b><p class="rc-t">${esc(b.items[0].text)}</p></div>
           <svg viewBox="96 -72 700 808" role="img" aria-label="${esc(b.alt)}"><image href="${esc(b.src)}" x="150" y="0" width="736" height="736"/><path class="rc-g" d="M306 45H486M306 600H400"/><line class="rc-old" x1="322" x2="322" y1="600" y2="600"/><line class="rc-line" x1="300" x2="300" y1="600" y2="600"/><g class="rc-o"><circle r="10"/><path/><text dy=".35em">0</text></g></svg>${cap}</figure>`;
@@ -841,6 +844,21 @@
     $$('img[loading="lazy"]', root).forEach((i) => early.observe(i));
     $$('.b-anatomy', root).forEach((an) => {
       import('./anatomy.js?v=1227p').then((m) => m.start(an, JSON.parse(an.dataset.cfg), reduced)).catch((err) => console.error(err));
+    });
+
+    $$('.b-play', root).forEach((fig) => {
+      const go = $('.pl-go', fig), f = document.createElement('iframe');
+      const hear = (e) => {
+        if (!fig.isConnected) return removeEventListener('message', hear);
+        if (e.source !== f.contentWindow) return;
+        if (e.data === 'play-ready') fig.classList.add('ready');
+        if (e.data === 'play-esc') { caseScroll.focus(); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); }
+      };
+      const start = () => { if (f.src) return; fig.classList.add('wait'); go.textContent = 'Loading'; f.title = fig.dataset.name; f.src = `${fig.dataset.src}?embed=1`; addEventListener('message', hear); $('.pl', fig).append(f); };
+      go.addEventListener('click', start);
+      if (reduced || navigator.connection?.saveData || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); start(); } }, { root: caseScroll, rootMargin: '500px 0px' });
+      near.observe(fig);
     });
 
     $$('.b-tester', root).forEach((tb) => {

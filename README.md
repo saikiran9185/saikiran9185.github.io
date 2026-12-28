@@ -76,6 +76,14 @@ A `bento` has 24 columns. `rows` are row heights as a part of the page width (`0
 `"at": [column, row, columns wide, rows tall]` for a computer, and `"m": [1 or 2 columns, "4 / 5"]` for a phone.
 Use `src`, `w`, `h`, `alt` for a picture (`"fit": "contain"` shows it whole on `bg`), or `big` and `label` for a number or colour.
 
+### Something to play with
+`play` puts a small page of its own inside the story (Synesthesia: the T-shirt with stickers, `stickers/index.html`).
+`src` is its folder, `still` the picture shown first, `w` and `h` its shape, `phone` the still and shape for phones, `go` the words on the button.
+It starts by itself on a computer when you scroll near it. On a phone, and with "reduce motion" on, it starts with a tap.
+The page is opened with `?embed=1`. It says `play-ready` when it can be shown, rests while it is out of view, and leaves up-and-down scrolling to the site.
+`stickers/index.html` is one built file. Its source is in the Synesthesia folder: `Behance/Sticker T-shirt Test/source`.
+Take the stills again if the first view changes, so the picture and the live page still match.
+
 ### A page that opens in 3D
 Add `show` to a project (see Salt & Pepper and Lota Spray). `scene` names the file that builds it:
 

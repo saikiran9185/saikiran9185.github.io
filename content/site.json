@@ -2973,6 +2973,54 @@
         },
         {
           "type": "text",
+          "title": "Stick it on",
+          "body": "We designed fourteen stickers and a team T-shirt. Here you can put them together. Pull a sticker, drop it on the shirt, then turn the shirt round.",
+          "big": true
+        },
+        {
+          "type": "play",
+          "src": "stickers/",
+          "name": "T-shirt with stickers you can move",
+          "still": "media/synesthesia/shirt/desk.webp",
+          "w": 16,
+          "h": 9,
+          "phone": {
+            "src": "media/synesthesia/shirt/phone.webp",
+            "w": 366,
+            "h": 680
+          },
+          "alt": "A black Synesthesia 3.0 T-shirt on a wooden hanger, with fourteen stickers around it",
+          "go": "Play with it",
+          "caption": "Drag the empty space to turn the shirt. The buttons change its colour and put the stickers back."
+        },
+        {
+          "type": "row",
+          "cols": 3,
+          "phone": 1,
+          "shape": "4 / 3",
+          "items": [
+            {
+              "src": "media/synesthesia/shirt/bones.webp",
+              "alt": "A blue sticker bending in the air, with its five bones drawn in orange",
+              "lead": "It bends",
+              "text": "Each sticker has five bones, so it lags behind your hand and springs back."
+            },
+            {
+              "src": "media/synesthesia/shirt/folds.webp",
+              "alt": "Stickers on the shoulder and sleeve of the T-shirt",
+              "lead": "It sticks",
+              "text": "It lies on the cloth and follows the folds, over the shoulder and round the sleeve."
+            },
+            {
+              "src": "media/synesthesia/shirt/back.webp",
+              "alt": "The back of the T-shirt with the Team Head print and two stickers",
+              "lead": "It turns",
+              "text": "The shirt is cloth hung on a hanger in 3D, with our design on the front and the back."
+            }
+          ]
+        },
+        {
+          "type": "text",
           "title": "What we made",
           "body": "Posters, event banners, certificates, an A4 sticker sheet, merch, a promo teaser, and a sound-reactive logo studio that turns any video into GIFs, stickers and display pictures."
         }

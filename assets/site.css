@@ -817,3 +817,12 @@ body.editing [data-edit] { outline: 1.5px dashed var(--accent); outline-offset: 
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .blk.rv { opacity: 1; transform: none; }
 }
+
+/* A small page you can play with, inside a project (the Synesthesia T-shirt). The still and the live page have the same shape, so one fades into the other. */
+.b-play .pl { position: relative; aspect-ratio: var(--ar); max-height: 92svh; width: 100%; border-radius: var(--radius); overflow: hidden; background: #302F34; }
+.b-play img, .b-play iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.b-play iframe { opacity: 0; transition: opacity .5s; } .b-play.ready iframe { opacity: 1; }
+.pl-go { position: absolute; z-index: 1; left: 50%; bottom: 24px; transform: translateX(-50%); min-height: 48px; padding: 0 24px; border: 0; border-radius: var(--radius); background: var(--c-fg); color: var(--c-bg); font: 600 17px/1 var(--f-body, inherit); cursor: pointer; }
+.b-play.wait .pl-go { opacity: .7; pointer-events: none; } .b-play.ready .pl-go { display: none; }
+.b-play figcaption a { color: var(--c-fg); text-underline-offset: 3px; white-space: nowrap; }
+@media (max-width: 760px) { .b-play .pl { aspect-ratio: var(--arp); max-height: none; } }
