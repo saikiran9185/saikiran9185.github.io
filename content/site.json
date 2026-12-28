@@ -227,7 +227,8 @@
       "id": "synesthesia",
       "pages": 12,
       "ext": "webp",
-      "photo": "media/synesthesia/t-shirt.webp",
+      "photo": "media/synesthesia/stick-it-on.webp",
+      "pos": "50% 62%",
       "bg": "#00C6B4",
       "v": 12272
     },
@@ -2833,7 +2834,7 @@
       "cats": [
         "Identity"
       ],
-      "one": "A design fest in seven colours. I was Visual Head, in a team of four.",
+      "one": "A design fest in seven colours. I led a team of four as Visual Head.",
       "role": "Visual Head",
       "tools": "Illustrator, Figma, After Effects",
       "style": {
