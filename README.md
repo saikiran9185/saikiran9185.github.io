@@ -84,6 +84,13 @@ The page is opened with `?embed=1`. It says `play-ready` when it can be shown, r
 `stickers/index.html` is one built file. Its source is in the Synesthesia folder: `Behance/Sticker T-shirt Test/source`.
 Take the stills again if the first view changes, so the picture and the live page still match.
 
+### A short film with sound
+`film` on a project puts a video at the top of its page in place of the cover (Synesthesia: the slot-machine logo). The cover is still used on the cards.
+A block of type `film` puts one inside the story (Synesthesia: the seven flowers).
+`src` is the video, `start` and `end` its first and last picture, `again` the words on the replay button. A block also takes `w`, `h`, `labels` with `cols`, and `phone` with its own video, pictures and shape.
+It plays once when it is reached and stays on its last picture. With "reduce motion" on, it shows the last picture and waits for a tap.
+The sound is on when the page is opened with a click. If someone comes straight from a link, browsers block sound, so it plays quietly and shows "Turn on sound". "Mute" is remembered.
+
 ### A page that opens in 3D
 Add `show` to a project (see Salt & Pepper and Lota Spray). `scene` names the file that builds it:
 

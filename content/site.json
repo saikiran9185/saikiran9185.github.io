@@ -2880,12 +2880,59 @@
           "big": true
         },
         {
-          "type": "image",
-          "src": "media/synesthesia/tiles.jpg",
-          "w": 1900,
-          "h": 1069,
-          "caption": "Seven tiles. Each has a flower, an emotion and an event.",
-          "bleed": true
+          "type": "text",
+          "title": "Sense to shape",
+          "body": "Every tile pairs a colour with a flower. The colour carries the emotion, and the flower’s petals and angles give that feeling a shape. No two tiles are the same, just as no two designers feel the same way.",
+          "big": true
+        },
+        {
+          "type": "film",
+          "src": "media/synesthesia/film/tiles.mp4",
+          "start": "media/synesthesia/film/tiles-start.webp",
+          "end": "media/synesthesia/film/tiles-end.webp",
+          "w": 2480,
+          "h": 440,
+          "cols": 7,
+          "phone": {
+            "src": "media/synesthesia/film/tiles-phone.mp4",
+            "start": "media/synesthesia/film/tiles-phone-start.webp",
+            "end": "media/synesthesia/film/tiles-phone-end.webp",
+            "w": 1080,
+            "h": 696,
+            "cols": 4
+          },
+          "labels": [
+            {
+              "text": "Calm",
+              "color": "#01C2B0"
+            },
+            {
+              "text": "Warmth",
+              "color": "#FDAF00"
+            },
+            {
+              "text": "Trust",
+              "color": "#1298FF"
+            },
+            {
+              "text": "Passion",
+              "color": "#FE4F00"
+            },
+            {
+              "text": "Growth",
+              "color": "#5BAD00"
+            },
+            {
+              "text": "Care",
+              "color": "#F496FF"
+            },
+            {
+              "text": "Wonder",
+              "color": "#895BFD"
+            }
+          ],
+          "alt": "Seven coloured tiles. A flower grows in each one.",
+          "caption": "Seven tiles. Each has a flower, an emotion and an event."
         },
         {
           "type": "text",
@@ -3030,6 +3077,13 @@
         "bg": "#1C1C21",
         "fg": "#F1F1EE",
         "fit": "fill"
+      },
+      "film": {
+        "src": "media/synesthesia/film/intro.mp4",
+        "start": "media/synesthesia/film/intro-start.webp",
+        "end": "media/synesthesia/film/intro-end.webp",
+        "again": "Spin again",
+        "alt": "The letters of Synesthesia spin like a slot machine, stop one by one, then turn into the coloured logo"
       }
     },
     {

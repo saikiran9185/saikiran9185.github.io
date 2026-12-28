@@ -826,3 +826,21 @@ body.editing [data-edit] { outline: 1.5px dashed var(--accent); outline-offset: 
 .b-play.wait .pl-go { opacity: .7; pointer-events: none; } .b-play.ready .pl-go { display: none; }
 .b-play figcaption a { color: var(--c-fg); text-underline-offset: 3px; white-space: nowrap; }
 @media (max-width: 760px) { .b-play .pl { aspect-ratio: var(--arp); max-height: none; } }
+
+/* A short film with sound: at the top of a project (`.film`) or as a block (`.b-film`). */
+.ch-media.film { width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 82svh; background: #161615; }
+.ch.covered .ch-media.film { display: block; height: auto; }
+.fm video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.fm-ctl { display: flex; gap: 8px; }
+.fm-ctl button { min-height: 44px; padding: 0 16px; border: 1px solid color-mix(in srgb, var(--c-fg) 34%, transparent); border-radius: var(--radius); background: rgb(13 13 15 / .6); color: var(--c-fg); font: 500 16px/1 var(--f-body); white-space: nowrap; cursor: pointer; transition: opacity .3s, border-color .2s; }
+.fm-ctl button:hover { border-color: var(--c-fg); } .fm-ctl .off { opacity: 0; pointer-events: none; }
+.film .fm-ctl { position: absolute; right: 16px; bottom: 16px; }
+.b-film .fm-in { position: relative; aspect-ratio: var(--ar); }
+.b-film ul { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); pointer-events: none; }
+.b-film li { display: flex; align-items: flex-end; justify-content: center; font-family: var(--c-display); font-size: clamp(18px, 2vw, 34px); line-height: 1.2; }
+.b-film figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .film .fm-ctl { position: static; } .ch-media.film { aspect-ratio: auto; max-height: none; overflow: visible; background: none; } .film video { aspect-ratio: 16 / 9; border-radius: var(--radius); } .film .fm-ctl { margin-top: 10px; }
+  .ch.covered .ch-media.film { height: auto; }
+  .b-film .fm-in { aspect-ratio: var(--arp, var(--ar)); } .b-film ul { grid-template-columns: repeat(var(--np), minmax(0, 1fr)); grid-auto-rows: 1fr; }
+}

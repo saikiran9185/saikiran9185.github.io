@@ -131,7 +131,7 @@
   const liveText = new Set();
   const textIO = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? liveText.add(e.target) : liveText.delete(e.target))));
   function watchMedia(root) {
-    $$('video', root).forEach((v) => { if (!v.controls) videoIO.observe(v); });
+    $$('video', root).forEach((v) => { if (!v.controls && !('film' in v.dataset)) videoIO.observe(v); });
     $$('.tt', root).forEach((t) => textIO.observe(t));
     $$('img', root).forEach((i) => { if (i.complete && i.naturalWidth) i.classList.add('ok'); });
   }
@@ -371,6 +371,10 @@
     </div></section>`;
   }
 
+  // A short film with its own sound. It plays once when it is reached and stays on its last picture. `hydrate` runs it.
+  const film = (x) => `<video data-film data-src="${esc(x.src)}" data-start="${esc(x.start)}" data-end="${esc(x.end)}"${x.phone ? ` data-phone="${esc(JSON.stringify(x.phone))}"` : ''} poster="${esc(x.phone && matchMedia('(max-width: 760px)').matches ? x.phone.start : x.start)}" playsinline preload="auto" aria-label="${esc(x.alt)}"></video>`;
+  const filmKeys = (x) => `<span class="fm-ctl"><button type="button" data-fm="again" data-word="${esc(x.again || 'Play again')}">Play</button><button type="button" data-fm="sound">Turn on sound</button></span>`;
+
   function block(b) {
     const cap = b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : '';
     switch (b.type) {
@@ -395,6 +399,8 @@
         return `<section class="blk b-versus"><table><thead><tr><th></th><th scope="col">${esc(b.la)}</th><th scope="col">${esc(b.lb)}</th></tr></thead><tbody>${b.items.map((i) => `<tr><th scope="row">${esc(i.label)}</th><td>${esc(i.a)}</td><td>${esc(i.b)}</td></tr>`).join('')}</tbody></table></section>`;
       case 'video':
         return `<figure class="blk b-video"><div class="frame" style="aspect-ratio:${b.w}/${b.h}"><video src="${esc(b.src)}" poster="${esc(b.poster || '')}" muted loop playsinline preload="metadata" data-auto></video></div>${cap}</figure>`;
+      case 'film':        // a short film with sound; `labels` are words under it, one for each column (`cols`, and `phone.cols`)
+        return `<figure class="blk b-film fm">${head(b)}<div class="fm-in" style="--ar:${b.w}/${b.h};${b.phone ? `--arp:${b.phone.w}/${b.phone.h};` : ''}--n:${b.cols || 1};--np:${b.phone?.cols || b.cols || 1}">${film(b)}${b.labels ? `<ul>${b.labels.map((l) => `<li style="color:${esc(l.color)}">${esc(l.text)}</li>`).join('')}</ul>` : ''}</div><figcaption><span>${esc(b.caption || '')}</span>${filmKeys(b)}</figcaption></figure>`;
       case 'heat': {      // one square per person, like a GitHub graph
         const avg = (r) => (r.n.reduce((a, v) => a + v, 0) / r.n.length).toFixed(2);
         return `<figure class="blk b-heat">${head(b)}<table><thead><tr><th></th><th colspan="${b.rows[0].n.length}"><span>${esc(b.from)}</span><span>${esc(b.to)}</span></th><th scope="col">Average</th></tr></thead>`
@@ -519,7 +525,8 @@
     const list = `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
     caseBody.innerHTML = `
       ${p.show ? packs(p) + (p.look === 'product' ? '' : `<div class="pk-facts">${list}</div>`) : `<header class="ch ${p.cover ? 'covered' : arn < 1.5 ? 'split' : 'stack wide'}">
-        ${p.cover
+        ${p.film ? `<div class="ch-media fm film">${film(p.film)}${filmKeys(p.film)}</div>`
+    : p.cover
     ? `<div class="ch-media ${coverClass(p)}" style="${coverStyle(p)}"><span class="cv-art">${coverArt(p)}</span></div>`
     : `<div class="ch-media" style="--arn:${arn};aspect-ratio:${t.w}/${t.h};${t.bg ? `background:${esc(t.bg)}` : ''}">${media(t, true)}</div>`}
         <div class="ch-meta">
@@ -806,6 +813,11 @@
     setTimeout(() => requestAnimationFrame(tick), 300);
   }
 
+  const sound = {   // one choice for every film, remembered
+    on: (() => { try { return localStorage.getItem('film-sound') !== 'off'; } catch { return true; } })(),
+    set(on) { this.on = on; try { localStorage.setItem('film-sound', on ? 'on' : 'off'); } catch { /* storage blocked */ } },
+  };
+
   function hydrate(root) {
     $$('.cmp', root).forEach((cmp) => {
       const at = (e) => { const r = cmp.getBoundingClientRect(); setCmp(cmp, ((e.clientX - r.left) / r.width) * 100); };
@@ -844,6 +856,53 @@
     $$('img[loading="lazy"]', root).forEach((i) => early.observe(i));
     $$('.b-anatomy', root).forEach((an) => {
       import('./anatomy.js?v=1227p').then((m) => m.start(an, JSON.parse(an.dataset.cfg), reduced)).catch((err) => console.error(err));
+    });
+
+    // Films: the sound is on unless the visitor turned it off. If the browser refuses sound, the film plays quietly and the button offers it.
+    // A click that opens the page counts for the sound too: browsers let a film speak if it is loaded inside that click.
+    const films = $$('video[data-film]', root), fresh = new Set(films), clicked = navigator.userActivation?.isActive;
+    const wake = () => fresh.forEach((o) => o.load());
+    films.forEach((v) => {
+      const box = v.closest('.fm'), again = $('[data-fm="again"]', box), snd = $('[data-fm="sound"]', box);
+      const ph = matchMedia('(max-width: 760px)').matches && v.dataset.phone ? JSON.parse(v.dataset.phone) : null;
+      const end = ph?.end || v.dataset.end;
+      let begun = false, sent = false;
+      v.muted = !sound.on;
+      v.src = ph?.src || v.dataset.src;
+      const show = () => {
+        again.textContent = begun ? again.dataset.word : 'Play';
+        again.classList.toggle('off', !v.paused && !v.ended);
+        snd.textContent = v.muted ? 'Turn on sound' : 'Mute';
+      };
+      const run = async () => {
+        films.forEach((o) => { if (o !== v) o.pause(); });
+        begun = true; fresh.delete(v); v.muted = !sound.on; v.currentTime = 0;
+        try { await v.play(); } catch (e) {
+          if (e.name !== 'NotAllowedError') return;
+          v.muted = true;
+          await v.play().catch(() => { begun = false; v.poster = end; v.load(); });
+        }
+        show();
+      };
+      ['play', 'pause', 'ended', 'volumechange'].forEach((n) => v.addEventListener(n, show));
+      const press = () => { fresh.delete(v); wake(); run(); };
+      again.addEventListener('click', press);
+      v.addEventListener('click', press);
+      snd.addEventListener('click', () => { sound.set(v.muted); if (sound.on) press(); else { v.muted = true; show(); } });
+      if (clicked) v.load();
+      if (reduced) v.poster = end;
+      show();
+      if (clicked && !reduced && box.classList.contains('film')) { sent = true; run(); }
+      const io = new IntersectionObserver((es) => {
+        if (!v.isConnected) return io.disconnect();
+        if (!es[es.length - 1].isIntersecting) return v.pause();
+        if (reduced || v.ended) return;
+        if (begun) { if (v.paused) v.play().catch(() => {}); return; }
+        if (sent) return;
+        sent = true;
+        state.landed.then(() => setTimeout(() => { if (v.isConnected) run(); }, box.classList.contains('film') ? 550 : 0));   // after the picture has landed
+      }, { root: caseScroll, threshold: .55 });
+      io.observe(v);
     });
 
     $$('.b-play', root).forEach((fig) => {
