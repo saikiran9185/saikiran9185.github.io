@@ -2872,13 +2872,16 @@
           "caption": "ID cards, mockup"
         }
       ],
+      "overview": {
+        "title": "Project overview",
+        "sub": "The design fest of USDI, GGSIPU East Delhi Campus. 21 and 22 October 2026.",
+        "body": [
+          "Synesthesia is when one sense awakens another: a sound appears as colour, a colour is felt as emotion. For Synesthesia 3.0 our theme was **“Feel the Unseen”**: the curiosity, struggle and joy that designers feel but rarely show.",
+          "As Visual Head I led a team of four, with Vansh Saha and two teammates. We built the identity and everything it touched: posters, social media, wayfinding, ID cards, certificates, merch and motion.",
+          "The system stands on seven colour tiles, each with its own flower. Each tile belongs to one of the seven events, and the same colours mark the ID cards, so you can tell which event is which, and who is who, at a glance."
+        ]
+      },
       "blocks": [
-        {
-          "type": "text",
-          "title": "Feel the Unseen",
-          "body": "Synesthesia is the design fest of the University School of Design and Innovation, held on 21 and 22 October 2026. As Visual Head I led the identity and the printed and digital pieces, in a team of four with Vansh Saha and two teammates.",
-          "big": true
-        },
         {
           "type": "text",
           "title": "Sense to shape",
@@ -2898,7 +2901,7 @@
             "start": "media/synesthesia/film/tiles-phone-start.webp",
             "end": "media/synesthesia/film/tiles-phone-end.webp",
             "w": 1080,
-            "h": 696,
+            "h": 1080,
             "cols": 4
           },
           "labels": [
@@ -2941,82 +2944,222 @@
           "big": true
         },
         {
-          "type": "image",
-          "src": "media/synesthesia/posters.jpg",
-          "w": 1800,
-          "h": 1607,
-          "caption": "Seven event posters and the full line-up."
+          "type": "posters",
+          "items": [
+            {
+              "name": "Glass Workshop",
+              "src": "media/synesthesia/posters/glass",
+              "kind": "Workshop. The flower stands for calm.",
+              "flower": "media/synesthesia/flowers/calm.webp",
+              "color": "#01C2B0",
+              "at": [
+                0.7,
+                0.42
+              ]
+            },
+            {
+              "name": "Designathon",
+              "src": "media/synesthesia/posters/designathon",
+              "kind": "Competition. The flower stands for warmth.",
+              "flower": "media/synesthesia/flowers/warmth.webp",
+              "color": "#FDAF00",
+              "at": [
+                0.7,
+                0.53
+              ]
+            },
+            {
+              "name": "Kirigami",
+              "src": "media/synesthesia/posters/kirigami",
+              "kind": "Workshop. The flower stands for trust.",
+              "flower": "media/synesthesia/flowers/trust.webp",
+              "color": "#1298FF",
+              "at": [
+                0.8,
+                0.42
+              ]
+            },
+            {
+              "name": "Wall Carpet Art",
+              "src": "media/synesthesia/posters/wallcarpet",
+              "kind": "Workshop. The flower stands for passion.",
+              "flower": "media/synesthesia/flowers/passion.webp",
+              "color": "#FE4F00",
+              "at": [
+                0.85,
+                0.55
+              ]
+            },
+            {
+              "name": "Scrap to Sculpture",
+              "src": "media/synesthesia/posters/scrap",
+              "kind": "Workshop. The flower stands for growth.",
+              "flower": "media/synesthesia/flowers/growth.webp",
+              "color": "#5BAD00",
+              "at": [
+                0.76,
+                0.42
+              ]
+            },
+            {
+              "name": "Gear Carnage",
+              "src": "media/synesthesia/posters/gear",
+              "kind": "Competition. The flower stands for care.",
+              "flower": "media/synesthesia/flowers/care.webp",
+              "color": "#F496FF",
+              "at": [
+                0.85,
+                0.42
+              ]
+            },
+            {
+              "name": "Concept to Reality",
+              "src": "media/synesthesia/posters/concept",
+              "kind": "Workshop. The flower stands for wonder.",
+              "flower": "media/synesthesia/flowers/wonder.webp",
+              "color": "#895BFD",
+              "at": [
+                0.8,
+                0.52
+              ]
+            }
+          ],
+          "hint": "Move over the poster to look closer."
         },
         {
           "type": "stats",
           "items": [
             {
               "n": 7,
-              "label": "events"
+              "label": "events",
+              "pic": "media/synesthesia/icons-events.webp",
+              "alt": "Seven flowers, one for each event",
+              "text": "Five workshops and two competitions, each with its own flower."
             },
             {
               "n": 118,
-              "label": "deliverables tracked"
+              "label": "deliverables tracked",
+              "pic": "media/synesthesia/icons-pieces.svg",
+              "alt": "",
+              "text": "Posters, banners, ID cards, certificates, T-shirts, stickers, posts and films."
             },
             {
               "n": 2,
-              "label": "days"
+              "label": "days",
+              "pic": "media/synesthesia/icons-days.svg",
+              "alt": "Two calendar pages, 21 and 22",
+              "text": "21 and 22 October 2026, on the East Delhi Campus."
             }
           ]
         },
         {
           "type": "text",
-          "title": "From the screen to the road",
-          "body": "The ID card colour tells you who someone is. Outside, the Designo Imprints team painted the wordmark and a long strip of colour on the path to our entrance.",
+          "title": "Anatomy of the wordmark",
+          "body": "Every letter has a different voice: pixel, slab, condensed or hand-drawn. Together they spell one name.",
           "big": true
         },
         {
-          "type": "grid",
-          "items": [
+          "type": "wordmark",
+          "src": "media/synesthesia/wordmark.svg",
+          "alt": "The Synesthesia 3.0 wordmark with the line Feel the Unseen",
+          "hint": "Move over a letter to see how it is drawn.",
+          "parts": [
             {
-              "src": "media/synesthesia/id-cards.jpg",
-              "span": 4,
-              "caption": "ID cards"
+              "name": "White letters",
+              "src": "media/synesthesia/wordmark-white.svg",
+              "text": "The same word in white, a little to the right. It lifts the colour off the black."
             },
             {
-              "src": "media/synesthesia/road.jpg",
-              "span": 2,
-              "caption": "Painted path"
+              "name": "Colour letters",
+              "src": "media/synesthesia/wordmark-colour.svg",
+              "text": "The letters you read, in the colours of the tiles."
             },
             {
-              "src": "media/synesthesia/city-light.jpg",
-              "span": 2,
-              "caption": "Poster stand"
-            },
-            {
-              "src": "media/synesthesia/t-shirt.jpg",
-              "span": 2,
-              "caption": "T-shirt"
-            },
-            {
-              "src": "media/synesthesia/photo-frame.jpg",
-              "span": 2,
-              "caption": "Photo frame"
-            },
-            {
-              "src": "media/synesthesia/roll-up.jpg",
-              "span": 3,
-              "caption": "Roll-ups"
-            },
-            {
-              "src": "media/synesthesia/award.jpg",
-              "span": 3,
-              "caption": "Award"
+              "name": "Flowers",
+              "src": "media/synesthesia/wordmark-flowers.svg",
+              "text": "Sixteen small flower tiles sit on the edges of the letters."
             }
-          ],
-          "caption": "The painted path is a photo. The rest are mockups and 3D renders."
+          ]
         },
         {
-          "type": "image",
-          "src": "media/synesthesia/wordmark-3.jpg",
-          "w": 1800,
-          "h": 1013,
-          "caption": "Wordmark."
+          "type": "text",
+          "title": "Where it was used",
+          "body": "On posters, banners, T-shirts and awards, and on the ground. The Designo Imprints team painted the wordmark and a long strip of colour on the path to our entrance.",
+          "big": true
+        },
+        {
+          "type": "rows",
+          "rows": [
+            {
+              "h": 7,
+              "items": [
+                {
+                  "src": "media/synesthesia/city-light.jpg",
+                  "w": 1600,
+                  "h": 1200,
+                  "caption": "Poster stand, mockup"
+                },
+                {
+                  "src": "media/synesthesia/road.jpg",
+                  "w": 913,
+                  "h": 1185,
+                  "caption": "Painted path, photo"
+                },
+                {
+                  "src": "media/synesthesia/photo-frame.jpg",
+                  "w": 1600,
+                  "h": 1161,
+                  "caption": "Photo frame, 3D render"
+                }
+              ]
+            },
+            {
+              "h": 6,
+              "items": [
+                {
+                  "src": "media/synesthesia/t-shirt.jpg",
+                  "w": 1600,
+                  "h": 1067,
+                  "caption": "T-shirt, mockup"
+                },
+                {
+                  "src": "media/synesthesia/roll-up.jpg",
+                  "w": 1600,
+                  "h": 1200,
+                  "caption": "Roll-up and banner, mockup"
+                },
+                {
+                  "src": "media/synesthesia/award.jpg",
+                  "w": 1600,
+                  "h": 1200,
+                  "caption": "Award, 3D render"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Who is who",
+          "body": "The ID card colour tells you who someone is. Pull a card, click another one to bring it forward, or type your name on it.",
+          "big": true
+        },
+        {
+          "type": "play",
+          "clear": true,
+          "src": "idcards/",
+          "name": "ID cards you can pull and turn",
+          "still": "media/synesthesia/idcards/desk.webp",
+          "w": 21,
+          "h": 12,
+          "phone": {
+            "src": "media/synesthesia/idcards/phone.webp",
+            "w": 366,
+            "h": 680
+          },
+          "alt": "Eight Synesthesia 3.0 ID cards hanging on their lanyards. The teal Core card is in front.",
+          "go": "Play with it",
+          "caption": "Drag the empty space or use the arrows to see the other cards."
         },
         {
           "type": "text",
@@ -3083,7 +3226,15 @@
         "start": "media/synesthesia/film/intro-start.webp",
         "end": "media/synesthesia/film/intro-end.webp",
         "again": "Spin again",
-        "alt": "The letters of Synesthesia spin like a slot machine, stop one by one, then turn into the coloured logo"
+        "alt": "The letters of Synesthesia spin like a slot machine, stop one by one, then turn into the coloured logo",
+        "grid": {
+          "w": 1920,
+          "x": 27.5,
+          "y": 70,
+          "cell": 86.38,
+          "lit": 4.85,
+          "glow": "media/synesthesia/film/glow.webp"
+        }
       }
     },
     {

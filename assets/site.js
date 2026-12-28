@@ -401,6 +401,14 @@
         return `<figure class="blk b-video"><div class="frame" style="aspect-ratio:${b.w}/${b.h}"><video src="${esc(b.src)}" poster="${esc(b.poster || '')}" muted loop playsinline preload="metadata" data-auto></video></div>${cap}</figure>`;
       case 'film':        // a short film with sound; `labels` are words under it, one for each column (`cols`, and `phone.cols`)
         return `<figure class="blk b-film fm">${head(b)}<div class="fm-in" style="--ar:${b.w}/${b.h};${b.phone ? `--arp:${b.phone.w}/${b.phone.h};` : ''}--n:${b.cols || 1};--np:${b.phone?.cols || b.cols || 1}">${film(b)}${b.labels ? `<ul>${b.labels.map((l) => `<li style="color:${esc(l.color)}">${esc(l.text)}</li>`).join('')}</ul>` : ''}</div><figcaption><span>${esc(b.caption || '')}</span>${filmKeys(b)}</figcaption></figure>`;
+      case 'wordmark':    // the wordmark, drawn from its own paths. The pointer turns it into outlines, like Outline mode in Illustrator, and shows the points of the letter under it.
+        return `<figure class="blk b-anat" data-src="${esc(b.src)}"><div class="wm" role="img" aria-label="${esc(b.alt)}"></div><div class="wm-row"><p class="wm-say">${esc(b.hint)}</p></div>`
+          + `<ul>${b.parts.map((i) => `<li><img src="${esc(i.src)}" alt="" width="1040" height="192" loading="lazy" decoding="async"><b>${esc(i.name)}</b><p>${esc(i.text)}</p></li>`).join('')}</ul></figure>`;
+      case 'rows':        // pictures in rows, every one whole: the widths follow their own shapes, and `h` is the height of the row in squares, with room for the names
+        return `<figure class="blk b-rows">${b.rows.map((r) => `<div class="rw" style="--h:${r.h}">${r.items.map((i) => `<figure style="--ar:${(i.w / i.h).toFixed(4)}"><img src="${esc(i.src)}" alt="${esc(i.alt || i.caption)}" width="${i.w}" height="${i.h}" loading="lazy" decoding="async"><figcaption>${esc(i.caption)}</figcaption></figure>`).join('')}</div>`).join('')}</figure>`;
+      case 'posters':     // all the posters side by side to pick from, then the chosen one next to a close-up that follows the pointer
+        return `<figure class="blk b-posters" data-items="${esc(JSON.stringify(b.items))}"><div class="ps-pick" role="group" aria-label="Choose a poster">${b.items.map((i, k) => `<button type="button" aria-pressed="false" data-k="${k}" style="--col:${esc(i.color)}"><img src="${esc(i.src)}-small.webp" width="400" height="566" alt="" loading="lazy" decoding="async"><span>${esc(i.name)}</span></button>`).join('')}</div>`
+          + `<div class="ps-main"><div class="ps-poster" tabindex="0" role="group" aria-label="Poster. Move over it, or use the arrow keys, to look closer."><img alt="" decoding="async"><i></i></div><div class="ps-loupe" aria-hidden="true"><img alt="" decoding="async"></div><div class="ps-info"><img class="ps-flower" alt="" width="1200" height="1200" decoding="async"><h4></h4><p class="ps-kind"></p><p class="ps-hint">${esc(b.hint)}</p></div></div></figure>`;
       case 'heat': {      // one square per person, like a GitHub graph
         const avg = (r) => (r.n.reduce((a, v) => a + v, 0) / r.n.length).toFixed(2);
         return `<figure class="blk b-heat">${head(b)}<table><thead><tr><th></th><th colspan="${b.rows[0].n.length}"><span>${esc(b.from)}</span><span>${esc(b.to)}</span></th><th scope="col">Average</th></tr></thead>`
@@ -441,8 +449,8 @@
         return `<figure class="blk b-full"><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" width="${b.w}" height="${b.h}" loading="lazy" decoding="async"></figure>`;
       case 'row':         // pictures side by side in one shape. `cols` on a computer, `phone` columns on a phone (0 = one row to swipe).
         return `<figure class="blk b-row${b.phone === 0 ? ' swipe' : ''}" style="--n:${b.cols || b.items.length};--p:${b.phone || 1};--ar:${esc(b.shape || '4 / 5')}">${b.items.map((i) => `<div><img src="${esc(i.src)}" alt="${esc(i.alt || '')}" style="${i.pos ? `object-position:${esc(i.pos)}` : ''}" loading="lazy" decoding="async">${i.text ? `<p${i.text[0] === '“' ? ' class="said"' : ''}>${i.lead ? `<b>${esc(i.lead)}.</b> ` : ''}${esc(i.text)}</p>` : ''}</div>`).join('')}</figure>`;
-      case 'play':        // a small page you can play with (`src`), inside the story. The still shows first; it starts by itself on a computer and with a tap on a phone.
-        return `<figure class="blk b-play" data-src="${esc(b.src)}" data-name="${esc(b.name)}">${head(b)}<div class="pl" style="--ar:${b.w}/${b.h};--arp:${b.phone.w}/${b.phone.h}"><picture><source media="(max-width: 760px)" srcset="${esc(b.phone.src)}"><img src="${esc(b.still)}" alt="${esc(b.alt)}" loading="lazy" decoding="async"></picture><button type="button" class="pl-go">${esc(b.go)}</button></div>`
+      case 'play':        // a small page you can play with (`src`), inside the story. The still shows first; it starts by itself on a computer and with a tap on a phone. `clear` lets the page behind show through.
+        return `<figure class="blk b-play${b.clear ? ' clear' : ''}" data-src="${esc(b.src)}" data-name="${esc(b.name)}">${head(b)}<div class="pl" style="--ar:${b.w}/${b.h};--arp:${b.phone.w}/${b.phone.h}"><picture><source media="(max-width: 760px)" srcset="${esc(b.phone.src)}"><img src="${esc(b.still)}" alt="${esc(b.alt)}" loading="lazy" decoding="async"></picture><button type="button" class="pl-go">${esc(b.go)}</button></div>`
           + `<figcaption>${esc(b.caption || '')} <a href="${esc(b.src)}">Open it full screen</a></figcaption></figure>`;
       case 'reach':       // the X-ray: a bottle makes one turn along a hand and leaves its length behind
         return `<figure class="blk b-reach" data-cfg="${esc(JSON.stringify({ hand: b.hand, items: b.items }))}"><div class="rc-w"><div class="pick" role="group" aria-label="Which bottle">${b.items.map((i, k) => `<button type="button" data-k="${k}" aria-pressed="${!k}">${esc(i.label)}</button>`).join('')}</div><b class="rc-n"><span>0</span> mm</b><p class="rc-t">${esc(b.items[0].text)}</p></div>
@@ -480,7 +488,7 @@
       case 'sheets':      // printed boards, each one opens the PDF
         return `<section class="blk b-sheets">${head(b)}<div>${b.items.map((i) => `<a href="${esc(b.pdf)}#page=${i.page}" target="_blank" rel="noopener"><img src="${esc(i.src)}" alt="${esc(i.alt)}" width="${i.w}" height="${i.h}" loading="lazy" decoding="async"><span>${esc(i.label)}</span></a>`).join('')}</div></section>`;
       case 'stats':
-        return `<section class="blk b-stats">${b.items.map((i) => `<div><div class="n" data-n="${Number(i.n)}">${fmt(i.n)}</div><div class="l">${esc(i.label)}</div></div>`).join('')}</section>`;
+        return `<section class="blk b-stats">${b.items.map((i) => `<div class="${i.pic ? 'has' : ''}"><div class="n" data-n="${Number(i.n)}">${fmt(i.n)}</div><div class="l">${esc(i.label)}</div>${i.pic ? `<img class="s-pic" src="${esc(i.pic)}" alt="${esc(i.alt || '')}" width="640" height="320" loading="lazy" decoding="async">` : ''}${i.text ? `<p class="tx">${esc(i.text)}</p>` : ''}</div>`).join('')}</section>`;
       case 'gallery':
         return `<figure class="blk b-gallery"><div class="strip">${b.items.map((i) => `<figure><div class="frame" style="--ar:${i.w}/${i.h};${i.bg ? `background:${esc(i.bg)}` : ''}"><img src="${esc(i.src)}" alt="${esc(i.caption || '')}" loading="lazy" decoding="async"></div>${i.caption ? `<figcaption>${esc(i.caption)}</figcaption>` : ''}</figure>`).join('')}</div>${cap}</figure>`;
       case 'compare':
@@ -529,10 +537,11 @@
     : p.cover
     ? `<div class="ch-media ${coverClass(p)}" style="${coverStyle(p)}"><span class="cv-art">${coverArt(p)}</span></div>`
     : `<div class="ch-media" style="--arn:${arn};aspect-ratio:${t.w}/${t.h};${t.bg ? `background:${esc(t.bg)}` : ''}">${media(t, true)}</div>`}
-        <div class="ch-meta">
-          <p class="eyebrow">${p.cats.map(esc).join(' · ')}</p>
+        <div class="ch-meta${p.overview ? ' over' : ''}">
+          ${p.overview ? `<h1 class="eyebrow" id="caseTitle">${whole(p.title)}</h1><h2>${esc(p.overview.title)}</h2><p class="sub">${esc(p.overview.sub)}</p>${p.overview.body.map((t) => `<p>${esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`).join('')}`
+    : `<p class="eyebrow">${p.cats.map(esc).join(' · ')}</p>
           <h1 id="caseTitle">${whole(p.title)}</h1>
-          <p class="one">${esc(p.one)}</p>
+          <p class="one">${esc(p.one)}</p>`}
           ${list}
           ${issueOf(p.id) ? `<a class="buy" href="magazine/?p=${encodeURIComponent(p.id)}">Open the magazine</a>` : ''}
           ${p.links?.length ? `<div class="links">${p.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} &#8599;</a>`).join('')}</div>` : ''}
@@ -543,11 +552,33 @@
         <button type="button" data-next="${esc(next.id)}" style="${photoStyle(next)}"><span class="next-x"><span class="t">${whole(next.title)}</span><span class="o">${esc(next.one)}</span></span>${photo(next)}</button></div>
         ${reduced ? '' : '<div class="next-run"></div>'}
       </footer>`;
+    const gr = p.film?.grid;      // the lines of the film run on through the whole page
+    caseEl.classList.toggle('on-grid', !!gr);
+    caseBody.classList.remove('lit');
+    if (gr) { for (const [k, v] of Object.entries({ '--vw': gr.w / gr.cell, '--vx': gr.x / gr.cell, '--vy': gr.y / gr.cell })) caseBody.style.setProperty(k, v.toFixed(4)); caseBody.style.setProperty('--glow', `url("${new URL(gr.glow, location.href)}")`); }
     $('#caseBarTitle').textContent = p.title;
     pinNext();
     hydrate(caseBody);
     watchMedia(caseBody);
     $$('video[data-auto]', caseBody).forEach((v) => videoIO.observe(v));
+    snapping?.disconnect();
+    if (gr) { snapping = new ResizeObserver(() => snap()); [caseScroll, ...$$('.ch-meta, .blocks > .blk', caseBody)].forEach((el) => snapping.observe(el)); snap(); }
+  }
+
+  // On a page with a grid every part starts on a line. Phones have four wide columns, and only the pictures snap there.
+  let snapping = null;
+  function snap() {
+    const top = $('.ch-media.film', caseBody);
+    if (!top || !caseBody.clientWidth) return;
+    const narrow = matchMedia('(max-width: 760px)').matches, cell = caseBody.clientWidth / (narrow ? 4 : 21), y0 = top.offsetTop;
+    const list = [$('.ch-meta', caseBody), ...$$('.blocks > .blk', caseBody)];
+    $$('.b-image .frame', caseBody).forEach((f) => { const r = 1 / parseFloat(f.style.getPropertyValue('--arn')) * (narrow ? 4 : 21), n = Math.round(r); f.style.aspectRatio = Math.abs(n - r) / r < .025 ? `${narrow ? 4 : 21} / ${n}` : 'var(--ar)'; });
+    list.forEach((el) => { el.style.marginTop = ''; });
+    list.forEach((el) => {
+      if (narrow && el.matches('.b-text, .b-stats, .ch-meta')) return;
+      const off = (el.offsetTop - y0) % cell;
+      if (off > 1 && cell - off > 1) el.style.marginTop = `${(parseFloat(getComputedStyle(el).marginTop) || 0) + cell - off}px`;
+    });
   }
 
   function styleCase(p) {
@@ -858,6 +889,71 @@
       import('./anatomy.js?v=1227p').then((m) => m.start(an, JSON.parse(an.dataset.cfg), reduced)).catch((err) => console.error(err));
     });
 
+    $$('.b-anat', root).forEach(async (fig) => {
+      const wm = $('.wm', fig), say = $('.wm-say', fig), hint = say.textContent, svg = await fetch(fig.dataset.src).then((r) => r.text());
+      wm.innerHTML = svg.replace('<svg', '<svg class="wm-a"') + svg.replace('<svg', '<svg class="wm-b"');      // colour, and the same wordmark as outlines. A round light around the pointer swaps one for the other
+      const hits = $$('.wm-a .H rect', wm).map((r) => ({ ...r.dataset, x: Number(r.getAttribute('x')) - 37, w: Number(r.getAttribute('width')) }));
+      let now = null, own = true;
+      const at = (cx, cy) => {
+        const b = wm.getBoundingClientRect(), u = (cx - b.left) / b.width * 966, low = cy - b.top > b.height * .78, h = low ? null : hits.find((t) => u >= t.x && u < t.x + t.w);
+        wm.style.setProperty('--x', `${cx - b.left}px`); wm.style.setProperty('--y', `${cy - b.top}px`);
+        if ((h?.i ?? null) === now) return;
+        now = h?.i ?? null;
+        $$('.on', wm).forEach((el) => el.classList.remove('on'));
+        if (h) $$(`.wm-b [data-i="${h.i}"]`, wm).forEach((el) => el.classList.add('on'));
+        say.innerHTML = h ? `<b>${esc(h.l === '.' ? 'Dot' : h.l)}</b> ${esc(h.k)}<span>${h.n} anchor points</span>` : esc(hint);
+      };
+      const off = () => { wm.classList.remove('lit'); if (now !== null) { now = null; say.textContent = hint; $$('.on', wm).forEach((el) => el.classList.remove('on')); } };
+      for (const t of ['pointerdown', 'pointermove']) wm.addEventListener(t, (ev) => { own = false; at(ev.clientX, ev.clientY); wm.classList.add('lit'); });
+      for (const t of ['pointerleave', 'pointercancel']) wm.addEventListener(t, off);
+      if (reduced) return;
+      const once = new IntersectionObserver((es) => {      // the light crosses the wordmark once by itself, so you know it is there
+        if (!es.some((x) => x.isIntersecting)) return;
+        once.disconnect(); let t0 = 0;
+        const go = (t) => {
+          t0 ||= t; const k = (t - t0) / 3600;
+          if (!own || !wm.isConnected) return;
+          if (k >= 1) { off(); return; }
+          const b = wm.getBoundingClientRect(), q = k * k * (3 - 2 * k);
+          at(b.left + b.width * q, b.top + b.height * .4); wm.classList.add('lit'); requestAnimationFrame(go);
+        };
+        requestAnimationFrame(go);
+      }, { root: caseScroll, threshold: .9 });
+      once.observe(wm);
+    });
+    $$('.b-posters', root).forEach((fig) => {
+      const items = JSON.parse(fig.dataset.items), poster = $('.ps-poster', fig), pic = $('img', poster), mark = $('i', poster), loupe = $('.ps-loupe', fig), big = $('img', loupe), picks = $$('[data-k]', fig);
+      const Z = 2.5;      // the close-up is two and a half times the poster
+      let now = 0, x = .5, y = .5;
+      const look = (nx, ny) => {
+        x = nx; y = ny;
+        const w = poster.clientWidth, h = poster.clientHeight, mw = loupe.clientWidth / Z / w / 2, mh = loupe.clientHeight / Z / h / 2;
+        if (!w || !loupe.clientWidth) return;
+        x = Math.min(1 - mw, Math.max(mw, nx)); y = Math.min(1 - mh, Math.max(mh, ny));
+        mark.style.cssText = `width:${mw * 2 * w}px;height:${mh * 2 * h}px;transform:translate(${(x - mw) * w}px, ${(y - mh) * h}px)`;
+        big.style.cssText = `width:${w * Z}px;height:${h * Z}px;transform:translate(${-(x - mw) * w * Z}px, ${-(y - mh) * h * Z}px)`;
+      };
+      const rest = () => look(...items[now].at);
+      const sharp = () => { const k = now, i = new Image(); i.onload = () => { if (k === now) big.src = i.src; }; i.src = `${items[k].src}-full.webp`; };
+      const pick = (k, load = true) => {
+        now = k; const it = items[k];
+        pic.src = big.src = `${it.src}.webp`; pic.alt = `${it.name} poster`;
+        $('h4', fig).textContent = it.name; $('.ps-kind', fig).textContent = it.kind; $('.ps-flower', fig).src = it.flower;
+        picks.forEach((b, j) => b.setAttribute('aria-pressed', j === k));
+        rest(); if (load) sharp();
+      };
+      picks.forEach((b) => b.addEventListener('click', () => pick(Number(b.dataset.k))));
+      const at = (e) => { const r = poster.getBoundingClientRect(); look((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); };
+      poster.addEventListener('pointermove', (e) => { fig.classList.add('looking'); at(e); });
+      poster.addEventListener('pointerdown', at);
+      poster.addEventListener('pointerleave', (e) => { fig.classList.remove('looking'); if (e.pointerType === 'mouse') rest(); });
+      poster.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-.08, 0], ArrowRight: [.08, 0], ArrowUp: [0, -.06], ArrowDown: [0, .06] }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); look(x + d[0], y + d[1]); });
+      pick(0, false);
+      new ResizeObserver(() => look(x, y)).observe(poster);
+      const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); sharp(); } }, { root: caseScroll, rootMargin: '400px' });
+      near.observe(fig);
+    });
+
     // Films: the sound is on unless the visitor turned it off. If the browser refuses sound, the film plays quietly and the button offers it.
     // A click that opens the page counts for the sound too: browsers let a film speak if it is loaded inside that click.
     const films = $$('video[data-film]', root), fresh = new Set(films), clicked = navigator.userActivation?.isActive;
@@ -880,7 +976,7 @@
         try { await v.play(); } catch (e) {
           if (e.name !== 'NotAllowedError') return;
           v.muted = true;
-          await v.play().catch(() => { begun = false; v.poster = end; v.load(); });
+          await v.play().catch(() => { begun = false; v.poster = end; v.load(); if (box.classList.contains('film')) caseBody.classList.add('lit'); });
         }
         show();
       };
@@ -891,6 +987,12 @@
       snd.addEventListener('click', () => { sound.set(v.muted); if (sound.on) press(); else { v.muted = true; show(); } });
       if (clicked) v.load();
       if (reduced) v.poster = end;
+      if (box.classList.contains('film')) {
+        const lit = byId[state.current?.p.id]?.film?.grid?.lit || 0;
+        const light = () => { caseBody.classList.toggle('lit', v.ended || v.currentTime >= lit || (!begun && v.poster.endsWith(end))); if (!v.paused && !v.ended && v.isConnected) requestAnimationFrame(light); };
+        ['play', 'playing', 'pause', 'ended', 'seeked', 'timeupdate'].forEach((n) => v.addEventListener(n, light));
+        light();
+      }
       show();
       if (clicked && !reduced && box.classList.contains('film')) { sent = true; run(); }
       const io = new IntersectionObserver((es) => {

@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Who is who · Synesthesia 3.0</title><meta name="description" content="The eight ID cards of Synesthesia 3.0 on their lanyards. Pull them, turn them and type your name on them.">
+<style>@font-face{font-family:J;src:url(data:font/ttf;base64,__FONT__)}
+*{box-sizing:border-box}html{color-scheme:light}html,body{margin:0;height:100%;overflow:hidden;color:#f3efe6;font-family:J,sans-serif}
+html:not(.embed) body{background:repeating-linear-gradient(0deg,#ffffec1c 0 1px,transparent 1px calc(100vw/21)),repeating-linear-gradient(90deg,#ffffec1c 0 1px,transparent 1px calc(100vw/21)),#0d0d0e}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:pan-y;opacity:0;transition:opacity .4s;outline-offset:-3px}.on canvas{opacity:1}
+header{position:fixed;left:28px;top:20px;pointer-events:none}h1{margin:0;font-size:44px;line-height:1;font-weight:400}#hint{margin:6px 0 0;font-size:21px;color:#cfc9bd;transition:opacity .6s}#hint.used{opacity:0}
+.bar{position:fixed;bottom:16px;display:flex;gap:8px;align-items:center}#cols{left:18px;gap:2px}#acts{right:18px}#who{display:flex;margin:0}
+button,input{font:20px J,sans-serif;color:#f3efe6;background:#141414;border:2px solid #56545b;border-radius:0;height:44px;padding:0 16px;margin:0}button{cursor:pointer}button:hover,input:hover{border-color:#f3efe6}button:active{transform:translateY(1px)}input{width:210px}input::placeholder{color:#a9a59c;opacity:1}
+button:focus-visible,input:focus-visible{outline:3px solid #ffb000;outline-offset:2px}
+.sw{width:40px;padding:0;background:linear-gradient(var(--c),var(--c)) center/26px 26px no-repeat;border-color:transparent;box-shadow:none;position:relative}.sw:after{content:"";position:absolute;inset:5px;border:1px solid #ffffff3d}.sw[aria-pressed=true]{border-color:#f3efe6}
+.ar{width:44px;padding:0;display:grid;place-items:center}.ar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4}
+#live,.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#home{position:fixed;right:28px;top:26px;font-size:21px;color:#cfc9bd;text-underline-offset:4px}#home:hover{color:#fff}
+.embed h1,.embed #home{display:none}.embed header{left:20px;top:14px}.bar,header{opacity:0;transition:opacity .5s}.on .bar,.on header{opacity:1}
+@media(max-width:820px){header{left:16px;top:12px}h1{font-size:30px}#hint{font-size:17px}#home{right:16px;top:16px;font-size:17px}.embed header{left:0;right:0;top:10px;text-align:center}.embed #hint{margin:0}#cols{left:50%;translate:-50% 0;bottom:62px;gap:0}#acts{left:12px;right:12px;bottom:12px}#who{flex:1}input{width:100%;min-width:0;padding:0 12px}button,input{font-size:18px}.ar{display:none}}
+</style><script>document.documentElement.className=/[?&]embed/.test(location.search)?'embed':''</script></head><body><canvas id="c" role="img" aria-label="Eight ID cards hanging on lanyards, one colour for each role"></canvas>
+<a id="home" href="../#synesthesia">Synesthesia 3.0</a><header><h1>Who is who</h1><p id="hint">Pull a card. Click it to turn it.</p></header>
+<div class="bar" id="cols" role="group" aria-label="Choose a card"></div>
+<div class="bar" id="acts"><button class="ar" id="prev" aria-label="Previous card"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button><button class="ar" id="next" aria-label="Next card"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></button><button id="spin">Turn</button><form id="who"><label class="vh" for="name">Your name on the card</label><input id="name" maxlength="28" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Type your name"></form></div><div id="live" aria-live="polite"></div>
+<script type="module">__JS__</script></body></html>
