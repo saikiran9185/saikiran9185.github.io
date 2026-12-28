@@ -2944,87 +2944,22 @@
           "big": true
         },
         {
-          "type": "posters",
-          "items": [
-            {
-              "name": "Glass Workshop",
-              "src": "media/synesthesia/posters/glass",
-              "kind": "Workshop. The flower stands for calm.",
-              "flower": "media/synesthesia/flowers/calm.webp",
-              "color": "#01C2B0",
-              "at": [
-                0.7,
-                0.42
-              ]
-            },
-            {
-              "name": "Designathon",
-              "src": "media/synesthesia/posters/designathon",
-              "kind": "Competition. The flower stands for warmth.",
-              "flower": "media/synesthesia/flowers/warmth.webp",
-              "color": "#FDAF00",
-              "at": [
-                0.7,
-                0.53
-              ]
-            },
-            {
-              "name": "Kirigami",
-              "src": "media/synesthesia/posters/kirigami",
-              "kind": "Workshop. The flower stands for trust.",
-              "flower": "media/synesthesia/flowers/trust.webp",
-              "color": "#1298FF",
-              "at": [
-                0.8,
-                0.42
-              ]
-            },
-            {
-              "name": "Wall Carpet Art",
-              "src": "media/synesthesia/posters/wallcarpet",
-              "kind": "Workshop. The flower stands for passion.",
-              "flower": "media/synesthesia/flowers/passion.webp",
-              "color": "#FE4F00",
-              "at": [
-                0.85,
-                0.55
-              ]
-            },
-            {
-              "name": "Scrap to Sculpture",
-              "src": "media/synesthesia/posters/scrap",
-              "kind": "Workshop. The flower stands for growth.",
-              "flower": "media/synesthesia/flowers/growth.webp",
-              "color": "#5BAD00",
-              "at": [
-                0.76,
-                0.42
-              ]
-            },
-            {
-              "name": "Gear Carnage",
-              "src": "media/synesthesia/posters/gear",
-              "kind": "Competition. The flower stands for care.",
-              "flower": "media/synesthesia/flowers/care.webp",
-              "color": "#F496FF",
-              "at": [
-                0.85,
-                0.42
-              ]
-            },
-            {
-              "name": "Concept to Reality",
-              "src": "media/synesthesia/posters/concept",
-              "kind": "Workshop. The flower stands for wonder.",
-              "flower": "media/synesthesia/flowers/wonder.webp",
-              "color": "#895BFD",
-              "at": [
-                0.8,
-                0.52
-              ]
-            }
-          ],
-          "hint": "Move over the poster to look closer."
+          "type": "play",
+          "clear": true,
+          "wide": true,
+          "src": "posters/",
+          "name": "Posters made of cloth that you can pull and open",
+          "still": "media/synesthesia/posters/cloth-desk.webp",
+          "w": 2100,
+          "h": 756,
+          "phone": {
+            "src": "media/synesthesia/posters/cloth-phone.webp",
+            "w": 366,
+            "h": 680
+          },
+          "alt": "The seven Synesthesia 3.0 event posters as pieces of cloth in a row, with shiny foil on the wordmark, the titles and the flower strips",
+          "go": "Play with it",
+          "caption": "Drag the empty space to move the row. The colours open a poster."
         },
         {
           "type": "stats",
@@ -3141,25 +3076,26 @@
         {
           "type": "text",
           "title": "Who is who",
-          "body": "The ID card colour tells you who someone is. Pull a card, click another one to bring it forward, or type your name on it.",
+          "body": "The ID card colour tells you who someone is. Pull a card, click it to bring it closer, or type your name on it.",
           "big": true
         },
         {
           "type": "play",
           "clear": true,
+          "wide": true,
           "src": "idcards/",
           "name": "ID cards you can pull and turn",
           "still": "media/synesthesia/idcards/desk.webp",
-          "w": 21,
-          "h": 12,
+          "w": 2100,
+          "h": 756,
           "phone": {
             "src": "media/synesthesia/idcards/phone.webp",
             "w": 366,
             "h": 680
           },
-          "alt": "Eight Synesthesia 3.0 ID cards hanging on their lanyards. The teal Core card is in front.",
+          "alt": "Synesthesia 3.0 ID cards floating with their whole lanyards. A sharp row in front and a soft row behind.",
           "go": "Play with it",
-          "caption": "Drag the empty space or use the arrows to see the other cards."
+          "caption": "One row goes to the right, one goes to the left. Drag the empty space to move them faster."
         },
         {
           "type": "text",

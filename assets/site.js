@@ -406,9 +406,6 @@
           + `<ul>${b.parts.map((i) => `<li><img src="${esc(i.src)}" alt="" width="1040" height="192" loading="lazy" decoding="async"><b>${esc(i.name)}</b><p>${esc(i.text)}</p></li>`).join('')}</ul></figure>`;
       case 'rows':        // pictures in rows, every one whole: the widths follow their own shapes, and `h` is the height of the row in squares, with room for the names
         return `<figure class="blk b-rows">${b.rows.map((r) => `<div class="rw" style="--h:${r.h}">${r.items.map((i) => `<figure style="--ar:${(i.w / i.h).toFixed(4)}"><img src="${esc(i.src)}" alt="${esc(i.alt || i.caption)}" width="${i.w}" height="${i.h}" loading="lazy" decoding="async"><figcaption>${esc(i.caption)}</figcaption></figure>`).join('')}</div>`).join('')}</figure>`;
-      case 'posters':     // all the posters side by side to pick from, then the chosen one next to a close-up that follows the pointer
-        return `<figure class="blk b-posters" data-items="${esc(JSON.stringify(b.items))}"><div class="ps-pick" role="group" aria-label="Choose a poster">${b.items.map((i, k) => `<button type="button" aria-pressed="false" data-k="${k}" style="--col:${esc(i.color)}"><img src="${esc(i.src)}-small.webp" width="400" height="566" alt="" loading="lazy" decoding="async"><span>${esc(i.name)}</span></button>`).join('')}</div>`
-          + `<div class="ps-main"><div class="ps-poster" tabindex="0" role="group" aria-label="Poster. Move over it, or use the arrow keys, to look closer."><img alt="" decoding="async"><i></i></div><div class="ps-loupe" aria-hidden="true"><img alt="" decoding="async"></div><div class="ps-info"><img class="ps-flower" alt="" width="1200" height="1200" decoding="async"><h4></h4><p class="ps-kind"></p><p class="ps-hint">${esc(b.hint)}</p></div></div></figure>`;
       case 'heat': {      // one square per person, like a GitHub graph
         const avg = (r) => (r.n.reduce((a, v) => a + v, 0) / r.n.length).toFixed(2);
         return `<figure class="blk b-heat">${head(b)}<table><thead><tr><th></th><th colspan="${b.rows[0].n.length}"><span>${esc(b.from)}</span><span>${esc(b.to)}</span></th><th scope="col">Average</th></tr></thead>`
@@ -449,8 +446,8 @@
         return `<figure class="blk b-full"><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" width="${b.w}" height="${b.h}" loading="lazy" decoding="async"></figure>`;
       case 'row':         // pictures side by side in one shape. `cols` on a computer, `phone` columns on a phone (0 = one row to swipe).
         return `<figure class="blk b-row${b.phone === 0 ? ' swipe' : ''}" style="--n:${b.cols || b.items.length};--p:${b.phone || 1};--ar:${esc(b.shape || '4 / 5')}">${b.items.map((i) => `<div><img src="${esc(i.src)}" alt="${esc(i.alt || '')}" style="${i.pos ? `object-position:${esc(i.pos)}` : ''}" loading="lazy" decoding="async">${i.text ? `<p${i.text[0] === '“' ? ' class="said"' : ''}>${i.lead ? `<b>${esc(i.lead)}.</b> ` : ''}${esc(i.text)}</p>` : ''}</div>`).join('')}</figure>`;
-      case 'play':        // a small page you can play with (`src`), inside the story. The still shows first; it starts by itself on a computer and with a tap on a phone. `clear` lets the page behind show through.
-        return `<figure class="blk b-play${b.clear ? ' clear' : ''}" data-src="${esc(b.src)}" data-name="${esc(b.name)}">${head(b)}<div class="pl" style="--ar:${b.w}/${b.h};--arp:${b.phone.w}/${b.phone.h}"><picture><source media="(max-width: 760px)" srcset="${esc(b.phone.src)}"><img src="${esc(b.still)}" alt="${esc(b.alt)}" loading="lazy" decoding="async"></picture><button type="button" class="pl-go">${esc(b.go)}</button></div>`
+      case 'play':        // a small page you can play with (`src`), inside the story. The still shows first; it starts by itself on a computer and with a tap on a phone. `clear` lets the page behind show through, `wide` goes to both edges of the window.
+        return `<figure class="blk b-play${b.clear ? ' clear' : ''}${b.wide ? ' wide' : ''}" data-src="${esc(b.src)}" data-name="${esc(b.name)}">${head(b)}<div class="pl" style="--ar:${b.w}/${b.h};--arp:${b.phone.w}/${b.phone.h}"><picture><source media="(max-width: 760px)" srcset="${esc(b.phone.src)}"><img src="${esc(b.still)}" alt="${esc(b.alt)}" loading="lazy" decoding="async"></picture><button type="button" class="pl-go">${esc(b.go)}</button></div>`
           + `<figcaption>${esc(b.caption || '')} <a href="${esc(b.src)}">Open it full screen</a></figcaption></figure>`;
       case 'reach':       // the X-ray: a bottle makes one turn along a hand and leaves its length behind
         return `<figure class="blk b-reach" data-cfg="${esc(JSON.stringify({ hand: b.hand, items: b.items }))}"><div class="rc-w"><div class="pick" role="group" aria-label="Which bottle">${b.items.map((i, k) => `<button type="button" data-k="${k}" aria-pressed="${!k}">${esc(i.label)}</button>`).join('')}</div><b class="rc-n"><span>0</span> mm</b><p class="rc-t">${esc(b.items[0].text)}</p></div>
@@ -920,38 +917,6 @@
         requestAnimationFrame(go);
       }, { root: caseScroll, threshold: .9 });
       once.observe(wm);
-    });
-    $$('.b-posters', root).forEach((fig) => {
-      const items = JSON.parse(fig.dataset.items), poster = $('.ps-poster', fig), pic = $('img', poster), mark = $('i', poster), loupe = $('.ps-loupe', fig), big = $('img', loupe), picks = $$('[data-k]', fig);
-      const Z = 2.5;      // the close-up is two and a half times the poster
-      let now = 0, x = .5, y = .5;
-      const look = (nx, ny) => {
-        x = nx; y = ny;
-        const w = poster.clientWidth, h = poster.clientHeight, mw = loupe.clientWidth / Z / w / 2, mh = loupe.clientHeight / Z / h / 2;
-        if (!w || !loupe.clientWidth) return;
-        x = Math.min(1 - mw, Math.max(mw, nx)); y = Math.min(1 - mh, Math.max(mh, ny));
-        mark.style.cssText = `width:${mw * 2 * w}px;height:${mh * 2 * h}px;transform:translate(${(x - mw) * w}px, ${(y - mh) * h}px)`;
-        big.style.cssText = `width:${w * Z}px;height:${h * Z}px;transform:translate(${-(x - mw) * w * Z}px, ${-(y - mh) * h * Z}px)`;
-      };
-      const rest = () => look(...items[now].at);
-      const sharp = () => { const k = now, i = new Image(); i.onload = () => { if (k === now) big.src = i.src; }; i.src = `${items[k].src}-full.webp`; };
-      const pick = (k, load = true) => {
-        now = k; const it = items[k];
-        pic.src = big.src = `${it.src}.webp`; pic.alt = `${it.name} poster`;
-        $('h4', fig).textContent = it.name; $('.ps-kind', fig).textContent = it.kind; $('.ps-flower', fig).src = it.flower;
-        picks.forEach((b, j) => b.setAttribute('aria-pressed', j === k));
-        rest(); if (load) sharp();
-      };
-      picks.forEach((b) => b.addEventListener('click', () => pick(Number(b.dataset.k))));
-      const at = (e) => { const r = poster.getBoundingClientRect(); look((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); };
-      poster.addEventListener('pointermove', (e) => { fig.classList.add('looking'); at(e); });
-      poster.addEventListener('pointerdown', at);
-      poster.addEventListener('pointerleave', (e) => { fig.classList.remove('looking'); if (e.pointerType === 'mouse') rest(); });
-      poster.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-.08, 0], ArrowRight: [.08, 0], ArrowUp: [0, -.06], ArrowDown: [0, .06] }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); look(x + d[0], y + d[1]); });
-      pick(0, false);
-      new ResizeObserver(() => look(x, y)).observe(poster);
-      const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); sharp(); } }, { root: caseScroll, rootMargin: '400px' });
-      near.observe(fig);
     });
 
     // Films: the sound is on unless the visitor turned it off. If the browser refuses sound, the film plays quietly and the button offers it.

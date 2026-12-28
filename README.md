@@ -77,20 +77,20 @@ A `bento` has 24 columns. `rows` are row heights as a part of the page width (`0
 Use `src`, `w`, `h`, `alt` for a picture (`"fit": "contain"` shows it whole on `bg`), or `big` and `label` for a number or colour.
 
 ### Something to play with
-`play` puts a small page of its own inside the story (Synesthesia: the T-shirt with stickers, `stickers/index.html`, and the ID cards, `idcards/index.html`).
+`play` puts a small page of its own inside the story (Synesthesia: the T-shirt with stickers, `stickers/index.html`, the ID cards, `idcards/index.html`, and the cloth posters, `posters/index.html`).
 `src` is its folder, `still` the picture shown first, `w` and `h` its shape, `phone` the still and shape for phones, `go` the words on the button.
 It starts by itself on a computer when you scroll near it. On a phone, and with "reduce motion" on, it starts with a tap.
 The page is opened with `?embed=1`. It says `play-ready` when it can be shown, rests while it is out of view, and leaves up-and-down scrolling to the site.
 `stickers/index.html` is one built file. Its source is in the Synesthesia folder: `Behance/Sticker T-shirt Test/source`.
-`"clear": true` lets the page behind show through (the ID cards hang over the grid). The still then needs a see-through background too.
-`idcards/` holds the eight blank cards, the strap tiles and the wordmark as pictures. Its source is in `idcards/source`. Never put real names on them: people type their own.
+`"clear": true` lets the page behind show through (the ID cards hang over the grid). The still then needs a see-through background too. `"wide": true` lets it reach both edges of the window.
+`idcards/` holds the eight blank cards, the strap tiles and the wordmark as pictures. Its source is in `idcards/source`.
+`posters/` takes its pictures from `media/synesthesia/posters`. The `-foil` files say which parts shine: white is foil, black is plain print. Its source is in `posters/source`. Never put real names on them: people type their own.
 Take the stills again if the first view changes, so the picture and the live page still match.
 
 ### A page on a grid (Synesthesia)
 Add `"grid": true` to `film` and the lines, grain and light of the film go on down the whole page.
 The page is 21 squares wide. Every block starts on a line by itself, so add blocks as usual. Give a height in squares where a block asks for one.
 - `overview` on the project puts a centred text after the film: `title`, `sub` and `body`. `**Two stars**` make words bold.
-- `posters`: a row of small posters, the chosen one whole, and a close-up of the part under the pointer. Each item has `src` (three files: `-full`, `-small` and the plain one), `name`, `kind` and `flower`.
 - `stats` can explain each number with `pic` (icons you can count) and `text`.
 - `wordmark`: the wordmark as an SVG with its layers. Move over it and the part under the light turns to outlines with its anchor points.
 - `rows`: pictures side by side, never cropped. `h` is the height of the row in squares, with its captions. Choose pictures whose shapes together fill a whole number of squares.

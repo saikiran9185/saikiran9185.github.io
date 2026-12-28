@@ -823,7 +823,7 @@ body.editing [data-edit] { outline: 1.5px dashed var(--accent); outline-offset: 
 .b-play img, .b-play iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
 .b-play iframe { opacity: 0; transition: opacity .5s; } .b-play.ready iframe { opacity: 1; }
 .pl-go { position: absolute; z-index: 1; left: 50%; bottom: 24px; transform: translateX(-50%); min-height: 48px; padding: 0 24px; border: 0; border-radius: var(--radius); background: var(--c-fg); color: var(--c-bg); font: 600 17px/1 var(--f-body, inherit); cursor: pointer; }
-.b-play iframe { color-scheme: light; } .b-play.clear .pl { background: none; } .b-play.clear img { transition: opacity .5s; } .b-play.clear.ready img { opacity: 0; }
+.b-play iframe { color-scheme: light; } .b-play.clear .pl { background: none; } .b-play.clear img { transition: opacity .5s; } .b-play.clear.ready img { opacity: 0; } .b-play.wide .pl { width: auto; margin-inline: calc(50% - var(--page-w, 100vw) / 2); border-radius: 0; }
 .b-play.wait .pl-go { opacity: .7; pointer-events: none; } .b-play.ready .pl-go { display: none; }
 .b-play figcaption a { color: var(--c-fg); text-underline-offset: 3px; white-space: nowrap; }
 @media (max-width: 760px) { .b-play .pl { aspect-ratio: var(--arp); max-height: none; } }
@@ -892,20 +892,6 @@ body.editing [data-edit] { outline: 1.5px dashed var(--accent); outline-offset: 
 .on-grid .b-play .pl { aspect-ratio: auto; height: calc(var(--g) * (var(--rows) + 1)); max-height: none; }
 .on-grid .next-pin { border: 0; }
 
-/* Posters: seven in a row from edge to edge (3 squares each, with the name 5 high), one square of air, then poster, close-up and flower. The close-up is never bigger than the poster. */
-.ps-pick { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); height: calc(var(--g) * 5); margin-bottom: var(--g); }
-.ps-pick button { position: relative; border: 0; background: none; padding: 0; text-align: left; color: var(--c-muted); cursor: pointer; font: 500 clamp(16px, calc(var(--g) * .25), 20px)/1.2 var(--f-body); }
-.ps-pick img { display: block; width: 100%; height: calc(var(--g) * 4.25); object-fit: cover; transition: filter .35s var(--ease); } .ps-pick span { display: flex; align-items: center; height: calc(var(--g) * .75); }
-.ps-pick button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--col); transform: scaleX(0); transform-origin: 0 0; transition: transform .45s var(--ease); }
-.ps-pick button:hover, .ps-pick [aria-pressed="true"] { color: var(--c-fg); } .ps-pick button:hover img { filter: brightness(1.12); } .ps-pick [aria-pressed="true"]::after { transform: none; } .ps-pick button:focus-visible { outline: 3px solid var(--c-fg); outline-offset: 3px; z-index: 1; }
-.ps-main { display: grid; grid-template-columns: repeat(2, calc(var(--g) * 7)) calc(var(--g) * 5); column-gap: var(--g); grid-template-rows: calc(var(--g) * 10); }
-.ps-poster, .ps-loupe { position: relative; overflow: hidden; background: #17171A; } .ps-poster { cursor: crosshair; touch-action: pan-y; } .ps-poster:focus-visible { outline: 3px solid var(--c-fg); outline-offset: 3px; }
-.ps-poster img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
-.ps-poster i { position: absolute; left: 0; top: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgb(0 0 0 / .35); transition: transform .5s var(--ease); pointer-events: none; }
-.ps-loupe img { position: absolute; left: 0; top: 0; max-width: none; object-fit: cover; transition: transform .5s var(--ease); will-change: transform; }
-.looking .ps-poster i, .looking .ps-loupe img { transition-duration: .12s; }
-.ps-info { display: flex; flex-direction: column; } .ps-flower { display: block; flex: none; width: 100%; height: auto; }
-.ps-info h4 { font-family: var(--c-display); font-weight: var(--c-weight); font-size: calc(var(--g) * .9333); line-height: 1; margin: calc(var(--g) * .5) 0 0; color: var(--c-fg); } .ps-info p { margin: calc(var(--g) * .2) 0 0; font-size: clamp(18px, calc(var(--g) * .31), 24px); line-height: 1.4; color: var(--c-fg); } .ps-info .ps-hint { margin-top: auto; color: var(--c-muted); font-size: 17px; }
 
 /* Anatomy of the wordmark: a round light follows the pointer. Inside it the wordmark turns to outlines, with the anchor points and handles, like Outline mode in Illustrator */
 @property --r { syntax: '<length>'; inherits: true; initial-value: 0px; }
@@ -937,9 +923,6 @@ body.editing [data-edit] { outline: 1.5px dashed var(--accent); outline-offset: 
   .on-grid .b-film .fm-in { height: calc(var(--g) * 20); } .on-grid .b-film video { height: 100%; clip-path: polygon(0 0, 100% 0, 100% 25%, 0 25%, 0 50%, 75% 50%, 75% 75%, 0 75%); } .on-grid .b-film li { padding-top: calc(var(--g) * 5); font-size: calc(var(--g) * 1.35); }
   .on-grid .b-grid .g { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: calc(var(--g) * 10); } .on-grid .b-grid .s4 { grid-column: span 2; }
   .on-grid .b-play .pl { aspect-ratio: var(--arp); height: auto; }
-  .ps-pick { grid-template-columns: repeat(4, minmax(0, 1fr)); height: auto; row-gap: 14px; margin-bottom: 40px; } .ps-pick img { height: auto; aspect-ratio: 400 / 566; } .ps-pick span { height: auto; min-height: 48px; align-items: flex-start; padding: 8px 8px 0 0; } .ps-pick button::after { top: auto; bottom: 2px; }
-  .ps-main { grid-template-columns: 1fr; grid-template-rows: auto calc(var(--g) * 28.3) calc(var(--g) * 20); row-gap: 18px; }
-  .ps-info { order: -1; display: grid; grid-template-columns: calc(var(--g) * 5) 1fr; column-gap: 16px; } .ps-flower { grid-row: 1 / 3; } .ps-info h4 { font-size: 34px; align-self: end; margin: 0; } .ps-info p { margin: 4px 0 0; } .ps-info .ps-hint { grid-column: 1 / -1; margin-top: 14px; }
   .wm { height: auto; } .wm svg { height: auto; } .wm-row { height: auto; min-height: 56px; margin-top: 18px; } .wm-say b { font-size: 34px; } .wm-say span { display: block; margin: 2px 0 0; } .wm.lit { --r: calc(var(--g) * 3.4); }
   .b-anat ul { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; } .b-anat li { padding: 0; } .b-anat li b { font-size: 32px; margin-top: 14px; }
   .rw { display: block; height: auto; } .rw figure { margin-bottom: 22px; } .on-grid .rw figcaption { padding-top: 10px; }
