@@ -5,7 +5,7 @@
    Nothing waits here: the picture follows the scroll all the way (`free`). Only the mist runs by itself, once, when the spray comes into view. */
 import {
   Group, Mesh, MeshStandardMaterial, MeshBasicMaterial, BufferGeometry, BufferAttribute, Box3, Vector3,
-} from './vendor/three.bundle.js?v=7b35949b';
+} from './vendor/three.bundle.js?v=c7e0357c';
 import { shinyGold, model } from './gold.js?v=1232e';
 import { run, clamp, ease, span, mix, move, part01, over, softDisc } from './scroll3d.js?v=1232e';
 

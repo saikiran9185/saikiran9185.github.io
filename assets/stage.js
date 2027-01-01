@@ -3,7 +3,7 @@
 import {
   Scene, PerspectiveCamera, WebGLRenderer, Group, Mesh, MeshPhysicalMaterial, MeshBasicMaterial, PlaneGeometry, CanvasTexture,
   Color, Vector3, Box3, PMREMGenerator, DirectionalLight, NeutralToneMapping, SRGBColorSpace, BackSide, BoxGeometry,
-} from './vendor/three.bundle.js?v=7b35949b';
+} from './vendor/three.bundle.js?v=c7e0357c';
 import { shinyGold, model } from './gold.js?v=1232e';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));

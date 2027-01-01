@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>On the rack · Synesthesia 3.0</title><meta name="description" content="One Synesthesia T-shirt for every role, hanging on a rack.">
+<link rel="modulepreload" href="../assets/vendor/three.bundle.js?v=__V__">__PRE__<style>@font-face{font-family:J;src:url(../assets/fonts/jersey25.woff2)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#191919;color:#f3efe6;font-family:J,sans-serif}
+body{background:radial-gradient(ellipse 66% 74% at 50% 44%,#55545c 0,#37363c 46%,#1b1b1c 100%)}
+body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,#ffffff0b 0 1px,transparent 1px 64px),repeating-linear-gradient(90deg,#ffffff0b 0 1px,transparent 1px 64px)}
+canvas{position:fixed;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s;touch-action:pan-y}.on canvas{opacity:1}
+header{position:fixed;left:28px;top:20px;pointer-events:none}h1{margin:0;font-size:44px;line-height:1;font-weight:400}#hint{margin:6px 0 0;font-size:21px;color:#cfc9bd;transition:opacity .6s}#hint.used{opacity:0}
+.bar{position:fixed;bottom:16px;display:flex;gap:8px;align-items:center;height:48px}#cols{left:16px}#acts{right:18px}#pick{left:50%;translate:-50% 0;gap:14px}
+#pick p{margin:0;min-width:min(330px,40vw);text-align:center;font-size:34px;line-height:1;white-space:nowrap}#n{display:block;font-size:17px;color:#cfc9bd;margin-top:3px}
+button{font:20px J,sans-serif;color:#f3efe6;background:#141414;border:2px solid #56545b;height:44px;padding:0 16px;cursor:pointer}button:hover{border-color:#f3efe6}button:active{transform:translateY(1px)}
+button:focus-visible{outline:3px solid #ffb000;outline-offset:2px}.sw{width:40px;padding:0;background:linear-gradient(var(--c),var(--c)) center/28px 28px no-repeat #55545c;border-color:transparent}.sw[aria-pressed=true]{border-color:#f3efe6}.ar{width:44px;padding:0;display:grid;place-items:center}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#home{position:fixed;right:28px;top:26px;font-size:21px;color:#cfc9bd;text-underline-offset:4px}#home:hover{color:#fff}
+.embed header{left:24px;top:18px}.embed h1,.embed #home{display:none}.bar,header{opacity:0;transition:opacity .5s}.on .bar,.on header{opacity:1}
+@media(max-width:820px){header{left:16px;top:12px}h1{font-size:30px}#hint{font-size:17px}#home{right:16px;top:16px;font-size:17px}#pick{bottom:62px;gap:6px}#pick p{min-width:226px;font-size:27px}#n{font-size:15px}#cols{left:16px;bottom:10px}#acts{right:16px;bottom:10px}.embed header{left:0;right:0;top:12px;text-align:center}.embed #hint{margin:0}}
+</style><script>document.documentElement.className=/[?&]embed/.test(location.search)?'embed':''</script></head><body><canvas id="c" aria-label="A steel clothes rack with eleven Synesthesia T-shirts, one for every role"></canvas>
+<a id="home" href="../#synesthesia">Synesthesia 3.0</a><header><h1>On the rack</h1><p id="hint">Slide along the rail, or pick a shirt.</p></header>
+<div class="bar" id="cols" role="group" aria-label="T-shirt colour"></div>
+<div class="bar" id="pick"><button class="ar" id="prev" aria-label="Shirt before"><svg width="16" height="16" viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v2H5v1H4v2h1v1h1v2H5V7H4V6H3V5H2V3h1V2h1V1h1z"/></svg></button><p><span id="who"></span><span id="n"></span></p><button class="ar" id="next" aria-label="Next shirt"><svg width="16" height="16" viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0H2v2h1v1h1v2H3v1H2v2h1V7h1V6h1V5h1V3H5V2H4V1H3z"/></svg></button></div>
+<div class="bar" id="acts"><button id="turn">Turn around</button></div><div id="live" aria-live="polite"></div>
+<script type="module">__JS__</script></body></html>

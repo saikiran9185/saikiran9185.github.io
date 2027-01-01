@@ -1,7 +1,7 @@
 /* Polished gold for the bottle cap, on the front page (stage.js) and the project page (bottle.js).
    Metal only looks like metal when it has something to reflect, so it gets its own small room: tall light panels
    and dark ones between them. On a round cap they become the bright and dark stripes of a real gold cap. */
-import { GLTFLoader, Scene, Mesh, MeshBasicMaterial, MeshStandardMaterial, BoxGeometry, Color, BackSide, PMREMGenerator } from './vendor/three.bundle.js?v=7b35949b';
+import { GLTFLoader, Scene, Mesh, MeshBasicMaterial, MeshStandardMaterial, BoxGeometry, Color, BackSide, PMREMGenerator } from './vendor/three.bundle.js?v=c7e0357c';
 
 export function shinyGold(renderer) {
   const room = new Scene(), paint = (c, k, o = {}) => new MeshBasicMaterial({ color: new Color(c).multiplyScalar(k), ...o });

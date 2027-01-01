@@ -249,7 +249,7 @@
     // Without 3D, or when the visitor asks for less motion, the steps stay as a plain list with the picture.
     if (reduced) return;
     el.classList.add('live');
-    const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); whenHome(() => import('./stage.js?v=1232e').then((m) => m.start(el, s)).catch((err) => { el.classList.remove('live'); console.error(err); })); } }, { rootMargin: '1200px 0px' });
+    const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); whenHome(() => import('./stage.js?v=1233a').then((m) => m.start(el, s)).catch((err) => { el.classList.remove('live'); console.error(err); })); } }, { rootMargin: '1200px 0px' });
     near.observe(el);
   }
   new IntersectionObserver((es) => $('#top').classList.toggle('stuck', !es[0].isIntersecting)).observe($('.mast'));
@@ -922,14 +922,14 @@
 
     // The take-apart 3D pack. Without 3D, the picture and the list of parts stay.
     $$('.b-packs', root).forEach((pk) => {
-      const file = import(`./${pk.dataset.scene}.js?v=1232e`);
+      const file = import(`./${pk.dataset.scene}.js?v=1233a`);
       state.landed.then(() => { const now = state.current?.p; if (now?.show?.box && !reduced && pk.isConnected) seat(now); return file; }).then((m) => pk.isConnected && m.start(pk, JSON.parse(pk.dataset.cfg), reduced, caseScroll)).catch((err) => { console.error(err); pk.classList.add('flat'); });
     });
     // Pictures below the screen start loading well before they are reached.
     const early = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.loading = 'eager'; early.unobserve(e.target); } }), { root: caseScroll, rootMargin: '1400px 0px' });
     $$('img[loading="lazy"]', root).forEach((i) => early.observe(i));
     $$('.b-anatomy', root).forEach((an) => {
-      import('./anatomy.js?v=1232e').then((m) => m.start(an, JSON.parse(an.dataset.cfg), reduced)).catch((err) => console.error(err));
+      import('./anatomy.js?v=1233a').then((m) => m.start(an, JSON.parse(an.dataset.cfg), reduced)).catch((err) => console.error(err));
     });
 
     $$('.b-anat', root).forEach(async (fig) => {

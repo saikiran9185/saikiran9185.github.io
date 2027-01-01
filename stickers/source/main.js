@@ -162,7 +162,7 @@ function tick(now) {
 }
 
 // ---- buttons
-const cols = [['Black', '#201e21'], ['Cream', '#efe9dd'], ['Teal', data.cols.asterisk], ['Orange', data.cols.sun], ['Blue', data.cols.quatrefoil], ['Red', data.cols.flower], ['Green', data.cols.clover], ['Pink', data.cols.pinwheel], ['Violet', data.cols.sparkle]];
+const cols = [['Black', '#201e21'], ['White', '#f2f1ee']];
 cols.forEach(([n, c], i) => { const b = document.createElement('button'); b.className = 'sw'; b.style.setProperty('--c', c); b.title = b.ariaLabel = n + ' T-shirt'; b.ariaPressed = !i; b.onclick = () => { setColour(c); document.querySelectorAll('.sw').forEach(x => { x.ariaPressed = x === b; }); }; $('#cols').append(b); });
 $('#bb').onclick = e => { bones = !bones; e.currentTarget.ariaPressed = bones; ST.forEach(s => { s.wire.visible = bones; }); };
 $('#rb').onclick = () => { putBack(true); said('All stickers are back on the board'); };

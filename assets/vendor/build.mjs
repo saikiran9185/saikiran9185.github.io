@@ -1,10 +1,10 @@
-// Builds the shared 3D engine and the three play pages of the Synesthesia story.
+// Builds the shared 3D engine and the four play pages of the Synesthesia story.
 // Once: npm i three@0.188 three-mesh-bvh esbuild (anywhere above this folder, or set NODE_PATH). Then: node assets/vendor/build.mjs
 // The engine is asked for by the fingerprint of its content (?v=…), so a browser never mixes an old engine with new pages. When it changes, raise the version numbers in index.html and site.js too.
 import { build } from 'esbuild'; import fs from 'fs'; import { createHash } from 'crypto';
 let mark = 'x'; const at = (f) => new URL(`../../${f}`, import.meta.url), nodePaths = (process.env.NODE_PATH || '').split(':').filter(Boolean);
 const base = { bundle: true, minify: true, format: 'esm', write: false, target: 'es2022', nodePaths }, kb = (n) => `${Math.round(n / 1024)} KB`;
-const engine = { name: 'engine', setup: (b) => b.onResolve({ filter: /^three$/ }, () => ({ path: `../assets/vendor/three.bundle.js?v=${mark}`, external: true })) }, pages = ['posters', 'idcards', 'stickers'];
+const engine = { name: 'engine', setup: (b) => b.onResolve({ filter: /^three$/ }, () => ({ path: `../assets/vendor/three.bundle.js?v=${mark}`, external: true })) }, pages = ['posters', 'idcards', 'stickers', 'shirts'];
 // The engine holds what the site's own files need (three.entry.js) and everything these pages use, collected here so nothing can be missing.
 const T = await import('three'), entry = fs.readFileSync(at('assets/vendor/three.entry.js'), 'utf8'), have = new Set([...entry.matchAll(/\{([^}]*)\}/g)].flatMap((m) => m[1].split(',').map((x) => x.trim()))), more = new Set();
 for (const p of pages) {
@@ -18,6 +18,7 @@ for (const f of ['anatomy', 'bottle', 'gold', 'packs', 'scroll3d', 'stage']) { c
  console.log('engine', kb(e.outputFiles[0].text.length), more.size, 'parts for the pages');
 for (const p of pages) {
   const r = await build({ ...base, entryPoints: [at(`${p}/source/main.js`).pathname], plugins: [engine] }), js = r.outputFiles[0].text.replaceAll('</script', '<\\/script');
-  const pre = p === 'stickers' ? '<link rel="preload" as="fetch" crossorigin href="shirt.bin.gz">' + ['print.webp', 'seams.webp', 'knit.jpg'].map((f) => `<link rel="preload" as="image" href="${f}">`).join('') : '';
+  const cloth = ['print.webp', 'roles.webp', 'seams.webp', 'knit.jpg'], pics = { stickers: cloth, shirts: cloth.map((f) => `../stickers/${f}`) }[p];
+  const pre = pics ? '<link rel="preload" as="fetch" crossorigin href="shirt.bin.gz">' + pics.map((f) => `<link rel="preload" as="image" href="${f}">`).join('') : '';
   const h = fs.readFileSync(at(`${p}/source/page.html`), 'utf8').replaceAll('__V__', mark).replace('__PRE__', pre).replace('__JS__', () => js); fs.writeFileSync(at(`${p}/index.html`), h); console.log(p, kb(h.length), r.warnings.length, 'warnings');
 }
