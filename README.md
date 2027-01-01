@@ -101,7 +101,7 @@ The page is 21 squares wide. Every block starts on a line by itself, so add bloc
 - `stats` can explain each number with `pic` (icons you can count) and `text`.
 - `wordmark`: the wordmark as an SVG with its layers. Move over it and the part under the light turns to outlines with its anchor points.
 - `team`: the people. Each one has a `name`, a `flower` (an SVG) and, if you have it, a cut-out photo `src` (11 wide, 10 high, cut straight at the bottom). `role` is optional. Without a photo the flower stands alone. Only add people who said yes. `color` is the colour of their name in the overview: write a name there as `[[Name]]` and the person appears beside the text when somebody points at it.
-- `rows`: pictures side by side, never cropped. `h` is the height of the row in squares, with its captions. Choose pictures whose shapes together fill a whole number of squares.
+- `rows`: pictures side by side, never cropped. `h` is the height of the row in squares, with its captions. Choose pictures whose shapes together fill a whole number of squares. A row with `set` shows many small pictures of one size in that many columns under one `caption`, filled from the top down (a left and a right sign stand one over the other); a phone shows them in pairs.
 
 ### A short film with sound
 `film` on a project puts a video at the top of its page in place of the cover (Synesthesia: the slot-machine logo). The cover is still used on the cards.

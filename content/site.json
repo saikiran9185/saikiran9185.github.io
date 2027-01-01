@@ -2881,7 +2881,7 @@
         "sub": "The design fest of USDI, GGSIPU East Delhi Campus. 21 and 22 October 2026.",
         "body": [
           "Synesthesia is when one sense awakens another: a sound appears as colour, a colour is felt as emotion. For Synesthesia 3.0 our theme was **“Feel the Unseen”**: the curiosity, struggle and joy that designers feel but rarely show.",
-          "As Visual Head I led a team of four: [[Vansh Saha]], [[Divyanshi Jindal]], [[Smayra Dhiman]] and [[Ridhima Aery]]. We built the identity and everything it touched: posters, social media, wayfinding, ID cards, certificates, merch and motion.",
+          "As Visual Head I led a team of four: [[Vansh Saha]], [[Divyanshi Jindal]], [[Smayra Dhiman]] and [[Ridhima Aery]]. We built the identity and everything it touched: posters, social media, wayfinding, ID cards, certificates, merch and motion. [[Shivang Patel]], our Kirigami Coordinator, designed the postcards and the tote bag.",
           "The system stands on seven colour tiles, each with its own flower. Each tile belongs to one of the seven events, and the same colours mark the ID cards, so you can tell which event is which, and who is who, at a glance."
         ]
       },
@@ -2924,6 +2924,13 @@
               "src": "media/synesthesia/team/ridhima-aery.webp",
               "flower": "media/synesthesia/team/trust.svg",
               "color": "#1298FF"
+            },
+            {
+              "name": "Shivang Patel",
+              "role": "Kirigami Coordinator. Postcards and tote bag",
+              "src": "media/synesthesia/team/shivang-patel.webp",
+              "flower": "media/synesthesia/team/care.svg",
+              "color": "#F698FF"
             }
           ]
         },
@@ -3113,6 +3120,277 @@
                   "w": 1600,
                   "h": 1200,
                   "caption": "Award, 3D render"
+                }
+              ]
+            },
+            {
+              "h": 7,
+              "items": [
+                {
+                  "src": "media/synesthesia/pieces/tote-bag.webp",
+                  "w": 1200,
+                  "h": 1200,
+                  "caption": "Tote bag by Shivang Patel, mockup"
+                },
+                {
+                  "src": "media/synesthesia/pieces/tote-print.webp",
+                  "w": 1200,
+                  "h": 1200,
+                  "caption": "Tote bag, print"
+                },
+                {
+                  "src": "media/synesthesia/pieces/postcard-front.webp",
+                  "w": 1350,
+                  "h": 900,
+                  "caption": "Postcard by Shivang Patel, front"
+                }
+              ]
+            },
+            {
+              "h": 6,
+              "items": [
+                {
+                  "src": "media/synesthesia/pieces/postcard-back.webp",
+                  "w": 1350,
+                  "h": 900,
+                  "caption": "Postcard, back"
+                },
+                {
+                  "src": "media/synesthesia/pieces/postcard-back-2.webp",
+                  "w": 1350,
+                  "h": 900,
+                  "caption": "Postcard, back with the black logo"
+                },
+                {
+                  "src": "media/synesthesia/pieces/wristbands.webp",
+                  "w": 1440,
+                  "h": 1200,
+                  "alt": "Nine wristbands: black with the coloured logo, and eight colours with the white logo",
+                  "caption": "Wristbands"
+                }
+              ]
+            },
+            {
+              "h": 6,
+              "items": [
+                {
+                  "src": "media/synesthesia/pieces/card-dark-1.webp",
+                  "w": 1350,
+                  "h": 900,
+                  "caption": "Dark card, purple flower"
+                },
+                {
+                  "src": "media/synesthesia/pieces/card-dark-2.webp",
+                  "w": 1350,
+                  "h": 900,
+                  "caption": "Dark card, red flower"
+                },
+                {
+                  "src": "media/synesthesia/pieces/title-banners.webp",
+                  "w": 1440,
+                  "h": 1200,
+                  "alt": "Seven banners, each with the name of one event",
+                  "caption": "Title banners"
+                }
+              ]
+            },
+            {
+              "h": 15,
+              "items": [
+                {
+                  "src": "media/synesthesia/pieces/long-banners.webp",
+                  "w": 1094,
+                  "h": 1600,
+                  "caption": "Long banners for the seven events"
+                },
+                {
+                  "src": "media/synesthesia/pieces/long-banners-qr.webp",
+                  "w": 1311,
+                  "h": 1600,
+                  "alt": "Seven long banners, each with a QR code at the right end",
+                  "caption": "The same banners with a QR code"
+                }
+              ]
+            },
+            {
+              "h": 5,
+              "set": 7,
+              "caption": "Direction banners. Each event has one for the left and one for the right.",
+              "items": [
+                {
+                  "src": "media/synesthesia/pieces/way-designathon-left.webp",
+                  "w": 640,
+                  "h": 360,
+                  "alt": "Designathon, banner with an arrow to the left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-designathon-right.webp",
+                  "w": 640,
+                  "h": 360,
+                  "alt": "Designathon, banner with an arrow to the right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-glass-workshop-left.webp",
+                  "w": 640,
+                  "h": 360,
+                  "alt": "Glass Workshop, banner with an arrow to the left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-glass-workshop-right.webp",
+                  "w": 640,
+                  "h": 360,
+                  "alt": "Glass Workshop, banner with an arrow to the right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-kirigami-workshop-left.webp",
+                  "w": 640,
+                  "h": 360,
+                  "alt": "Kirigami Workshop, banner with an arrow to the left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-kirigami-workshop-right.webp",
+                  "w": 640,
+                  "h": 360,
+                  "alt": "Kirigami Workshop, banner with an arrow to the right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-scrap-to-sculpture-left.webp",
+                  "w": 640,
+                  "h": 360,
+                  "alt": "Scrap to Sculpture, banner with an arrow to the left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-scrap-to-sculpture-right.webp",
+                  "w": 640,
+                  "h": 360,
+                  "alt": "Scrap to Sculpture, banner with an arrow to the right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-gear-carnage-left.webp",
+                  "w": 640,
+                  "h": 360,
+                  "alt": "Gear Carnage, banner with an arrow to the left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-gear-carnage-right.webp",
+                  "w": 640,
+                  "h": 360,
+                  "alt": "Gear Carnage, banner with an arrow to the right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-wall-carpet-art-left.webp",
+                  "w": 640,
+                  "h": 360,
+                  "alt": "Wall Carpet Art, banner with an arrow to the left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-wall-carpet-art-right.webp",
+                  "w": 640,
+                  "h": 360,
+                  "alt": "Wall Carpet Art, banner with an arrow to the right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-concept-to-reality-left.webp",
+                  "w": 640,
+                  "h": 360,
+                  "alt": "Concept to Reality, banner with an arrow to the left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-concept-to-reality-right.webp",
+                  "w": 640,
+                  "h": 360,
+                  "alt": "Concept to Reality, banner with an arrow to the right"
+                }
+              ]
+            },
+            {
+              "h": 5,
+              "set": 7,
+              "caption": "Room signs, A3",
+              "items": [
+                {
+                  "src": "media/synesthesia/pieces/room-designathon-left.webp",
+                  "w": 640,
+                  "h": 453,
+                  "alt": "Designathon, sign with an arrow to the left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-designathon-right.webp",
+                  "w": 640,
+                  "h": 453,
+                  "alt": "Designathon, sign with an arrow to the right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-glass-workshop-left.webp",
+                  "w": 640,
+                  "h": 453,
+                  "alt": "Glass Workshop, sign with an arrow to the left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-glass-workshop-right.webp",
+                  "w": 640,
+                  "h": 453,
+                  "alt": "Glass Workshop, sign with an arrow to the right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-kirigami-workshop-left.webp",
+                  "w": 640,
+                  "h": 453,
+                  "alt": "Kirigami Workshop, sign with an arrow to the left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-kirigami-workshop-right.webp",
+                  "w": 640,
+                  "h": 453,
+                  "alt": "Kirigami Workshop, sign with an arrow to the right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-scrap-to-sculpture-left.webp",
+                  "w": 640,
+                  "h": 453,
+                  "alt": "Scrap to Sculpture, sign with an arrow to the left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-scrap-to-sculpture-right.webp",
+                  "w": 640,
+                  "h": 453,
+                  "alt": "Scrap to Sculpture, sign with an arrow to the right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-gear-carnage-left.webp",
+                  "w": 640,
+                  "h": 453,
+                  "alt": "Gear Carnage, sign with an arrow to the left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-gear-carnage-right.webp",
+                  "w": 640,
+                  "h": 453,
+                  "alt": "Gear Carnage, sign with an arrow to the right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-wall-carpet-art-left.webp",
+                  "w": 640,
+                  "h": 453,
+                  "alt": "Wall Carpet Art, sign with an arrow to the left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-wall-carpet-art-right.webp",
+                  "w": 640,
+                  "h": 453,
+                  "alt": "Wall Carpet Art, sign with an arrow to the right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-concept-to-reality-left.webp",
+                  "w": 640,
+                  "h": 453,
+                  "alt": "Concept to Reality, sign with an arrow to the left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-concept-to-reality-right.webp",
+                  "w": 640,
+                  "h": 453,
+                  "alt": "Concept to Reality, sign with an arrow to the right"
                 }
               ]
             }
