@@ -12,12 +12,12 @@ const move = v => v.replace('#include <common>', '#include <common>\nuniform flo
 export function makeCloth(env, base) {
   const waits = [], tex = (src, srgb, rep) => { const im = new Image(), t = new THREE.Texture(im); t.flipY = false; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; waits.push(new Promise(ok => { im.onload = () => { t.needsUpdate = true; ok(); }; })); im.src = base + src; return t; };
   const shared = { uPrint: { value: tex('print.webp', true) }, uKnit: { value: tex('knit.jpg', false, true) }, uRoles: { value: tex('roles.webp', true) }, uBox: { value: new THREE.Vector4(...roles.box) }, uGrid: { value: new THREE.Vector2(...roles.grid) } }, seams = tex('seams.webp');
-  const fresh = () => ({ ...shared, uInk: { value: 0 }, uLum: { value: 0 }, uCell: { value: new THREE.Vector2() }, uFlat: { value: 0 }, uTwist: { value: 0 }, uSwing: { value: 0 }, uShade: { value: 1 } }), uni = fresh();
-  const role = (u, name) => { const i = roles.list.findIndex(r => r.name === name); u.uCell.value.set(i % roles.grid[0], Math.floor(i / roles.grid[0])); };
+  const fresh = () => ({ ...shared, uInk: { value: 0 }, uLum: { value: 0 }, uCell: { value: new THREE.Vector2() }, uName: { value: null }, uNBox: { value: new THREE.Vector4(0, 0, 1, 1) }, uFlat: { value: 0 }, uTwist: { value: 0 }, uSwing: { value: 0 }, uShade: { value: 1 } }), uni = fresh();
+  const role = (u, name) => { const i = roles.list.findIndex(r => r.name === name); u.uCell.value.set(i % roles.grid[0], Math.floor(i / roles.grid[0])); u.uNBox.value.set(...roles.list[i].at); };
   const material = (tint, on, uni, two) => { const c = new THREE.MeshStandardMaterial({ color: tint, roughness: 0.93, metalness: 0, normalMap: seams, normalScale: new THREE.Vector2(1, -1), envMap: env, envMapIntensity: 0.05, side: THREE.DoubleSide }); if (two) c.defines.TWO = 1;
     c.onBeforeCompile = s => { Object.assign(s.uniforms, uni, { uOn: { value: on } });
       s.vertexShader = move(s.vertexShader).replace('#include <common>', '#include <common>\n#ifdef TWO\nattribute vec2 ao; varying vec2 vAo2;\n#else\nattribute float ao; varying float vAo;\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef TWO\nvAo2=ao;\n#else\nvAo=ao;\n#endif');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uPrint,uKnit,uRoles; uniform vec4 uBox; uniform vec2 uCell,uGrid; uniform float uInk,uOn,uLum,uShade;\n#ifdef TWO\nvarying vec2 vAo2;\n#else\nvarying float vAo;\n#endif')
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uPrint,uKnit,uRoles,uName; uniform vec4 uBox,uNBox; uniform vec2 uCell,uGrid; uniform float uInk,uOn,uLum,uShade;\n#ifdef TWO\nvarying vec2 vAo2;\n#else\nvarying float vAo;\n#endif')
         .replace('#include <map_fragment>', `#include <map_fragment>
           
           #ifdef TWO
@@ -27,8 +27,9 @@ export function makeCloth(env, base) {
           #endif
           vec3 kn=texture2D(uKnit,vNormalMapUv*vec2(30.,13.15)).xyz; float pa=0.;
           vec2 rq=(vNormalMapUv-uBox.xy)/uBox.zw; vec4 ro=texture2D(uRoles,(clamp(rq,.002,.998)+uCell)/uGrid); // the role on the back
+          vec2 nq=(vNormalMapUv-uNBox.xy)/uNBox.zw; vec4 nm=texture2D(uName,clamp(nq,0.,1.)); if(nq.x<0.||nq.x>1.||nq.y<0.||nq.y>1.) nm=vec4(0.); nm.rgb=pow(nm.rgb/max(nm.a,.004),vec3(2.2)); // the name under it
           diffuseColor.rgb*=1.+(kn.z-.5)*mix(.9,.22,uLum);
-          if(on_>.5){ vec4 pr=texture2D(uPrint,vNormalMapUv); if(rq.x>0.&&rq.x<1.&&rq.y>0.&&rq.y<1.&&ro.a>pr.a) pr=ro; float wh=smoothstep(.62,.85,min(pr.r,min(pr.g,pr.b))); pr.rgb=mix(pr.rgb,vec3(.0168,.0137,.0144),wh*uInk); pa=pr.a; diffuseColor.rgb=mix(diffuseColor.rgb,pr.rgb*(1.+(kn.z-.5)*.22),pa); }`)
+          if(on_>.5){ vec4 pr=texture2D(uPrint,vNormalMapUv); if(rq.x>0.&&rq.x<1.&&rq.y>0.&&rq.y<1.&&ro.a>pr.a) pr=ro; float na=nm.a+pr.a*(1.-nm.a); pr=vec4((nm.rgb*nm.a+pr.rgb*pr.a*(1.-nm.a))/max(na,.004),na); float wh=smoothstep(.62,.85,min(pr.r,min(pr.g,pr.b))); pr.rgb=mix(pr.rgb,vec3(.0168,.0137,.0144),wh*uInk); pa=pr.a; diffuseColor.rgb=mix(diffuseColor.rgb,pr.rgb*(1.+(kn.z-.5)*.22),pa); }`)
         .replace('#include <normal_fragment_maps>', `vec3 mapN=texture2D(normalMap,vNormalMapUv).xyz*2.-1.; mapN.xy=mapN.xy*1.15+(kn.xy*2.-1.)*mix(.42,.2,pa); mapN.xy*=normalScale; normal=normalize(tbn*mapN);`)
         .replace('#include <aomap_fragment>', `float open_=vAo*vAo; vec3 vw_=normalize(vViewPosition);
           reflectedLight.indirectDiffuse*=mix(.36,.66,uLum)*mix(.05,1.,open_); reflectedLight.directDiffuse*=mix(.50,.62,uLum)*mix(.30,1.,vAo); reflectedLight.directSpecular*=vAo*.35; reflectedLight.indirectSpecular*=open_;

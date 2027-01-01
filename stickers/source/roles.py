@@ -20,10 +20,27 @@ for i,s in enumerate(ndimage.find_objects(lab)):
     c=ch[s]*m; px=zone[s]; full=np.median(px[m&(c>=np.percentile(c[m],60))],0); a=np.clip(c/(full.max()-full.min()),0,1); im=Image.fromarray(np.dstack([np.ones_like(px)*full,a*255]).astype('uint8')); FL.append((im,full.astype(int).tolist()))
 print(len(FL),'flowers',[f[0].size for f in FL],[f[1] for f in FL])
 # one line in the colour of the role, two lines when it is long (as on the printed Program Coordinator T-shirt); then the place for a name, in white
-ROLES=[('TEAM','HEAD','blue'),('CORE','TEAM','teal'),('STUDENT','COORDINATOR','pink'),('PROGRAM','COORDINATOR','orange'),('FACULTY','COORDINATOR','yellow'),('MEDIA','TEAM','green'),('VISUAL','TEAM','violet'),('PR','TEAM','orange'),('HOSPITALITY','TEAM','pink'),('GROUND','TEAM','green'),('AESTHETICS','TEAM','teal')]; NAME='YOUR NAME'
-RX,RY,RW,RH=200,226,786,516; S=3   # the part of the print that changes, in points
+ROLES=[('TEAM','HEAD','blue'),('CORE','TEAM','teal'),('STUDENT','COORDINATOR','pink'),('PROGRAM','COORDINATOR','orange'),('FACULTY','COORDINATOR','yellow'),('MEDIA','TEAM','green'),('VISUAL','TEAM','violet'),('PR','TEAM','orange'),('HOSPITALITY','TEAM','pink'),('GROUND','TEAM','green'),('AESTHETICS','TEAM','teal')]; SPOTS=[]
+NW,NC,NM=690,166,26   # the field for the name, in points: its width, the height of the capitals, the room above and below for the flowers
+RX,RY,RW,RH=200,226,786,312; S=3   # the part of the print that changes, in points
 def word(t,font,cap,maxw):   # text with an exact capital height; narrower only if it would not fit
     F=ImageFont.truetype(H+font,1000); b=F.getbbox('H'); k=cap/(b[3]-b[1]); w=F.getbbox(t); W=(w[2]-w[0])*k; k2=min(1,maxw/W); F=ImageFont.truetype(H+font,round(1000*k*k2*S)); return F,F.getbbox(t),F.getbbox('H')
+def letters():   # the letters of the name as one picture (not the font file), with their widths, and the small flowers that sit between them
+    C=150; F=ImageFont.truetype(H+'Unique-Bold.otf',1000); hb=F.getbbox('H'); px=1000*C/(hb[3]-hb[1]); F=ImageFont.truetype(H+'Unique-Bold.otf',round(px)); hb=F.getbbox('H'); up,dn=46,40; W=2048; x=y=0; row=up+C+dn; G={}; P=[]
+    T="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,-'&!+()"+'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞĀĒĪŌŪĆČĎĘĚĞİŁŃŇŐŘŚŞŠŤŮŰŹŻŽ'
+    from fontTools.ttLib import TTFont
+    cm=TTFont(H+'Unique-Bold.otf').getBestCmap()
+    for c in T:
+        if ord(c) not in cm: continue
+        bb=F.getbbox(c); w=bb[2]-bb[0]+4
+        if x+w>W: x=0; y+=row
+        P.append((c,x+2-bb[0],y+up-hb[1])); G[c]=[x,y//row,w,round(F.getlength(c),1),bb[0]-2]; x+=w
+    im=Image.new('L',(W,y+row+80),0); d=ImageDraw.Draw(im)
+    for c,a,b in P: d.text((a,b),c,font=F,fill=255)
+    rgb=np.full((im.size[1],W,3),255,'uint8'); A4=np.dstack([rgb,np.asarray(im)]); out=Image.fromarray(A4); fx=0; fl=[]
+    for f,_ in FL: q=f.resize((round(f.size[0]/Z*2),round(f.size[1]/Z*2)),Image.LANCZOS); out.paste(q,(fx,y+row+4)); fl.append([fx,y+row+4,q.size[0],q.size[1]]); fx+=q.size[0]+6
+    out.save('name.webp',quality=90,alpha_quality=96,method=6); L=[c for c in G if c<'[' and c.isalpha()]; kern={a+b:k for a in L for b in L if abs(k:=round(F.getlength(a+b)-F.getlength(a)-F.getlength(b),1))>=1}
+    return {'cap':C,'up':up,'row':row,'space':round(F.getlength(' '),1),'glyphs':G,'kern':kern,'flowers':fl}
 cells=[]; rng=np.random.default_rng(11)
 for a,b,c in ROLES:
     im=Image.new('RGBA',(RW*S,RH*S),(0,0,0,0)); d=ImageDraw.Draw(im); P=lambda x,y:((x-RX)*S,(y-RY)*S); CX=593
@@ -32,11 +49,7 @@ for a,b,c in ROLES:
     lines=[a+' '+b] if len(a+b)<11 else [a,b]; y0=346
     for t in lines:
         F,bb,hb=word(t,'Jersey10-Regular.ttf',113 if len(lines)==1 else 86,745); x,y=P(CX,y0); d.text((x-(bb[2]+bb[0])/2,y-hb[1]),t,font=F,fill=COL[c]); y0+=(hb[3]-hb[1])/S+6
-    y2=y0+(48 if len(lines)==1 else 40); F,bb,hb=word(NAME,'Unique-Bold.otf',166 if len(lines)==1 else 150,640); x,y=P(CX,y2); cap=(hb[3]-hb[1])/S; d.text((x-(bb[2]+bb[0])/2,y-hb[1]),NAME,font=F,fill='white'); wd=(bb[2]-bb[0])/S
-    # flowers sit on the gaps between letters and hang over the top and bottom edge, so every letter keeps its shape
-    g=lambda k:F.getlength(NAME[:k])/S-wd/2; spots=[(-wd/2-5,.95),(g(1),-.02),(g(3),1.02),(g(4)+(g(5)-g(4))/2,.5),(g(6),-.02),(g(8),1.02),(wd/2+6,.04)]
-    for i,(dx,dy) in enumerate(spots):
-        f=FL[i%len(FL)][0]; k=.9; q=f.resize((round(f.size[0]/Z*S*k),round(f.size[1]/Z*S*k)),Image.LANCZOS); fy=y2+cap*dy; im.alpha_composite(q,(round((CX+dx-RX)*S-q.size[0]/2),max(0,min(im.size[1]-q.size[1],round((fy-RY)*S-q.size[1]/2)))))
+    k=1 if len(lines)==1 else .904; y2=y0+(48 if len(lines)==1 else 40); SPOTS.append((CX-NW/2*k,y2-NM*k,NW*k,(NC+2*NM)*k))      # where the name goes
     cells.append(im)
 # ---- base print without title, name and their flowers
 src=Image.open('print-original.webp').convert('RGBA'); A=np.array(src); pp=1267/1190
@@ -51,7 +64,7 @@ def pre(im,s):
 At=np.array(atlas)
 for i,c in enumerate(cells): x=i%3*cw; y=i//3*chh; At[y:y+chh,x:x+cw]=pre(c,(cw,chh))
 al=At[...,3]>0; ix=ndimage.distance_transform_edt(~al,return_distances=False,return_indices=True); At[...,:3]=At[ix[0],ix[1],:3]; Image.fromarray(At).save('roles.png')
-json.dump({'box':[a[0]/4096,a[1]/1796,cw/4096,chh/1796],'grid':[3,4],'list':[{'name':(x[0]+' '+x[1]).title().replace('Pr ','PR '),'color':COL[x[2]]} for x in ROLES]},open('roles.json','w')); print(At.shape,open('roles.json').read())
+json.dump({'box':[a[0]/4096,a[1]/1796,cw/4096,chh/1796],'grid':[3,4],'list':[{'name':(x[0]+' '+x[1]).title().replace('Pr ','PR '),'color':COL[x[2]],'at':[round(v,6) for v in((X0+p[0]*pp)/4096,(Y0+p[1]*pp)/1796,p[2]*pp/4096,p[3]*pp/1796)]} for x,p in zip(ROLES,SPOTS)],'name':letters()},open('roles.json','w')); print(At.shape,open('roles.json').read())
 Image.fromarray(At).save('roles.webp',quality=88,alpha_quality=95,method=6); Image.fromarray(A).save('print.webp',quality=88,alpha_quality=95,method=6)
 bg=Image.new('RGBA',(cw*3,chh*4),(35,31,32,255)); bg.alpha_composite(Image.fromarray(At)); bg.convert('RGB').resize((cw*3*2//3,chh*4*2//3)).save('roles_view.png')
 b2=Image.new('RGBA',src.size,(35,31,32,255)); b2.alpha_composite(Image.fromarray(A)); c5=Image.fromarray(At[:chh,:cw]); b2.alpha_composite(c5,a); b2.convert('RGB').crop((2300,100,3800,1796)).resize((750,848)).save('back_view.png')

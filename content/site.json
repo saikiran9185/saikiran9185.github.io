@@ -3138,7 +3138,7 @@
         {
           "type": "text",
           "title": "Stick it on",
-          "body": "We designed fourteen stickers, and a T-shirt for every role. Pull a sticker and drop it on the shirt: a new one takes its place on the wall. Then scroll to the next T-shirt. Each one keeps its own stickers.",
+          "body": "We designed fourteen stickers, and a T-shirt for every role. Pull a sticker and drop it on the shirt: a new one takes its place on the wall. Then scroll to the next T-shirt. Each one keeps its own stickers, and at the end they all hang together.",
           "big": true
         },
         {
@@ -3155,8 +3155,8 @@
           },
           "alt": "A black Synesthesia 3.0 T-shirt on a rail, with fourteen stickers around it and two more T-shirts looking in from the sides",
           "go": "Play with it",
-          "caption": "Drag the empty space to turn the shirt. The two squares make all shirts black or white.",
-          "steps": 11
+          "caption": "Type your name, or click the name on the shirt. Drag the empty space to turn the shirt. The two squares make all shirts black or white.",
+          "steps": 12
         },
         {
           "type": "row",

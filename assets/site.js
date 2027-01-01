@@ -1035,7 +1035,7 @@
         if (!fig.isConnected) return removeEventListener('message', hear);
         if (!f || e.source !== f.contentWindow) return;
         if (e.data === 'play-ready') { fig.classList.add('ready'); done(); where(true); }
-        if (typeof e.data === 'string' && e.data.startsWith('play-to:') && pin) { const k = Math.min(steps, Math.max(0, Number(e.data.slice(8)) || 0)), top = parseFloat(getComputedStyle(pin).top) || 0; caseScroll.scrollTo({ top: caseScroll.scrollTop + fig.getBoundingClientRect().top - caseScroll.getBoundingClientRect().top - top + k / steps * (fig.offsetHeight - pin.offsetHeight), behavior: 'smooth' }); }
+        if (typeof e.data === 'string' && e.data.startsWith('play-to:') && pin) { const [, to, now] = e.data.split(':'), k = Math.min(steps, Math.max(0, Number(to) || 0)), top = parseFloat(getComputedStyle(pin).top) || 0; caseScroll.scrollTo({ top: caseScroll.scrollTop + fig.getBoundingClientRect().top - caseScroll.getBoundingClientRect().top - top + k / steps * (fig.offsetHeight - pin.offsetHeight), behavior: now ? 'auto' : 'smooth' }); }
         if (e.data === 'play-esc') { caseScroll.focus(); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); }
       };
       addEventListener('message', hear);

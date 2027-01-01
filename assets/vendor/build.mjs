@@ -18,7 +18,7 @@ for (const f of ['anatomy', 'bottle', 'gold', 'packs', 'scroll3d', 'stage']) { c
  console.log('engine', kb(e.outputFiles[0].text.length), more.size, 'parts for the pages');
 for (const p of pages) {
   const r = await build({ ...base, entryPoints: [at(`${p}/source/main.js`).pathname], plugins: [engine] }), js = r.outputFiles[0].text.replaceAll('</script', '<\\/script');
-  const cloth = ['print.webp', 'roles.webp', 'seams.webp', 'knit.jpg'], pics = { stickers: cloth }[p];
+  const cloth = ['print.webp', 'roles.webp', 'name.webp', 'seams.webp', 'knit.jpg'], pics = { stickers: cloth }[p];
   const pre = pics ? '<link rel="preload" as="fetch" crossorigin href="shirt.bin.gz">' + pics.map((f) => `<link rel="preload" as="image" href="${f}">`).join('') : '';
   const h = fs.readFileSync(at(`${p}/source/page.html`), 'utf8').replaceAll('__V__', mark).replace('__PRE__', pre).replace('__JS__', () => js); fs.writeFileSync(at(`${p}/index.html`), h); console.log(p, kb(h.length), r.warnings.length, 'warnings');
 }

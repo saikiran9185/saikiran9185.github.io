@@ -896,7 +896,7 @@ body.editing [data-edit] { outline: 1.5px dashed var(--accent); outline-offset: 
 .on-grid .b-row { gap: 0; } .on-grid .b-row img { aspect-ratio: 4 / 3; } .on-grid .b-row p { font-size: clamp(18px, calc(var(--g) * .27), 23px); padding-right: var(--g); }
 .on-grid .b-play .pl { aspect-ratio: auto; height: calc(var(--g) * (var(--rows) + 1)); max-height: none; }
 /* a play section with stops: it waits in the window while the page scrolls through them */
-.b-play.steps { --ph: min(calc(var(--g, 60px) * (var(--rows, 11) + 1)), 100svh - 120px); height: calc(var(--ph) + 48px + var(--steps) * 34svh); }
+.b-play.steps { --ph: min(calc(var(--g, 60px) * (var(--rows, 11) + 1)), 100svh - 120px); height: calc(var(--ph) + 48px + var(--steps) * min(34svh, 230px)); }
 .b-play.steps .pl-pin { position: sticky; top: calc(50svh + 4px - var(--ph) / 2); } .b-play.steps .pl, .on-grid .b-play.steps .pl { aspect-ratio: auto; height: var(--ph); max-height: none; }
 .on-grid .next-pin { border: 0; }
 
@@ -943,7 +943,7 @@ body.editing [data-edit] { outline: 1.5px dashed var(--accent); outline-offset: 
   .on-grid .b-film .fm-in { height: calc(var(--g) * 20); } .on-grid .b-film video { height: 100%; clip-path: polygon(0 0, 100% 0, 100% 25%, 0 25%, 0 50%, 75% 50%, 75% 75%, 0 75%); } .on-grid .b-film li { padding-top: calc(var(--g) * 5); font-size: calc(var(--g) * 1.35); }
   .on-grid .b-grid .g { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: calc(var(--g) * 10); } .on-grid .b-grid .s4 { grid-column: span 2; }
   .on-grid .b-play .pl { aspect-ratio: var(--arp); height: auto; }
-  .b-play.steps { --ph: min(calc(var(--page, 100vw) * 1.86), 100svh - 84px); height: calc(var(--ph) + 90px + var(--steps) * 30svh); } .b-play.steps .pl-pin { top: 60px; }
+  .b-play.steps { --ph: min(calc(var(--page, 100vw) * 1.86), 100svh - 84px); height: calc(var(--ph) + 90px + var(--steps) * min(30svh, 200px)); } .b-play.steps .pl-pin { top: 60px; }
   .wm { height: auto; } .wm svg { height: auto; } .wm-row { height: auto; min-height: 56px; margin-top: 18px; } .wm-say b { font-size: 34px; } .wm-say span { display: block; margin: 2px 0 0; } .wm.lit { --r: calc(var(--g) * 3.4); }
   .b-anat ul { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; } .b-anat li { padding: 0; } .b-anat li b { font-size: 32px; margin-top: 14px; }
   .on-grid .b-team { grid-template-columns: 1fr 1fr; gap: 36px 20px; overflow-x: clip; padding-inline: 14px; margin-inline: -14px; } .on-grid .b-team strong { font-size: 32px; line-height: 27px; margin-top: 14px; }
