@@ -25,14 +25,18 @@ export function makeShirt(env, tint) {
   for (const [a, b] of rim) { A.fromArray(m.pos, 3 * a); B.fromArray(m.pos, 3 * b).sub(A); C.fromArray(m.nor, 3 * a); B.cross(C).normalize(); const s = ip.length / 3; for (const [v, k] of [[a, 0], [b, 0], [b, 1], [a, 1]]) { ip.push(...P(v, k)); inn.push(B.x, B.y, B.z); iu.push(m.uv[2 * v], m.uv[2 * v + 1]); ia.push(aoOut[v] * .85); } ii.push(s, s + 2, s + 1, s, s + 3, s + 2); }
   const gi = new THREE.BufferGeometry(); gi.setAttribute('position', new THREE.Float32BufferAttribute(ip, 3)); gi.setAttribute('normal', new THREE.Float32BufferAttribute(inn, 3)); gi.setAttribute('uv', new THREE.Float32BufferAttribute(iu, 2)); gi.setAttribute('ao', new THREE.BufferAttribute(new Uint8Array(ia), 1, true)); gi.setIndex(ii);
 
-  const C0 = makeCloth(env, ''), { uni, waits } = C0; C0.role(uni, 'Team Head'); const mat = on => C0.material(tint, on, uni);
+  const C0 = makeCloth(env, ''), { uni, waits } = C0; const mat = on => C0.material(tint, on, uni);
   const out = mat(1), ins = mat(0), body = new THREE.Mesh(g, out), inside = new THREE.Mesh(gi, ins); out.side = ins.side = THREE.FrontSide; for (const b of [body, inside]) b.castShadow = b.receiveShadow = true;
 
-  // wooden hanger (turns with the shirt), steel hook and wall peg (stay still)
+  // wooden hanger (turns with the shirt), steel hook and its peg on the rail (do not turn)
   const { wood, hook, steel } = C0.hanger();
   const peg = new THREE.Group(), rod = new THREE.Mesh(new THREE.CylinderGeometry(.0036 * SC, .0036 * SC, 1, 24), steel), cap = new THREE.Mesh(new THREE.CylinderGeometry(.0056 * SC, .0060 * SC, .003 * SC, 32), steel); rod.rotation.x = cap.rotation.x = Math.PI / 2; rod.castShadow = cap.castShadow = true; peg.add(rod, cap);
-  const shirt = new THREE.Group(); shirt.add(body, inside, wood); shirt.position.y = hook.position.y = HOOK * SC + YO;
-  const setColour = c => C0.colour([out, ins], uni, c);
-  const placePeg = zWall => { const y = HOOK * SC + YO - (.0017 + .0036) * SC, f = .006 * SC; rod.scale.y = .02 * SC; rod.position.set(0, y, f - .01 * SC); cap.position.set(0, y, f); };
-  return { shirt, hook, peg, cloth, setColour, placePeg, ready: Promise.all(waits) };
+  const shirt = new THREE.Group(); shirt.add(body, inside, wood); const carry = new THREE.Group(); carry.add(shirt, hook, peg); carry.position.y = HOOK * SC + YO;
+  { const y = -(.0017 + .0036) * SC, f = .006 * SC; rod.scale.y = .02 * SC; rod.position.set(0, y, f - .01 * SC); cap.position.set(0, y, f); }
+  const all = [{ carry, turn: shirt, hook, uni, mats: [out, ins] }], setColour = c => all.forEach(s => C0.colour(s.mats, s.uni, c));
+  // the shirts beside it: the same cloth, with a print of their own
+  const twin = () => { const u = C0.fresh(), mats = [C0.material(tint, 1, u), C0.material(tint, 0, u)], t = new THREE.Group(), c = new THREE.Group(), h = hook.clone(); mats.forEach(m => { m.side = THREE.FrontSide; }); [g, gi].forEach((q, i) => { const b = new THREE.Mesh(q, mats[i]); b.castShadow = !i; b.receiveShadow = true; t.add(b); }); t.add(wood.clone()); c.add(t, h, peg.clone()); c.position.y = carry.position.y; const s = { carry: c, turn: t, hook: h, uni: u, mats }; all.push(s); return s; };
+  // the rail they slide along: z(x) is how far back it runs
+  const rail = (z, far) => { const P = []; for (let i = 0; i <= 48; i++) { const x = (i / 24 - 1) * far; P.push(new THREE.Vector3(x, -(.0017 + .0036) * SC, z(x) - .016 * SC)); } const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P), 160, .0042 * SC, 14), steel); m.position.y = carry.position.y; m.castShadow = m.receiveShadow = true; return m; };
+  return { main: all[0], shirt, cloth, setColour, role: C0.role, twin, rail, ready: Promise.all(waits) };
 }

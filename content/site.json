@@ -3137,30 +3137,8 @@
         },
         {
           "type": "text",
-          "title": "On the rack",
-          "body": "One T-shirt for every role and team, in black or white. The back says what you do. Slide along the rail and pick one.",
-          "big": true
-        },
-        {
-          "type": "play",
-          "src": "shirts/",
-          "name": "Rack with a T-shirt for every role",
-          "still": "media/synesthesia/shirts/desk.webp",
-          "w": 16,
-          "h": 9,
-          "phone": {
-            "src": "media/synesthesia/shirts/phone.webp",
-            "w": 366,
-            "h": 680
-          },
-          "alt": "A steel clothes rack with eleven black and white T-shirts. The open one says Team Head on the back.",
-          "go": "Play with it",
-          "caption": "Click the open shirt to see its front. The two squares change it to black or white."
-        },
-        {
-          "type": "text",
           "title": "Stick it on",
-          "body": "We designed fourteen stickers and a team T-shirt. Here you can put them together. Pull a sticker, drop it on the shirt, then turn the shirt round.",
+          "body": "We designed fourteen stickers, and a T-shirt for every role. Pull a sticker and drop it on the shirt: a new one takes its place on the wall. Then scroll to the next T-shirt. Each one keeps its own stickers.",
           "big": true
         },
         {
@@ -3175,9 +3153,10 @@
             "w": 366,
             "h": 680
           },
-          "alt": "A black Synesthesia 3.0 T-shirt on a wooden hanger, with fourteen stickers around it",
+          "alt": "A black Synesthesia 3.0 T-shirt on a rail, with fourteen stickers around it and two more T-shirts looking in from the sides",
           "go": "Play with it",
-          "caption": "Drag the empty space to turn the shirt. The buttons make it black or white and put the stickers back."
+          "caption": "Drag the empty space to turn the shirt. The two squares make all shirts black or white.",
+          "steps": 11
         },
         {
           "type": "row",

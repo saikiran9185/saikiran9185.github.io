@@ -1,7 +1,7 @@
 /* Salt & Pepper in 3D. The scrolling itself is in scroll3d.js.
    One .glb pack (a mesh per part) is shown twice: pack A changes its print through every character, pack B is the other flavour.
    Five parts: hero, all the characters, the comic sides, both packs, then pack A comes apart. */
-import { Group, CanvasTexture, TextureLoader, Box3, SRGBColorSpace, GLTFLoader } from './vendor/three.bundle.js?v=c7e0357c';
+import { Group, CanvasTexture, TextureLoader, Box3, SRGBColorSpace, GLTFLoader } from './vendor/three.bundle.js?v=7a8730b6';
 import { run, clamp, span, mix, move, value, over, softDisc } from './scroll3d.js?v=1232e';
 
 const SIX = 1.1, TURN = SIX + .9, BOTH = TURN + .9, APART = BOTH + .75;

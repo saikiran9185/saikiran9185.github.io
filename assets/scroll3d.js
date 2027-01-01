@@ -19,7 +19,7 @@
 import {
   Scene, PerspectiveCamera, WebGLRenderer, Mesh, MeshBasicMaterial, ShadowMaterial, PlaneGeometry, BoxGeometry, BufferGeometry, BufferAttribute,
   Color, Vector3, PMREMGenerator, DirectionalLight, NeutralToneMapping, SRGBColorSpace, BackSide, PCFSoftShadowMap,
-} from './vendor/three.bundle.js?v=c7e0357c';
+} from './vendor/three.bundle.js?v=7a8730b6';
 
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const ease = (t) => t * t * (3 - 2 * t);

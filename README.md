@@ -77,15 +77,16 @@ A `bento` has 24 columns. `rows` are row heights as a part of the page width (`0
 Use `src`, `w`, `h`, `alt` for a picture (`"fit": "contain"` shows it whole on `bg`), or `big` and `label` for a number or colour.
 
 ### Something to play with
-`play` puts a small page of its own inside the story (Synesthesia: the T-shirt with stickers, `stickers/index.html`, the rack with a T-shirt for every role, `shirts/index.html`, the ID cards, `idcards/index.html`, and the paper posters, `posters/index.html`).
+`play` puts a small page of its own inside the story (Synesthesia: the T-shirts with stickers, `stickers/index.html`, the ID cards, `idcards/index.html`, and the paper posters, `posters/index.html`).
 `src` is its folder, `still` the picture shown first, `w` and `h` its shape, `phone` the still and shape for phones, `go` the words on the button.
 It starts by itself, long before it is reached, so there is no button to press. Sections start one after the other and wait while the opening film plays. The still stays until the live page moves, then the two change over softly.
 Only with "reduce motion" or "save data" on does a button show (`go`).
 The page is opened with `?embed=1`. It says `play-ready` when it can be shown, rests while it is out of view, and leaves up-and-down scrolling to the site.
 All three share one 3D engine (`assets/vendor/three.bundle.js`) and one font, so a visitor loads them once. The source of each is in its `source` folder. After a change run `node assets/vendor/build.mjs`: it builds the engine and the three pages, and gives the engine a new address when it changed.
 `stickers/shirt.bin.gz` is the T-shirt, packed. The stickers and the print are separate pictures beside it.
-The T-shirts are black or white and never carry a name, only a role. `stickers/print.webp` is the print without a role, `stickers/roles.webp` holds the eleven roles (drawn by `stickers/source/roles.py`, listed in `stickers/source/roles.json`).
-The rack uses the same print and a lighter shirt, `shirts/shirt.bin.gz`, made by `shirts/source/lite.mjs`.
+The T-shirts are all black or all white and never carry a real name, only a role and the words YOUR NAME. `stickers/print.webp` is the print without a role, `stickers/roles.webp` holds the eleven roles (drawn by `stickers/source/roles.py`, listed in `stickers/source/roles.json`).
+One T-shirt hangs in the middle and its two neighbours look in from the sides. `"steps": 11` on the `play` block keeps the section in the window while the page scrolls through them: first the front, then the back of every role. Every T-shirt keeps its own stickers.
+A sticker that goes on the T-shirt leaves room for its next variation. The variations are in `stickers/more/`, drawn from the fourteen stickers by `stickers/source/more.py` and listed in `stickers/source/more.json`.
 `"clear": true` lets the page behind show through (the ID cards hang over the grid). The still then needs a see-through background too. `"wide": true` lets it reach both edges of the window.
 `idcards/` holds the eight blank cards, the strap tiles and the wordmark as pictures. Its source is in `idcards/source`.
 `posters/` takes its pictures from `media/synesthesia/posters`. The `-foil` files say which parts shine: white is foil, black is plain print. Its source is in `posters/source`. Never put real names on them: people type their own.

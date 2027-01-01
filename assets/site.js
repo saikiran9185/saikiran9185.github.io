@@ -452,8 +452,9 @@
       case 'row':         // pictures side by side in one shape. `cols` on a computer, `phone` columns on a phone (0 = one row to swipe).
         return `<figure class="blk b-row${b.phone === 0 ? ' swipe' : ''}" style="--n:${b.cols || b.items.length};--p:${b.phone || 1};--ar:${esc(b.shape || '4 / 5')}">${b.items.map((i) => `<div><img src="${esc(i.src)}" alt="${esc(i.alt || '')}" style="${i.pos ? `object-position:${esc(i.pos)}` : ''}" loading="lazy" decoding="async">${i.text ? `<p${i.text[0] === '“' ? ' class="said"' : ''}>${i.lead ? `<b>${esc(i.lead)}.</b> ` : ''}${esc(i.text)}</p>` : ''}</div>`).join('')}</figure>`;
       case 'play':        // a small page you can play with (`src`), inside the story. The still shows first; it starts by itself on a computer and with a tap on a phone. `clear` lets the page behind show through, `wide` goes to both edges of the window.
-        return `<figure class="blk b-play${b.clear ? ' clear' : ''}${b.wide ? ' wide' : ''}" data-src="${esc(b.src)}" data-name="${esc(b.name)}">${head(b)}<div class="pl" style="--ar:${b.w}/${b.h};--arp:${b.phone.w}/${b.phone.h}"><picture><source media="(max-width: 760px)" srcset="${esc(b.phone.src)}"><img src="${esc(b.still)}" alt="${esc(b.alt)}" loading="lazy" decoding="async"></picture><button type="button" class="pl-go">${esc(b.go)}</button></div>`
-          + `<figcaption>${esc(b.caption || '')} <a href="${esc(b.src)}">Open it full screen</a></figcaption></figure>`;
+        // `steps`: the section stays in the window while the page scrolls through that many stops, and tells the small page how far it is.
+        return `<figure class="blk b-play${b.clear ? ' clear' : ''}${b.wide ? ' wide' : ''}${b.steps && !reduced && !navigator.connection?.saveData ? ' steps' : ''}" data-src="${esc(b.src)}" data-name="${esc(b.name)}"${b.steps ? ` data-steps="${b.steps}" style="--steps:${b.steps}"` : ''}>${head(b)}<div class="pl-pin"><div class="pl" style="--ar:${b.w}/${b.h};--arp:${b.phone.w}/${b.phone.h}"><picture><source media="(max-width: 760px)" srcset="${esc(b.phone.src)}"><img src="${esc(b.still)}" alt="${esc(b.alt)}" loading="lazy" decoding="async"></picture><button type="button" class="pl-go">${esc(b.go)}</button></div>`
+          + `<figcaption>${esc(b.caption || '')} <a href="${esc(b.src)}">Open it full screen</a></figcaption></div></figure>`;
       case 'reach':       // the X-ray: a bottle makes one turn along a hand and leaves its length behind
         return `<figure class="blk b-reach" data-cfg="${esc(JSON.stringify({ hand: b.hand, items: b.items }))}"><div class="rc-w"><div class="pick" role="group" aria-label="Which bottle">${b.items.map((i, k) => `<button type="button" data-k="${k}" aria-pressed="${!k}">${esc(i.label)}</button>`).join('')}</div><b class="rc-n"><span>0</span> mm</b><p class="rc-t">${esc(b.items[0].text)}</p></div>
           <svg viewBox="96 -72 700 808" role="img" aria-label="${esc(b.alt)}"><image href="${esc(b.src)}" x="150" y="0" width="736" height="736"/><path class="rc-g" d="M306 45H486M306 600H400"/><line class="rc-old" x1="322" x2="322" y1="600" y2="600"/><line class="rc-line" x1="300" x2="300" y1="600" y2="600"/><g class="rc-o"><circle r="10"/><path/><text dy=".35em">0</text></g></svg>${cap}</figure>`;
@@ -1026,11 +1027,15 @@
     const opening = $('.film video[data-film]', root), playing = () => opening?.isConnected && !opening.paused && !opening.ended;
     const ask = reduced || navigator.connection?.saveData; let turn = Promise.resolve();
     $$('.b-play', root).forEach((fig) => {
-      const go = $('.pl-go', fig); let f = null, done = () => {};
+      const go = $('.pl-go', fig); let f = null, done = () => {}, told = -1;
+      const steps = fig.classList.contains('steps') ? Number(fig.dataset.steps) : 0, pin = steps ? $('.pl-pin', fig) : null;
+      const where = (force) => { if (!pin) return; if (!fig.isConnected) return caseScroll.removeEventListener('scroll', where); if (!f) return; const a = fig.getBoundingClientRect(), b = pin.getBoundingClientRect(), r = Math.min(1, Math.max(0, (b.top - a.top) / Math.max(1, a.height - b.height))) * steps; if (force !== true && Math.abs(r - told) < .002) return; told = r; f.contentWindow?.postMessage(`play-at:${r.toFixed(3)}`, location.origin); };
+      if (pin) caseScroll.addEventListener('scroll', where, { passive: true });
       const hear = (e) => {
         if (!fig.isConnected) return removeEventListener('message', hear);
         if (!f || e.source !== f.contentWindow) return;
-        if (e.data === 'play-ready') { fig.classList.add('ready'); done(); }
+        if (e.data === 'play-ready') { fig.classList.add('ready'); done(); where(true); }
+        if (typeof e.data === 'string' && e.data.startsWith('play-to:') && pin) { const k = Math.min(steps, Math.max(0, Number(e.data.slice(8)) || 0)), top = parseFloat(getComputedStyle(pin).top) || 0; caseScroll.scrollTo({ top: caseScroll.scrollTop + fig.getBoundingClientRect().top - caseScroll.getBoundingClientRect().top - top + k / steps * (fig.offsetHeight - pin.offsetHeight), behavior: 'smooth' }); }
         if (e.data === 'play-esc') { caseScroll.focus(); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); }
       };
       addEventListener('message', hear);
