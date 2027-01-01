@@ -7,7 +7,7 @@
   and their pages for the 3D reader are saved from the same drawing, so both always match.
 - Lota Spray and Euro Feast are made from their pages in media/magazines/. Salt & Pepper comes from the PDF in "My magazines".
 Measures are in pixels of a 1200 x 1584 page (225 x 297 mm)."""
-import io, json, os, sys, time
+import io, json, os, re, sys, time
 import fitz
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
@@ -84,6 +84,11 @@ class Sheet:
     def whole(self, im, x, y, w, h, **k):                    # the whole picture, in the middle of the box
         s = min(w / im.width, h / im.height); a, b = im.width * s, im.height * s; self.pic(im, x + (w - a) / 2, y + (h - b) / 2, a, b, **k)
 
+    def svg(self, text, x, y, w, h, frame=None):             # a vector drawing; what lies outside the frame (x, y, w, h) is not shown
+        d = fitz.open(stream=text.encode(), filetype='svg'); src = fitz.open('pdf', d.convert_to_pdf()); r = src[0].rect; fx, fy, fw, fh = frame or (0, 0, W * self.n, H)
+        x0, y0, x1, y1 = max(x, fx), max(y, fy), min(x + w, fx + fw), min(y + h, fy + fh); u, v = r.width / w, r.height / h
+        self.pg.show_pdf_page(fitz.Rect(x0 * K, y0 * K, x1 * K, y1 * K), src, 0, clip=fitz.Rect((x0 - x) * u, (y0 - y) * v, (x1 - x) * u, (y1 - y) * v), keep_proportion=False)
+
 photo = lambda f: Image.open(f'{ROOT}/media/{f}').convert('RGB')
 def grow(im, r, soft=24):                                    # makes a picture wider or higher by letting its edges run on; the picture itself stays whole
     a, b = im.size; side = a / b < r; n, full = (b, round(b * r)) if side else (a, round(a / r)); pad = full - (a if side else b); p = pad // 2; out = Image.new('RGB', (full, b) if side else (a, full)); out.paste(im, (p, 0) if side else (0, p))
@@ -126,15 +131,59 @@ def real(d):
         s.words(str(n + 1), HEAD, 84, x, dy + 640, '#C4551A', lh=1); s.words(h, BOLD, 40, x + 62, dy + 672, '#16171A', lh=1); s.words(t, TEXT, 31, x, dy + 744, '#33363A', lh=1.38)
     back(d, bg, fg)
 
+# ---------- Synesthesia: the tiles, the flowers and the letters of the fest itself ----------
+INK, PAPER = '#121315', '#F5F3F0'
+TILE = {'calm': ('#00C4B4', '#008676', 'Glass Workshop'), 'warmth': ('#FFB000', '#D36900', 'Designathon'), 'trust': ('#139AFF', '#0065C2', 'Kirigami'), 'passion': ('#FF5000', '#BD2900', 'Wall Carpet Art'), 'growth': ('#5DAF00', '#007A3E', 'Scrap to Sculpture'), 'care': ('#F698FF', '#B75BAB', 'Gear Carnage'), 'wonder': ('#8B5BFF', '#5A2DD6', 'Concept to Reality')}
+SYN = 'synesthesia/'
+def flower(s, name, cx, cy, size, frame=None, color=None):    # the size is the flower itself, not its tile
+    if name == 'wonder':                                      # only this one is kept as a picture
+        im = photo(SYN + 'flowers/wonder.webp'); im.paste(im.crop((0, 0, im.width // 2, im.height)).transpose(Image.FLIP_LEFT_RIGHT), (im.width - im.width // 2, 0)); fx, fy, fw, fh = frame or (cx - size / 2, cy - size / 2, size, size); m = size / .856; k = im.width / m; x, y = cx - m / 2, cy - m / 2
+        x0, y0, x1, y1 = max(x, fx), max(y, fy), min(x + m, fx + fw), min(y + m, fy + fh); return s.pic(im.crop(tuple(round(v) for v in ((x0 - x) * k, (y0 - y) * k, (x1 - x) * k, (y1 - y) * k))).resize((round(x1 - x0), round(y1 - y0)), Image.LANCZOS), x0, y0, x1 - x0, y1 - y0, q=95)
+    t = open(f'{ROOT}/media/{SYN}team/{name}.svg').read(); s.svg(re.sub(r'fill="#\w+"', f'fill="{color or TILE[name][1]}"', t).replace('<svg ', '<svg width="600" height="600" ', 1), cx - size / 2, cy - size / 2, size, size, frame)
+def tile(s, name, x, y, w, h=None, size=.74):
+    h = h or w; s.box(x, y, w, h, '#%02X%02X%02X' % photo(SYN + 'flowers/wonder.webp').getpixel((8, 8)) if name == 'wonder' else TILE[name][0]); flower(s, name, x + w / 2, y + h / 2, min(w, h) * size, frame=(x, y, w, h))
+def glyph(parts):                                             # letters of the wordmark: their paths, and the size of their shape
+    t = open(f'{ROOT}/media/{SYN}wordmark-colour.svg').read(); paths = [re.search(rf'data-i="{n}"[^>]*? d="([^"]+)"', t).group(1) for n in parts]; rs = []
+    for q in paths:
+        pg = fitz.open('pdf', fitz.open(stream=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 1040 192" width="1040" height="192"><path d="{q}"/></svg>'.encode(), filetype='svg').convert_to_pdf())[0]; m = pg.rect.width / 1040; r = pg.get_drawings()[0]['rect']; rs.append((r.x0 / m, r.y0 / m - 14, r.x1 / m, r.y1 / m - 14))
+    x0, y0 = min(r[0] for r in rs), min(r[1] for r in rs); return x0, y0, max(r[2] for r in rs) - x0, max(r[3] for r in rs) - y0, paths
+def letter(s, parts, cx, cy, scale, color):
+    x, y, w, h, paths = glyph(parts); s.svg(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {w} {h}" width="{w * 4}" height="{h * 4}">' + ''.join(f'<path fill="{color}" d="{q}"/>' for q in paths) + '</svg>', cx - w * scale / 2, cy - h * scale / 2, w * scale, h * scale)
+ROW = ('calm', 'warmth', 'trust', 'passion', 'growth', 'care', 'wonder')
+
 def synesthesia(d):
-    bg, fg = '#FF5200', '#16171A'; old = Image.open(f'{ROOT}/media/magazines/synesthesia/02.webp').convert('RGB').getpixel((600, 800)); bg = '#%02X%02X%02X' % old; dark = '#121315'; z = 'synesthesia/'
-    cover(d, 'synesthesia', 5, bg, fg, lambda s: s.fill(photo(z + 'issue-art.jpg'), 0, 0, W, H)); opening(d, 'synesthesia', bg); spread(d, photo(z + 'wordmark-3.jpg'))
-    s = pair(d); s.fill(photo(z + 't-shirt.jpg'), 0, 0, W, H); s.box(W, 0, W, H, dark); s.whole(photo(z + 'works/main-poster.webp'), W + 60, 60, W - 120, H - 120)
-    s = pair(d); s.box(0, 0, 2 * W, H, dark)
-    for i, n in enumerate(('designathon', 'glass', 'scrap', 'gear', 'kirigami', 'wallcarpet', 'concept')):
-        s.pic(photo(f'{z}posters/{n}.webp'), i // 4 * W + 75 + i % 2 * 550, 60 + i % 4 // 2 * 757, 500, 707, q=88)
-    s.words('Seven\nevents,\nseven\nposters', HEAD, 138, W + 75 + 550, 60 + 757 + 707 - 4 * 138 * .94 - 2, '#F1F1EE', lh=.94, ls=-.02)
-    s = pair(d); s.fill(photo(z + 'city-light.jpg'), 0, 0, W, H, px=.435); st = photo(z + 'works/stickers.webp'); s.box(W, 0, W, H, '#%02X%02X%02X' % st.getpixel((6, 6))); s.whole(st, W, 0, W, H); back(d, bg, fg)
+    z = SYN
+    # 1: the name of the fest in its own letters, one on each tile
+    s = Sheet(d, 1); s.box(0, 0, W, H, INK); top, ch, edge = 132, 484, ([], [], [])
+    s.words('Saikiran', NAME, 62, 40, 36, PAPER, lh=1, ls=-.03); s.words('No. 5', SEMI, 32, 560, 52, PAPER, lh=1); s.words('2026', SEMI, 32, 1160, 52, PAPER, lh=1, right=True)
+    for r, row in enumerate(((((0,), 'warmth'), ((1,), 'trust'), ((2,), 'growth'), ((3,), 'care')), (((4,), 'passion'), ((5,), 'calm'), ((6,), 'wonder'), ((7,), 'warmth')), (((8,), 'trust'), ((9,), 'care'), ((10,), 'growth'), ((11, 12, 13), 'passion')))):
+        wide = [glyph(i)[2] * 3.3 for i, _ in row]; air = (W - sum(wide)) / 4; x, y = 0, top + r * ch          # every letter has the same height, and its tile is as wide as it needs
+        for (i, c), w in zip(row, wide): s.box(x, y, w + air + 1, ch + 1, TILE[c][0]); letter(s, i, x + (w + air) / 2, y + ch / 2, 3.3, INK); x += w + air; edge[r].append(x)
+    for c, x, y in (('passion', edge[0][1], top + ch), ('growth', edge[1][2], top + ch), ('wonder', edge[1][0], top + 2 * ch), ('calm', edge[2][2], top + 2 * ch)): tile(s, c, x - 44, y - 44, 88)
+    # 2-3: opening
+    s = pair(d); s.box(0, 0, W, H, TILE['passion'][0]); flower(s, 'passion', 470, 900, 2050, frame=(0, 0, W, H)); s.box(W, 0, W, H, INK)
+    for n in range(8): tile(s, ROW[n % 7], W + n * 150, 0, 150)
+    s.words('A design\nfest in\nseven\ncolours', HEAD, 300, W + 78, 236, PAPER, lh=.86, ls=-.02)
+    for n, (h, b) in enumerate((('When', '21 and 22 October\n2026'), ('Where', 'East Delhi Campus,\nNew Delhi'), ('My part', 'Visual Head. I led\na team of four.'))): s.box(W + 84 + n * 352, 1380, 328, 3, PAPER); s.words(h, BOLD, 34, W + 84 + n * 352, 1396, PAPER, lh=1.35); s.words(b, TEXT, 34, W + 84 + n * 352, 1442, '#C9C7C2', lh=1.3)
+    spread(d, photo(z + 'wordmark-3.jpg'))                                                                # 4-5
+    s = pair(d); s.box(0, 0, 600, 792, INK); s.words('Every tile\npairs a\ncolour with\na flower', HEAD, 106, 48, 44, PAPER, lh=.94, ls=-.02); s.words('No two tiles are the same, just\nas no two designers feel the\nsame way.', TEXT, 34, 48, 618, '#C9C7C2', lh=1.3)      # 6-7
+    for n, c in enumerate(ROW, 1): x, y = n % 4 * 600, n // 4 * 792; tile(s, c, x, y, 600, 792, size=.68); s.words(c.capitalize(), HEAD, 84, x + 40, y + 28, INK, lh=1, ls=-.02); s.words(TILE[c][2], SEMI, 34, x + 40, y + 792 - 76, INK, lh=1.2)
+    s = pair(d); s.box(0, 0, 2 * W, H, INK)                                                               # 8-9
+    for i, n in enumerate(('designathon', 'glass', 'scrap', 'gear', 'kirigami', 'wallcarpet', 'concept')): s.pic(photo(f'{z}posters/{n}.webp'), i // 4 * W + 75 + i % 2 * 550, 60 + i % 4 // 2 * 757, 500, 707, q=88)
+    s.words('Seven\nevents,\nseven\nposters', HEAD, 138, W + 75 + 550, 60 + 757 + 707 - 4 * 138 * .94 - 2, PAPER, lh=.94, ls=-.02)
+    s = pair(d); s.box(0, 0, W, H, INK); s.whole(photo(z + 'works/main-poster.webp'), 60, 60, W - 120, H - 120); s.fill(photo(z + 'city-light.jpg'), W, 0, W, H, px=.435)      # 10-11
+    spread(d, photo(z + 'photo-frame.jpg'), py=.35)                                                       # 12-13
+    s = pair(d); s.box(0, 0, W, H, '#060607'); s.pic(photo(z + 'id-cards.jpg'), 0, H - 1026, W, 1026); s.words('Who is who', HEAD, 210, 60, 56, PAPER, lh=.94, ls=-.02); s.words('The colour of the ID card tells you who someone is.', TEXT, 40, 66, 290, '#C9C7C2', lh=1.35, width=760); s.fill(photo(z + 't-shirt.jpg'), W, 0, W, H)      # 14-15
+    s = pair(d); s.box(0, 0, 2 * W, H, INK)                                                               # 16-17: every picture whole, one gap everywhere, nothing over the fold
+    for x0, side in ((18, GRID[0]), (W + 18, GRID[1])):
+        for n, x, y, w, h in side: s.pic(photo(f'{z}{"pieces" if os.path.exists(f"{ROOT}/media/{z}pieces/{n}.webp") else "works"}/{n}.webp'), x0 + x, 18 + y, w, h, q=90)
+    s = pair(d); st = photo(z + 'works/stickers.webp'); s.box(0, 0, W, H, '#%02X%02X%02X' % st.getpixel((6, 6))); s.whole(st, 0, 0, W, H); s.box(W, 0, W, H, TILE['warmth'][0])      # 18-19
+    s.words('118', HEAD, 800, W + 50, 30, INK, lh=.84, ls=-.03); s.words('pieces designed and tracked: posters, banners, ID cards, certificates, T-shirts, stickers, posts and films.', SEMI, 46, W + 84, 716, INK, lh=1.3, width=940)
+    for x, n, l in ((84, '7', 'events'), (600, '2', 'days')): s.box(W + x, 1020, 516, 4, INK); s.words(n, HEAD, 460, W + x - 8, 1062, INK, lh=.9, ls=-.02); s.words(l, SEMI, 46, W + x + 250, 1386, INK, lh=1.2)
+    s = Sheet(d, 1); s.box(0, 0, W, H, '#%02X%02X%02X' % photo(z + 'flowers/wonder.webp').getpixel((8, 8))); flower(s, 'wonder', 760, 620, 1780, frame=(0, 0, W, H))      # 20
+    s.words('Feel the\nunseen', HEAD, 230, 60, 1060, PAPER, lh=.88, ls=-.02); s.words('Saikiran', NAME, 62, 66, 1490, PAPER, lh=1, ls=-.03); s.words('saikiran9185.github.io', SEMI, 32, 1136, 1506, PAPER, lh=1, right=True)
+GRID = ([('tote-bag', 0, 815, 536.6, 491.1), ('way-designathon-right', 554.6, 1204.6, 609.4, 343.4), ('close-glass', 554.6, 494.6, 609.4, 692), ('title-gear-carnage', 0, 1324.1, 536.6, 223.9), ('postcard-front', 0, 0, 713.5, 476.6), ('close-designathon', 731.5, 0, 432.5, 476.6), ('web-kirigami-workshop', 0, 494.6, 536.6, 302.4)],
+        [('banner-10', 0, 1209.7, 336.9, 338.3), ('card-dark-1', 0, 306.8, 540.5, 361.8), ('close-kirigami', 558.5, 0, 605.5, 668.6), ('title-concept-to-reality', 354.9, 1209.7, 809.1, 338.3), ('web-scrap-to-sculpture', 269.6, 686.6, 894.4, 505.1), ('standee', 0, 686.6, 251.6, 505.1), ('close-gear', 0, 0, 540.5, 288.8)])
 
 def pramaan(d):
     bg, fg = '#433270', '#FFFFFF'

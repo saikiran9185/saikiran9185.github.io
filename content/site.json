@@ -229,13 +229,14 @@
     },
     {
       "id": "synesthesia",
-      "pages": 12,
+      "pages": 20,
       "ext": "webp",
       "photo": "media/synesthesia/stick-it-on.webp",
       "pos": "50% 62%",
       "bg": "#00C6B4",
-      "v": 1798816795,
-      "pdf": 4.9
+      "v": 1798819493,
+      "pdf": 8.7,
+      "spine": "#121315"
     },
     {
       "id": "pramaan",

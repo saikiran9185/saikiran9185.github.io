@@ -171,7 +171,7 @@ The button opens `magazine/?p=<project>`, where the project's magazine is a 3D o
 
 **Download PDF:** every magazine has a PDF, `media/magazines/<project>/<project>.pdf`. `pdf` in `issues` is its size in MB; without it the button is not shown.
 On these PDFs two pages lie side by side, like the open magazine, so no picture is cut at the fold. `magazine/make/make-magazines.py` makes them
-(`pip install pymupdf pillow fonttools`, then `python magazine/make/make-magazines.py ruby`). It also draws the pages of the five simple magazines
+(`pip install pymupdf pillow fonttools`, then `python magazine/make/make-magazines.py ruby`). It also draws the pages of five magazines
 (RUBY, Réal, Synesthesia, Pramaan, DielineForge), so the PDF and the 3D magazine always match. One push on a trackpad turns one page.
 
 **Put your own magazine in:** design it at 225 x 297 mm with 8, 12, 16, 20 or 24 pages, export a PDF, name it after the
@@ -183,7 +183,7 @@ In `content/site.json`:
 - `issues`: the products on the front page, in order. `pages` is the number of pages, `ext` the picture type,
   `photo` the product photo, `bg` the colour behind it, `fit` is `object` (whole object on colour) or `bottom`.
   The same photo is used in "Next project". `size` is the page size in mm if it is not 225 x 297 (Euro Feast is `[297, 420]`).
-  Leave `pages` out for a project without a magazine (Zova).
+  Leave `pages` out for a project without a magazine (Zova). `spine` is the colour of the back of the 3D magazine; without it, it is taken from the cover.
   `fold` adds a fold-out in the middle of a magazine (Euro Feast): `at` is its left page (an even number), `flap` the width of one flap in mm,
   `back` the colour of the outside of the flaps. The two centre pages are normal pages; the flaps are `fold-left` and `fold-right` in the same folder.
 - Clicking a card opens the project. The small magazine on the photo and the **Open the magazine** button open the magazine.

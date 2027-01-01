@@ -54,7 +54,7 @@ async function boot() {
   // The fold-out: `at` is its left page, `flap` the width of a flap in mm, `back` the colour of the outside of the flaps.
   const fold = issue.fold && { at: issue.fold.at, w: H * issue.fold.flap / issue.size[1], back: issue.fold.back || '#ffffff', src: (side) => src(1).replace('/01.', side < 0 ? '/fold-left.' : '/fold-right.') };
 
-  try { read({ count, src, fold }); } catch (err) {
+  try { read({ count, src, fold, back: issue.spine }); } catch (err) {
     console.error(err);
     document.body.classList.add('plain');
     $('#flat').hidden = false;
@@ -84,7 +84,7 @@ function share(issue, project) {
   box.onclick = (e) => { if (e.target === box) box.close(); };
 }
 
-function read({ count, src, fold }) {
+function read({ count, src, fold, back }) {
   const L = Math.ceil(count / 2);                       // sheets; sheet k carries pages 2k+1 (front) and 2k+2 (back)
   const TH = clamp(.1 / L, .0035, .014);                // distance between sheets in the pile
 
@@ -286,7 +286,8 @@ function read({ count, src, fold }) {
     for (let d = 0; d <= reach; d++) { fetchPage(at + 1 + d); fetchPage(at - d); }
     for (const [n, r] of tex) if (Math.abs(n - at) > reach + 6) { target(n).material.map = paper; r.t?.dispose(); tex.delete(n); }
   }
-  function tintSpine(im) {
+  function tintSpine(im) {                             // the colour of the left edge of the cover, or `spine` in `issues`
+    if (back) { spine.material.color = new Color(back); return; }
     const c = document.createElement('canvas'); c.width = 1; c.height = 1;
     const g = c.getContext('2d', { willReadFrequently: true });
     g.drawImage(im, 0, im.naturalHeight * .4, im.naturalWidth * .02, im.naturalHeight * .5, 0, 0, 1, 1);
