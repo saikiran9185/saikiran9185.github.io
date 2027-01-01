@@ -1,6 +1,6 @@
 // The shape of the T-shirt and the list of stickers. shirt.bin.gz holds every column as steps from the row above it, low bytes first; that packs three times smaller.
 import list from './list.json';
-const file = await fetch('shirt.bin.gz'); if (!file.ok) throw new Error('shirt.bin.gz');
+const file = await (window.shirtFile || fetch('shirt.bin.gz')); if (!file.ok) throw new Error('shirt.bin.gz');
 const raw = new Uint8Array(await new Response(file.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), TYPE = { int16: Int16Array, int8: Int8Array, uint16: Uint16Array, uint8: Uint8Array };
 export const shape = {}; let at = 0;
 for (const [name, type, wide, n] of list.shape) {

@@ -14,7 +14,8 @@ export function decode() {
 export function makeShirt(env, tint) {
   const m = decode(), g = new THREE.BufferGeometry(); g.setAttribute('position', BA(m.pos, 3)); g.setAttribute('normal', BA(m.nor, 3)); g.setAttribute('uv', BA(m.uv, 2)); const aoOut = new Uint8Array(m.ao.length / 2), aoIn = new Uint8Array(aoOut.length); for (let i = 0; i < aoOut.length; i++) { aoOut[i] = m.ao[2 * i]; aoIn[i] = m.ao[2 * i + 1]; }
   g.setAttribute('ao', new THREE.BufferAttribute(aoOut, 1, true)); g.setIndex(BA(m.idx, 1));
-  const bvh = new MeshBVH(g), cloth = { bvh, index: g.index.array, pos: m.pos, nor: m.nor, uv: m.uv }; cloth.pattern = new Pattern(cloth, m.weld, 1.72 * SC, 0.754 * SC);
+  // what the pointer and the stickers need; made when it is first asked for. The tree sorts the triangles, so it always comes before the pattern
+  let bvh = null, pattern = null; const cloth = { get bvh() { return bvh ??= new MeshBVH(g); }, get pattern() { if (!pattern) { cloth.bvh; pattern = new Pattern(cloth, m.weld, 1.72 * SC, 0.754 * SC); } return pattern; }, index: g.index.array, pos: m.pos, nor: m.nor, uv: m.uv };
   // inside of the cloth, plus the cut edge at the hems and collar, so it has a real thickness
   const TH = 0.0017 * SC, N = aoOut.length, ix = g.index.array, seen = new Map();
   for (let t = 0; t < ix.length; t += 3) for (let k = 0; k < 3; k++) { const a = m.weld[ix[t + k]], b = m.weld[ix[t + (k + 1) % 3]], K = a < b ? a * 65536 + b : b * 65536 + a, s = seen.get(K); if (s) s[2]++; else seen.set(K, [ix[t + k], ix[t + (k + 1) % 3], 1]); }

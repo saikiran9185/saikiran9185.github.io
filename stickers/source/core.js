@@ -1,40 +1,8 @@
-// Pure maths: the 5 wiggle bones, and wrapping a flat sticker over cloth.
+// Pure maths: wrapping a flat sticker over cloth.
 import { Vector3, Ray, DoubleSide, Triangle } from 'three';
 const V = () => new Vector3();
 export const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 export const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-export const TUNE = { centreK: 300, centreC: 24, tipK: 170, tipC: 9.5, follow: 0.55, droop: 0.12, curl: 0.34 };
-
-// bones: 0 centre, 1 right, 2 left, 3 top, 4 bottom
-export class Rig {
-  constructor(w, h) { this.w = w; this.h = h; this.p = [V(), V(), V(), V(), V()]; this.v = [V(), V(), V(), V(), V()]; this._a = V(); this._g = V(); this._d = V(); }
-  set(points) { points.forEach((q, i) => { this.p[i].copy(q); this.v[i].set(0, 0, 0); }); }
-  step(dt, c, u, v, n, calm = 1) {
-    const T = TUNE, { p, v: vel, _a: a, _g: g, _d: d } = this, sub = Math.max(1, Math.ceil(dt / (1 / 240))), h = dt / sub;
-    for (let k = 0; k < sub; k++) {
-      a.copy(c).sub(p[0]).multiplyScalar(T.centreK).addScaledVector(vel[0], -T.centreC * calm);
-      vel[0].addScaledVector(a, h); p[0].addScaledVector(vel[0], h);
-      const speed = Math.min(1, vel[0].length() / 14);
-      for (let i = 1; i < 5; i++) {
-        const ax = i < 3 ? u : v, half = (i < 3 ? this.w : this.h) / 2, sg = i % 2 ? 1 : -1;
-        g.copy(p[0]).addScaledVector(ax, sg * half).addScaledVector(n, -half * (T.droop + T.curl * speed));
-        d.copy(vel[i]).addScaledVector(vel[0], -T.follow);
-        a.copy(g).sub(p[i]).multiplyScalar(T.tipK).addScaledVector(d, -T.tipC * calm);
-        vel[i].addScaledVector(a, h); p[i].addScaledVector(vel[i], h);
-        d.copy(p[i]).sub(p[0]); const L = d.length() || 1e-6, M = clamp(L, half * 0.72, half * 1.22);
-        // a tip may swing at most ~47 degrees from flat, so the sticker bends but never folds shut
-        const f = d.dot(ax) * sg / L; if (f < 0.68) { d.addScaledVector(ax, -d.dot(ax)); const q = d.length() || 1e-6; d.multiplyScalar(0.733 * M / q).addScaledVector(ax, sg * 0.68 * M); p[i].copy(p[0]).add(d); vel[i].lerp(vel[0], 0.12); } else if (M !== L) { d.multiplyScalar(M / L); p[i].copy(p[0]).add(d); }
-      }
-    }
-  }
-  // smooth sheet through the five bones; s,t run -1..1
-  at(s, t, out) {
-    const [C, R, L, T, B] = this.p, s1 = s / 2, s2 = s * s / 2, t1 = t / 2, t2 = t * t / 2;
-    for (const k of ['x', 'y', 'z']) out[k] = C[k] + (R[k] - L[k]) * s1 + (R[k] + L[k] - 2 * C[k]) * s2 + (T[k] - B[k]) * t1 + (T[k] + B[k] - 2 * C[k]) * t2;
-    return out;
-  }
-}
-
 const ray = new Ray(), A = V(), Bv = V(), Cv = V(), nA = V(), nB = V(), nC = V();
 export function castCloth(cloth, o, dir, far) {
   ray.origin.copy(o); ray.direction.copy(dir);

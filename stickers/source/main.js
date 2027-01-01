@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { Rig, wrap, castCloth, softNormal, slap, smooth, clamp } from './core.js';
+import { wrap, castCloth, softNormal, slap, smooth, clamp } from './core.js';
 import { makeShirt } from './shirt.js';
 import data from './files.js';
 import more from './more.json';
@@ -9,11 +9,11 @@ import { Name, lettersReady } from './names.js';
 
 const V3 = THREE.Vector3, v3 = (x, y, z) => new V3(x, y, z), $ = q => document.querySelector(q);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches ? 3 : 1;
-const canvas = $('#c'), over = $('#bones'), octx = over.getContext('2d');
+const canvas = $('#c'), breathe = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); });      // the start goes in small steps, so the page around it never stands still
 const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: location.hash.includes('test') });
-R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.NoToneMapping;
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.NoToneMapping; await breathe();
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
-const pm = new THREE.PMREMGenerator(R); const env = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+const pm = new THREE.PMREMGenerator(R); const env = pm.fromScene(new RoomEnvironment(), 0.04).texture; await breathe();
 scene.add(new THREE.AmbientLight(0xffffff, Math.PI * 0.5));
 const key = new THREE.DirectionalLight(0xffffff, Math.PI * 0.62); key.position.set(-4.5, 6.5, 10); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
 Object.assign(key.shadow.camera, { left: -11, right: 11, top: 7.6, bottom: -7.6, near: 1, far: 24 }); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02; key.shadow.radius = 5; scene.add(key);
@@ -21,7 +21,7 @@ for (const [x, y, z, i] of [[7, 3, -5, 3.2], [-7, 2, -5, 3.2], [0, 8, -3, 1.6]])
 
 // ---- T-shirt
 const BLACK = '#201e21', WHITE = '#f2f1ee', { main, shirt, cloth, setColour, role, twin, rail, ready: shirtReady } = makeShirt(env, BLACK), HY = main.carry.position.y;
-const board = new THREE.Group(), ZB = -2.4; scene.add(board);
+await breathe(); const board = new THREE.Group(), ZB = -2.4; scene.add(board);
 // One T-shirt for every role, in a ring on a rail. The one in the middle is big, its two neighbours look in from the sides, smaller and further back. At the last stop all of them hang side by side.
 const LIST = roles.list, N = LIST.length, mod = i => ((i % N) + N) % N, BACK = 1.2, SMALL = .74, ring = d => d - N * Math.round(d / N);
 const T = LIST.map((r, i) => { const t = i ? twin() : main; Object.assign(t, { i, sw: { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0 } }); role(t.uni, r.name); scene.add(t.carry); return t; });
@@ -33,19 +33,19 @@ const wall = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), new THREE.ShadowMat
 
 // ---- Stickers
 const NX = 30, NY = 30, NV = (NX + 1) * (NY + 1), ST = [], tmp = v3(), tq = v3(), m4 = new THREE.Matrix4();
-const time = { value: 0 }; let order = 1;
+const time = { value: 0 }; let order = 1, begun = false;
 const PLACE = data.stickers.map(d => d.id), LOOKS = Object.fromEntries(data.stickers.map(d => [d.id, [d, ...(more[d.id] || [])]])), pics = new Map();
 function picture(id) { // every picture is loaded once and shared
-  let p = pics.get(id); if (p) return p; const img = new Image(), tex = new THREE.Texture(img); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; p = { tex, alpha: null }; pics.set(id, p);
-  p.ready = new Promise((ok, no) => { img.onload = () => { tex.needsUpdate = true; const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, 64, 64); p.alpha = x.getImageData(0, 0, 64, 64).data; ok(); }; img.onerror = () => { pics.delete(id); no(new Error(id)); }; }); img.src = `${id}.webp`; return p;
+  let p = pics.get(id); if (p) return p; const img = new Image(), tex = new THREE.Texture(img); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; p = { tex, edge: null }; pics.set(id, p);
+  Object.defineProperty(p, 'alpha', { get() { if (!p.edge) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, 64, 64); p.edge = x.getImageData(0, 0, 64, 64).data; } return p.edge; } });
+  img.src = `${id}.webp`; p.ready = img.decode().then(async () => { tex.needsUpdate = true; if (begun) { await breathe(); R.initTexture(tex); } }, () => { pics.delete(id); throw new Error(id); }); return p;
 }
 class Sticker {
   constructor(d, place, look = 0) {
     Object.assign(this, { d, place, look, home: true, on: -1, z: 1, pu: [0, 0], w: d.w, h: d.h, state: 'rest', t: 9, order: order++, hover: 0, hv: 0, over: false, ang: 0, base: 0, life: 0, hx: 0, hy: 0, kx: 0, ky: 0 });
-    this.rig = new Rig(d.w, d.h); this.Q = new Float32Array(NV * 3); this.N = new Float32Array(NV * 3); this.F = new Float32Array(NV * 3); this.s = new Float32Array(NV); this.r = new Float32Array(NV);
-    const g = this.g = new THREE.BufferGeometry(), uv = [], ix = [], li = [];
-    for (let y = 0; y <= NY; y++) for (let x = 0; x <= NX; x++) { uv.push(x / NX, 1 - y / NY); if (x < NX && y < NY) { const a = y * (NX + 1) + x, b = a + NX + 1; ix.push(a, b, a + 1, b, b + 1, a + 1); if (!(x % 2) && !(y % 2)) { const e = Math.min(2, NX - x), f = Math.min(2, NY - y) * (NX + 1); li.push(a, a + e, a, a + f, a + e, a + f); } } }
-    for (let x = 0; x < NX; x += 2) li.push(NY * (NX + 1) + x, NY * (NX + 1) + x + 2); for (let y = 0; y < NY; y += 2) li.push(y * (NX + 1) + NX, (y + 2) * (NX + 1) + NX);
+    this.c = v3(); this.bend = this.out = 0; this.Q = new Float32Array(NV * 3); this.N = new Float32Array(NV * 3); this.F = new Float32Array(NV * 3); this.s = new Float32Array(NV); this.r = new Float32Array(NV);
+    const g = this.g = new THREE.BufferGeometry(), uv = [], ix = [];
+    for (let y = 0; y <= NY; y++) for (let x = 0; x <= NX; x++) { uv.push(x / NX, 1 - y / NY); if (x < NX && y < NY) { const a = y * (NX + 1) + x, b = a + NX + 1; ix.push(a, b, a + 1, b, b + 1, a + 1); } }
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NV * 3), 3).setUsage(THREE.DynamicDrawUsage)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(NV * 3), 3));
     this.pic = picture(d.id); this.tex = this.pic.tex; this.ready = this.pic.ready;
     this.u = { uLife: { value: 0 }, uTime: time, uFront: { value: 0 } };
@@ -64,10 +64,9 @@ class Sticker {
           #include <opaque_fragment>`); };
     this.mesh = new THREE.Mesh(g, m); this.mesh.frustumCulled = false; this.mesh.castShadow = this.mesh.receiveShadow = true;
     this.mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: this.tex, alphaTest: 0.5, side: THREE.DoubleSide });
-    this.wire = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.45, depthTest: true })); this.wire.geometry.setAttribute('position', g.attributes.position); this.wire.geometry.setIndex(li); this.wire.frustumCulled = false; this.wire.visible = false; this.wire.renderOrder = 99; this.mesh.add(this.wire);
     this.parent = null; ST.push(this);
   }
-  gone() { this.mesh.removeFromParent(); this.g.dispose(); this.m.dispose(); this.mesh.customDepthMaterial.dispose(); this.wire.geometry.dispose(); ST.splice(ST.indexOf(this), 1); }
+  gone() { this.mesh.removeFromParent(); this.g.dispose(); this.m.dispose(); this.mesh.customDepthMaterial.dispose(); ST.splice(ST.indexOf(this), 1); }
   attach(par) { if (this.parent) this.parent.remove(this.mesh); this.parent = par; par.add(this.mesh); }
   lay(par, p, n, ang, pu = [0, 0]) { // work out where every point of the sticker ends up; p,n in par space; pu is the point it is held by, from the middle
     const cloth_ = par !== board, W = this.w * (cloth_ ? 1 : this.z), HH = this.h * (cloth_ ? 1 : this.z), press = [pu[0] * W, pu[1] * HH], [u, v] = frame(n, ang); let nn = n; this.spot = p.clone(); this.level = 0; if (cloth_) for (const o of ST) if (o !== this && o.on === this.on && o.state !== 'held' && o.spot && o.spot.distanceTo(p) < (Math.hypot(o.w, o.h) + Math.hypot(this.w, this.h)) * 0.45) this.level = Math.max(this.level, o.level + 1);
@@ -77,22 +76,24 @@ class Sticker {
     this.attach(par); this.m.polygonOffsetFactor = -1 - (this.order % 40) * 0.25; this.m.polygonOffsetUnits = -2 - (this.order % 40) * 2; this.mesh.renderOrder = this.order; this.radii([pu[0] * this.w, pu[1] * this.h]);
   }
   radii([px, py]) { const m = Math.max(this.w, this.h); for (let j = 0, k = 0; j <= NY; j++) for (let i = 0; i <= NX; i++, k++) this.r[k] = Math.hypot((i / NX - 0.5) * this.w - px, (0.5 - j / NY) * this.h - py) / m; }
-  bonePoint(b, out) { const [i, j] = [[NX / 2, NY / 2], [NX, NY / 2], [0, NY / 2], [NX / 2, 0], [NX / 2, NY]][b]; return out.fromBufferAttribute(this.g.attributes.position, j * (NX + 1) + i).applyMatrix4(this.mesh.matrixWorld); }
   grab(hit) {
-    this.mesh.updateWorldMatrix(true, false); this.pu = [hit.uv.x - 0.5, hit.uv.y - 0.5]; this.z = zoom(); this.rig.w = this.w * this.z; this.rig.h = this.h * this.z; this.press = [this.pu[0] * this.rig.w, this.pu[1] * this.rig.h];
-    this.rig.set([0, 1, 2, 3, 4].map(b => this.bonePoint(b, v3()))); this.home0 = this.parent; this.QW = this.parent; this.radii([this.pu[0] * this.w, this.pu[1] * this.h]); this.order = order++; this.mesh.renderOrder = 500; this.state = 'held'; this.t = 0; this.over = false; this.on = -1; this.attach(scene); this.m.polygonOffsetFactor = -4; this.m.polygonOffsetUnits = -200; this.base = this.ang; this.swing = 0; this.sv = 0; held = this;
+    this.mesh.updateWorldMatrix(true, false); this.pu = [hit.uv.x - 0.5, hit.uv.y - 0.5]; this.z = zoom(); this.press = [this.pu[0] * this.w * this.z, this.pu[1] * this.h * this.z];
+    this.c.fromBufferAttribute(this.g.attributes.position, NY / 2 * (NX + 1) + NX / 2).applyMatrix4(this.mesh.matrixWorld); this.bend = this.out = 0; this.home0 = this.parent; this.QW = this.parent; this.radii([this.pu[0] * this.w, this.pu[1] * this.h]); this.order = order++; this.mesh.renderOrder = 500; this.state = 'held'; this.t = 0; this.over = false; this.on = -1; this.attach(scene); this.m.polygonOffsetFactor = -4; this.m.polygonOffsetUnits = -200; this.base = this.ang; this.swing = 0; this.sv = 0; held = this;
   }
-  drop() { const s = surf; this.F.set(this.g.attributes.position.array); this.rigV = this.rig.v[0].clone(); this.on = s.par === board ? -1 : s.i; m4.copy(s.par.matrixWorld).invert(); this.ang = this.base + this.swing; const p = s.p.clone().applyMatrix4(m4), n = s.n.clone().transformDirection(m4); this.lay(s.par, p, n, this.ang, this.pu); this.state = 'stick'; this.t = 0; held = null;
+  drop() { const s = surf; this.F.set(this.g.attributes.position.array); this.on = s.par === board ? -1 : s.i; m4.copy(s.par.matrixWorld).invert(); this.ang = this.base + this.swing; const p = s.p.clone().applyMatrix4(m4), n = s.n.clone().transformDirection(m4); this.lay(s.par, p, n, this.ang, this.pu); this.state = 'stick'; this.t = 0; held = null;
     if (s.par !== board) { const c = T[s.i].carry, w = T[s.i].sw; w.vx += 0.06 * (c.position.y - s.p.y) / c.scale.x; w.vy -= (s.p.x - c.position.x) / c.scale.x * 0.4; if (this.home) { this.home = false; refill(this.place, this.look + 1, s.i); } } said(this.d.name + (s.par === board ? ' back on the wall' : ` stuck on the ${LIST[s.i].name} T-shirt`)); }
   update(dt) {
     this.t += dt; const P = this.g.attributes.position.array, n = 3; let busy = true;
     const target = this.state === 'held' ? 1 : this.over ? 0.6 : this.on >= 0 ? Math.min(0.5, 0.06 + Math.abs(spin.vy) * 0.12) : 0; this.life += (target - this.life) * (1 - Math.exp(-dt * 7)); this.u.uLife.value = this.life; this.busy = this.state !== 'rest' || this.dirty || this.over || Math.abs(target - this.life) > .01 || Math.abs(this.hover) > .002 || Math.abs(this.hv) > .01;
     if (this.state === 'held') {
-      const [u, v] = frame(surf.sn, this.base + this.swing), c = tq.copy(surf.sp).addScaledVector(surf.sn, 0.62 * this.z).addScaledVector(u, -this.press[0]).addScaledVector(v, -this.press[1]).clone();
-      this.rig.step(dt, c, u, v, surf.sn, calm); keepOut(this.rig); this.u.uFront.value = 0.0007 * smooth(0, 0.12, this.t); this.QW.updateWorldMatrix(true, false);
-      for (let j = 0, k = 0; j <= NY; j++) for (let i = 0; i <= NX; i++, k++) { this.rig.at(i / NX * 2 - 1, 1 - j / NY * 2, tmp); const a = smooth(0, 1, (this.t - this.r[k] * 0.26) / 0.15); if (a < 1) { tq.fromArray(this.Q, k * n).applyMatrix4(this.QW.matrixWorld); tmp.lerpVectors(tq, tmp, a); } tmp.toArray(P, k * n); }
+      // one smooth sheet: it stays close to the hand, leans with it, and its edges bend back a little when it moves fast
+      const [u, v] = frame(surf.sn, this.base + this.swing), W = this.w * this.z, H = this.h * this.z, c = this.c, soft = k => 1 - Math.exp(-dt * k);
+      tmp.copy(c); tq.copy(surf.sp).addScaledVector(surf.sn, 0.62 * this.z).addScaledVector(u, -this.press[0]).addScaledVector(v, -this.press[1]); c.lerp(tq, soft(45)); const fast = calm > 1 ? 0 : Math.min(1, tmp.distanceTo(c) / dt / 16);
+      this.bend += (0.05 + 0.13 * fast - this.bend) * soft(12); const out = keepOut(c, u, v, W / 2, H / 2); this.out += (out - this.out) * soft(out > this.out ? 40 : 10);
+      const o = kq.copy(cam.position).sub(c).normalize().multiplyScalar(this.out).add(c).clone(), N_ = surf.sn; this.u.uFront.value = 0.0007 * smooth(0, 0.12, this.t); this.QW.updateWorldMatrix(true, false);
+      for (let j = 0, k = 0; j <= NY; j++) for (let i = 0; i <= NX; i++, k++) { const s = i / NX - 0.5, t = 0.5 - j / NY; tmp.copy(o).addScaledVector(u, s * W).addScaledVector(v, t * H).addScaledVector(N_, -2 * this.bend * (s * s * W + t * t * H)); const a = smooth(0, 1, (this.t - this.r[k] * 0.26) / 0.15); if (a < 1) { tq.fromArray(this.Q, k * n).applyMatrix4(this.QW.matrixWorld); tmp.lerpVectors(tq, tmp, a); } tmp.toArray(P, k * n); }
     } else if (this.state === 'stick') {
-      m4.copy(this.parent.matrixWorld).invert(); const T = this.t; this.u.uFront.value = T > 0.5 ? 0 : 0.0007 * Math.exp(-Math.max(0, T) * 14); this.rigV.multiplyScalar(Math.exp(-dt * 18));
+      m4.copy(this.parent.matrixWorld).invert(); const T = this.t; this.u.uFront.value = T > 0.5 ? 0 : 0.0007 * Math.exp(-Math.max(0, T) * 14);
       for (let k = 0; k < NV; k++) { const f = slap(T - this.r[k] * 0.13), q = k * n; tmp.fromArray(this.F, q).applyMatrix4(m4); const o = 1 - f; let x = (tmp.x - this.Q[q]) * o, y = (tmp.y - this.Q[q + 1]) * o, z = (tmp.z - this.Q[q + 2]) * o; const h = x * this.N[q] + y * this.N[q + 1] + z * this.N[q + 2]; if (h < 0) { x -= 2 * h * this.N[q]; y -= 2 * h * this.N[q + 1]; z -= 2 * h * this.N[q + 2]; } P[q] = this.Q[q] + x; P[q + 1] = this.Q[q + 1] + y; P[q + 2] = this.Q[q + 2] + z; }
       if (T > 0.75) { if (this.leave) return this.gone(); this.state = 'rest'; this.dirty = true; }
     } else if (this.state === 'fly') { // a long way over the wall: it stays flat, and comes a little towards the viewer
@@ -105,17 +106,17 @@ class Sticker {
     this.g.attributes.position.needsUpdate = true; this.g.computeVertexNormals(); this.g.boundingSphere = null; this.g.boundingBox = null;
   }
 }
-// a held sticker never passes through the cloth: each bone is pushed back out towards the viewer
-const kd = v3(), ko = v3(), kq = v3();
-function keepOut(rig) {
-  let push = 0; for (const t of T) { if (!t.carry.visible) continue; const k = t.carry.scale.x; m4.copy(t.turn.matrixWorld).invert(); ko.copy(cam.position).applyMatrix4(m4); for (let b = 0; b < 5; b++) { kq.copy(rig.p[b]).applyMatrix4(m4); kd.copy(kq).sub(ko); const L = kd.length(); kd.divideScalar(L); const h = castCloth(cloth, ko, kd, L + 0.14); if (h) push = Math.max(push, (L + 0.14 - h.distance) * k); } }
-  if (push > 0) for (let b = 0; b < 5; b++) { kd.copy(cam.position).sub(rig.p[b]).normalize(); rig.p[b].addScaledVector(kd, push); const f = rig.v[b].dot(kd); if (f < 0) rig.v[b].addScaledVector(kd, -f); } // the whole sticker moves together, so it never crumples
+// a held sticker never passes through the cloth: how far it has to come towards the viewer, asked at its middle and its four sides
+const kd = v3(), ko = v3(), kq = v3(), SIDES = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]];
+function keepOut(c, u, v, w, h) {
+  let push = 0; for (const t of T) { if (!t.carry.visible) continue; const k = t.carry.scale.x; m4.copy(t.turn.matrixWorld).invert(); ko.copy(cam.position).applyMatrix4(m4); for (const [x, y] of SIDES) { kq.copy(c).addScaledVector(u, x * w).addScaledVector(v, y * h).applyMatrix4(m4); kd.copy(kq).sub(ko); const L = kd.length(); kd.divideScalar(L); const q = castCloth(cloth, ko, kd, L + 0.14); if (q) push = Math.max(push, (L + 0.14 - q.distance) * k); } }
+  return push;
 }
 const Y = v3(0, 1, 0), Zm = v3(0, 0, -1);
 function frame(n, a) { const v = Y.clone().addScaledVector(n, -Y.dot(n)); if (v.lengthSq() < 1e-3) v.copy(Zm).addScaledVector(n, -Zm.dot(n)); v.normalize(); const u = v.clone().cross(n), c = Math.cos(a), s = Math.sin(a); return [u.clone().multiplyScalar(c).addScaledVector(v, s), v.clone().multiplyScalar(c).addScaledVector(u, -s)]; }
 
 // ---- pointer
-const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), spin = { y: -0.28, x: 0, vy: 0, vx: 0, down: false }; let held = null, bones = false, lastX = 0, lastY = 0, px = 0;
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), spin = { y: -0.28, x: 0, vy: 0, vx: 0, down: false }; let held = null, lastX = 0, lastY = 0, px = 0;
 const surf = { p: v3(), n: v3(0, 0, 1), sp: v3(), sn: v3(0, 0, 1), hp: v3(), hn: v3(0, 0, 1), par: board };
 function aim(e) { const r = canvas.getBoundingClientRect(); ptr.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(ptr, cam); }
 function findSurface() { // the nearest T-shirt under the pointer, or the wall
@@ -161,20 +162,20 @@ function homesNormal() {
 }
 const away = s => s.on >= 0 && !T[s.on].carry.visible, zoom = () => all() ? grid.z : 1;
 const ahead = (place, look) => LOOKS[place][look % LOOKS[place].length];
-function resize1(s, k) { s.w = s.d.w * k; s.h = s.d.h * k; s.rig.w = s.w; s.rig.h = s.h; }
+function resize1(s, k) { s.w = s.d.w * k; s.h = s.d.h * k; }
 function goHome(s, h, late) { const [x, y, a, , z = 1] = h[s.place]; s.mesh.updateWorldMatrix(true, false); const from = s.g.attributes.position.array.slice(); for (let q = 0; q < NV; q++) tmp.fromArray(from, q * 3).applyMatrix4(s.mesh.matrixWorld).toArray(s.F, q * 3); s.on = -1; s.z = z; s.ang = a; s.lay(board, v3(x, y, ZB), v3(0, 0, 1), a); s.state = 'fly'; s.t = -late; }
 // the stickers on the wall make room when all T-shirts come, and go back to their old places after that
 function rehang() { const h = homes(); let n = 0; for (const s of [...ST]) { if (s.on >= 0 || s === held || s.leave) continue; if (!s.home) s.leave = true; goHome(s, h, n++ * .012); } }
 // A place on the wall is never empty: when its sticker is on the T-shirt, the next variation pops up there. After the last one the first comes again.
-function refill(place, look, i) { const d = ahead(place, look), p = picture(d.id); picture(ahead(place, look + 1).id).ready.catch(() => {}); p.ready.then(() => { if (ST.some(s => s.place === place && s.home)) return; const h = homes(), [x, y, a, k, z = 1] = h[place], s = new Sticker(d, place, look % LOOKS[place].length); resize1(s, k); s.z = z; s.ang = a; s.wire.visible = bones; s.lay(board, v3(x, y, ZB), v3(0, 0, 1), a);
-  for (let q = 0; q < NV * 3; q += 3) { s.F[q] = x + (s.Q[q] - x) * .15; s.F[q + 1] = y + (s.Q[q + 1] - y) * .15; s.F[q + 2] = ZB + .05; } s.rigV = v3(); s.state = 'stick'; s.t = -.12; s.update(0);
+function refill(place, look, i) { const d = ahead(place, look), p = picture(d.id); picture(ahead(place, look + 1).id).ready.catch(() => {}); p.ready.then(() => { if (ST.some(s => s.place === place && s.home)) return; const h = homes(), [x, y, a, k, z = 1] = h[place], s = new Sticker(d, place, look % LOOKS[place].length); resize1(s, k); s.z = z; s.ang = a; s.lay(board, v3(x, y, ZB), v3(0, 0, 1), a);
+  for (let q = 0; q < NV * 3; q += 3) { s.F[q] = x + (s.Q[q] - x) * .15; s.F[q + 1] = y + (s.Q[q + 1] - y) * .15; s.F[q + 2] = ZB + .05; } s.state = 'stick'; s.t = -.12; s.update(0);
   const on = ST.filter(q => q.on === i && q.state === 'rest'); if (on.length > MOST) { const o = on.sort((m, n) => m.order - n.order)[0]; o.leave = true; goHome(o, h, 0); } }).catch(() => {}); }
 const MOST = 44;   // more than this on one T-shirt: the oldest one goes
 function putBack(clear) { const h = homes(); let n = 0;
   const these = all() ? () => true : i => i === mod(at.n), other = ST.some(s => s.on >= 0 && !these(s.on));      // stickers on the other T-shirts stay where they are, and then the wall does too
-  if (clear) { for (const s of [...ST]) { if ((s.on >= 0 && !these(s.on)) || (other && s.home)) continue; if (s.look || !s.home) { if (!s.home) { s.leave = true; goHome(s, h, n++ * 0.02); } else s.gone(); } } for (const id of PLACE) if (!ST.some(s => s.place === id && s.home)) { const s = new Sticker(LOOKS[id][0], id); resize1(s, h[id][3]); s.z = h[id][4] || 1; s.wire.visible = bones; s.ang = h[id][2]; s.lay(board, v3(h[id][0], h[id][1], ZB), v3(0, 0, 1), s.ang); s.state = 'rest'; s.dirty = true; } return; }
+  if (clear) { for (const s of [...ST]) { if ((s.on >= 0 && !these(s.on)) || (other && s.home)) continue; if (s.look || !s.home) { if (!s.home) { s.leave = true; goHome(s, h, n++ * 0.02); } else s.gone(); } } for (const id of PLACE) if (!ST.some(s => s.place === id && s.home)) { const s = new Sticker(LOOKS[id][0], id); resize1(s, h[id][3]); s.z = h[id][4] || 1; s.ang = h[id][2]; s.lay(board, v3(h[id][0], h[id][1], ZB), v3(0, 0, 1), s.ang); s.state = 'rest'; s.dirty = true; } return; }
   ST.forEach((s, i) => { if (s.on >= 0 || !s.home || s === held) return; const [x, y, a, k] = h[s.place]; if (first) { resize1(s, k); s.ang = a; s.lay(board, v3(x, y, ZB), v3(0, 0, 1), a); s.state = 'rest'; s.dirty = true; } else goHome(s, h, i * 0.03); }); first = false; }
-function size() { quiet = 0; const w = innerWidth, h = innerHeight, dp = Math.min(devicePixelRatio || 1, 2); R.setPixelRatio(dp); R.setSize(w, h, false); over.width = w * dp; over.height = h * dp; octx.setTransform(dp, 0, 0, dp, 0, 0); cam.aspect = w / h; 
+function size() { quiet = 0; const w = innerWidth, h = innerHeight, dp = Math.min(devicePixelRatio || 1, 2); R.setPixelRatio(dp); R.setSize(w, h, false); cam.aspect = w / h; 
   if (cam.aspect > 1.05) { cam.clearViewOffset(); cam.position.set(0, 0, 14.6); }
   else { // phone: two rows of stickers over the shirt and two under it, clear of the words on top and the buttons below
     const top = document.documentElement.classList.contains('embed') ? 40 : 74, low = 112, H0 = Math.max(7.17 / cam.aspect, 11.4 / (1 - (top + low) / h)); cam.position.set(0, 0, H0 / 2 / Math.tan(Math.PI / 12)); cam.setViewOffset(w, h, 0, 0.05 * h / H0 + (low - top) / 2, w, h); }
@@ -191,11 +192,6 @@ function layout() {
 }
 const half = back => Math.tan(cam.fov * Math.PI / 360) * (cam.position.z + back) * cam.aspect;   // half the width one sees, that far behind the T-shirt
 
-function drawBones() {
-  octx.clearRect(0, 0, innerWidth, innerHeight); if (!bones) return; const q = v3(), S = b => { q.project(cam); return [(q.x + 1) / 2 * innerWidth, (1 - q.y) / 2 * innerHeight]; };
-  for (const s of ST) { if (away(s)) continue; if (s.on >= 0) { s.bonePoint(0, q); tmp.fromArray(s.N, (NY / 2 * (NX + 1) + NX / 2) * 3).transformDirection(s.parent.matrixWorld); if (tmp.dot(cam.position.clone().sub(q)) < 0) continue; } const pts = [0, 1, 2, 3, 4].map(b => { if (s.state === 'held' && s.t > 0.4) q.copy(s.rig.p[b]); else s.bonePoint(b, q); return S(); });
-    octx.lineCap = 'round'; octx.strokeStyle = '#ff7a2f'; octx.lineWidth = s === held ? 5 : 3; for (let b = 1; b < 5; b++) { octx.beginPath(); octx.moveTo(...pts[0]); octx.lineTo(...pts[b]); octx.stroke(); } for (const p of pts) { octx.beginPath(); octx.arc(...p, s === held ? 8 : 5, 0, 7); octx.fillStyle = '#ff7a2f'; octx.fill(); octx.lineWidth = s === held ? 3 : 2; octx.strokeStyle = '#fff'; octx.stroke(); } }
-}
 let last = 0;
 function tick(now) {
   const dt = clamp((now - last) / 1000 || 0.016, 0.001, 0.033); last = now; time.value += dt;
@@ -203,12 +199,12 @@ function tick(now) {
   walk(dt); const lean = clamp(at.v * (calm > 1 ? 0 : .05), -.13, .13);
   for (const t of T) { const w = t.sw; for (const a of ['x', 'y', 'z']) { w['v' + a] += (((a === 'z' ? lean : 0) - w[a]) * (a === 'x' ? 34 : 70) - w['v' + a] * (a === 'x' ? 2.6 : 5) * calm) * dt; w[a] += w['v' + a] * dt; } placeShirt(t); }
   const A = smooth(0, 1, at.a); bar.position.y = HY + A * 6; bar.visible = A < .999; rows.position.y = (1 - A) * grid.H * 1.1; rows.visible = A > .001;
-  if (held) { const v = px / Math.max(dt, 0.008) / 1000; px = 0; held.sv += ((-clamp(v, -2.2, 2.2) * 0.22 - held.swing) * 90 - held.sv * 11 * calm) * dt; held.swing += held.sv * dt; ray.setFromCamera(ptr, cam); findSurface(); }
-  if (held) { hover(held.t); surf.sp.lerp(surf.hp, 1 - Math.exp(-dt * 30)); surf.sn.lerp(surf.hn, 1 - Math.exp(-dt * 11)).normalize(); }
+  if (held) { const v = px / Math.max(dt, 0.008) / 1000; px = 0; held.sv += ((-clamp(v, -2.2, 2.2) * 0.13 - held.swing) * 90 - held.sv * 11 * calm) * dt; held.swing += held.sv * dt; ray.setFromCamera(ptr, cam); findSurface(); }
+  if (held) { hover(held.t); surf.sp.lerp(surf.hp, 1 - Math.exp(-dt * 60)); surf.sn.lerp(surf.hn, 1 - Math.exp(-dt * 11)).normalize(); }
   for (const s of [...ST]) s.update(dt);
   // nothing moves: the shadows stay as they are, and the picture is only redrawn now and then for the shine on the stickers
   const moves = held || spin.down || flip !== null || Math.abs(spin.vy) > .002 || Math.abs(spin.x) > .0006 || T.some(({ sw: w }) => Math.abs(w.x) + Math.abs(w.y) + Math.abs(w.z) > .0006 || Math.abs(w.vx) + Math.abs(w.vy) + Math.abs(w.vz) > .002) || Math.abs(at.to - at.f) + Math.abs(at.v) + Math.abs(at.ta - at.a) > .0008 || ST.some(s => s.busy);
-  quiet = moves ? 0 : quiet + 1; R.shadowMap.autoUpdate = quiet < 4; if (quiet < 4 || (quiet % 6 === 0 && ST.some(s => s.on >= 0))) { R.render(scene, cam); drawBones(); drawn++; }
+  quiet = moves ? 0 : quiet + 1; R.shadowMap.autoUpdate = quiet < 4; if (quiet < 4 || (quiet % 6 === 0 && ST.some(s => s.on >= 0))) { R.render(scene, cam); drawn++; }
 }
 let quiet = 0, drawn = 0;
 
@@ -227,7 +223,7 @@ function label() { const r = all() ? { name: 'All teams', color: '#f3efe6' } : L
 const HINT = $('#hint').textContent;
 const face = () => aim2(at.stop > 0), aim2 = back => { const b = -0.28 + (back ? Math.PI : 0); return b + 2 * Math.PI * Math.round((spin.y - b) / 2 / Math.PI); };
 function reach(stop) { // `stop` may lie between two stops
-  if (held) return; if (typing()) { late = stop; return; } const n = clamp(Math.round(stop), 0, STOPS), was = all(); at.ta = clamp(stop - N, 0, 1); if (n < STOPS) { at.to = clamp(stop - 1, 0, N - 1); if (at.a > .985 && at.to !== at.f) { at.f = at.to; at.v = 0; } } else if (!was) back = at.stop;      // out of all of them straight to the one that was picked
+  if (held) return; if (typing()) { late = stop; return; } const n = clamp(Math.round(stop), 0, STOPS), was = all(); at.ta = clamp(stop - N, 0, 1); if (stop < STOPS) { at.to = clamp(stop - 1, 0, N - 1); if (at.a > .985 && at.to !== at.f) { at.f = at.to; at.v = 0; } } if (n === STOPS && !was) back = at.stop;      // out of all of them straight to the one that was picked
   if (n !== at.stop) { at.stop = n; flip = face(); label(); if (was !== all()) rehang(); said(all() ? 'All T-shirts' : `${LIST[Math.max(0, n - 1)].name} T-shirt${n ? '' : ', front'}`); } }
 function go(stop) { box.blur(); stop = clamp(stop, 0, STOPS); if (at.led) tell(`play-to:${stop}${all() || Math.abs(stop - at.stop) > 1 ? ':now' : ''}`); else reach(stop); }        // inside the page, the page scrolls there
 function walk(dt) { const h = dt / 4; for (let k = 0; k < 4; k++) { at.v += ((at.to - at.f) * 110 - at.v * 20) * h; at.f += at.v * h; } at.a += (at.ta - at.a) * (1 - Math.exp(-dt * 6)); if (Math.abs(at.ta - at.a) < .0005) at.a = at.ta; at.n = Math.round(at.f); }
@@ -237,14 +233,19 @@ addEventListener('message', e => { if (e.source !== parent || e.origin !== locat
 const cols = [['All black', BLACK], ['All white', WHITE]];
 cols.forEach(([n, c], i) => { const b = document.createElement('button'); b.className = 'sw'; b.style.setProperty('--c', c); b.title = b.ariaLabel = n + ' T-shirts'; b.ariaPressed = !i; b.onclick = () => { setColour(c); quiet = 0; document.querySelectorAll('.sw').forEach(x => { x.ariaPressed = x === b; }); }; $('#sw').append(b); });
 $('#prev').onclick = () => go(at.stop - 1); $('#next').onclick = () => go(at.stop + 1); $('#all').onclick = () => go(all() ? back : STOPS);
-$('#bb').onclick = e => { bones = !bones; quiet = 0; e.currentTarget.ariaPressed = bones; ST.forEach(s => { s.wire.visible = bones; }); };
 $('#rb').onclick = () => { putBack(true); said(all() ? 'All stickers are back on the wall' : 'The stickers of this T-shirt are back on the wall'); };
 $('#fb').onclick = () => { const t = Math.round((spin.y + 0.28) / Math.PI) + 1; flip = t * Math.PI - 0.28; };
 let flip = null; const base = tick; function loop(now) { if (flip !== null) { if (spin.down) flip = null; else { spin.vy = (flip - spin.y) * 6; if (Math.abs(flip - spin.y) < 0.01) flip = null; } } base(now); going = seen && !window.__hold; if (going) requestAnimationFrame(loop); }
 let seen = true, going = false;   // rests while it is scrolled out of view
 const watch = () => new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen && !going && !window.__hold) { going = true; requestAnimationFrame(loop); } }).observe(canvas);
-data.stickers.forEach(d => new Sticker(d, d.id)); T.forEach(t => { t.uni.uName.value = blank.tex; }); size(); label(); addEventListener('resize', size);
-Promise.all([shirtReady, lettersReady, ...ST.map(s => s.ready)]).then(() => { blank.draw(false); document.body.classList.add('on'); going = true; requestAnimationFrame(loop); watch(); tell('play-ready'); });
+await breathe(); data.stickers.forEach(d => new Sticker(d, d.id)); await breathe(); T.forEach(t => { t.uni.uName.value = blank.tex; }); size(); label(); addEventListener('resize', size);
+Promise.all([shirtReady, lettersReady, ...ST.map(s => s.ready)]).then(async () => {
+  blank.draw(false); const now = new Set([main.uni.uPrint, main.uni.uKnit, main.uni.uRoles].map(u => u.value)); scene.traverse(o => { if (o.material) for (const k of ['map', 'normalMap']) if (o.material[k]) now.add(o.material[k]); });
+  for (const t of now) { R.initTexture(t); await breathe(); }      // one picture at a time to the graphics card
+  await R.compileAsync(scene, cam); await breathe();
+  const parts = [main.carry, wall, ...T.slice(1).filter(t => t.carry.visible).map(t => t.carry), ...ST.map(s => s.mesh)]; parts.forEach(o => { o.visible = false; });      // and the first picture part by part, still hidden
+  for (const o of parts) { o.visible = true; if (o.isGroup || o === parts.at(-1) || o === ST[0].mesh) { R.render(scene, cam); await breathe(); } } begun = true;
+  document.body.classList.add('on'); going = true; requestAnimationFrame(loop); watch(); tell('play-ready'); await breathe(); cloth.bvh; await breathe(); cloth.pattern; });
 // the second look of every sticker is fetched once the page is calm, so it is there when a place empties
 shirtReady.then(() => setTimeout(() => PLACE.forEach(p => picture(ahead(p, 1).id).ready.catch(() => {})), 2500));
-window.__app = { scene, ST, shirt, T, surf, get grid() { return grid; }, at, go, reach, half, get X1() { return X1; }, names, blank, onName, get drawn() { return drawn; }, LOOKS, PLACE, spin, cam, R, get held() { return held; }, run: loop, homes, bones: () => $('#bb').click() };
+window.__app = { scene, ST, shirt, T, surf, get grid() { return grid; }, at, go, reach, half, get X1() { return X1; }, names, blank, onName, get drawn() { return drawn; }, LOOKS, PLACE, spin, cam, R, get held() { return held; }, run: loop, homes };

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import roles from './roles.json';
 const A = roles.name, W = 1024, Q = W / 690, H = Math.round(218 * Q), CAP = 166, TOP = 26, WIDE = 640, U = CAP / A.cap;   // the field in points: 690 x 218, capitals 166 high
-const sheet = new Image(); export const lettersReady = new Promise((ok, no) => { sheet.onload = ok; sheet.onerror = () => no(new Error('name.webp')); }); sheet.src = 'name.webp';
+const sheet = new Image(); sheet.src = 'name.webp'; export const lettersReady = sheet.decode();
 const ours = t => [...t].every(c => c === ' ' || A.glyphs[c]), other = px => `700 ${px}px system-ui, sans-serif`;
 const steps = t => { let x = 0, p = ''; const at = [0]; for (const c of t) { x += (A.kern[p + c] || 0) + (c === ' ' ? A.space : A.glyphs[c][3]); at.push(x); p = c; } return at; };
 export class Name {

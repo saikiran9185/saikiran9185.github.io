@@ -17,17 +17,18 @@ const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), smooth = (a, b, x) => { 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, TEST = !!window.__hold;
 const EMBED = document.documentElement.classList.contains('embed') && parent !== window, tell = (m) => { if (EMBED) parent.postMessage(m, location.origin); };
 
+const breathe = () => new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); });      // the start goes in small steps, so the page around it never stands still
 const canvas = $('#c'), R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: TEST });
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.NoToneMapping;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 0.5, 60);
-const env = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.03).texture;
+await breathe(); const env = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.03).texture; await breathe();
 const amb = new THREE.AmbientLight(0xffffff, Math.PI * 0.52); scene.add(amb);
 const key = new THREE.DirectionalLight(0xffffff, Math.PI * 0.6); key.position.set(-4, 7, 11); key.target.position.set(0, 0, -1.5); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
 Object.assign(key.shadow.camera, { left: -12, right: 12, top: 7, bottom: -7, near: 1, far: 34 }); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.012; key.shadow.radius = 4; scene.add(key, key.target); amb.layers.enableAll(); key.layers.enableAll();
 
 // ---- sizes. The card art is 1301 x 2076; the origin of a card is its middle
 const CW = 2, CH = CW * 2076 / 1301, SLOT = { w: 0.4, h: 0.1, y: CH / 2 - 0.25 }, LINK = 0.92, HANG = SLOT.y + SLOT.h / 2, STRAP = 0.42;
-const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(src)); i.src = src; });
+const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => i.decode().catch(() => {}).then(() => ok(i)); i.onerror = () => no(new Error(src)); i.src = src; });
 const tex = (img, rep) => { const t = new THREE.Texture(img); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = R.capabilities.getMaxAnisotropy(); if (rep) t.wrapS = THREE.RepeatWrapping; t.needsUpdate = true; return t; };
 const sheet = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
 function round(s, w, h, r, x = 0, y = 0) { const a = x - w / 2, b = y - h / 2; s.moveTo(a + r, b); s.lineTo(a + w - r, b); s.absarc(a + w - r, b + r, r, -Math.PI / 2, 0); s.lineTo(a + w, b + h - r); s.absarc(a + w - r, b + h - r, r, 0, Math.PI / 2); s.lineTo(a + r, b + h); s.absarc(a + r, b + h - r, r, Math.PI / 2, Math.PI); s.lineTo(a, b + r); s.absarc(a + r, b + r, r, Math.PI, Math.PI * 1.5); return s; }
@@ -221,9 +222,11 @@ ROLES.forEach((r, i) => { const b = document.createElement('button'); b.classNam
 $('#spin').onclick = () => spin(); $('#prev').onclick = () => next(-1); $('#next').onclick = () => next(1);
 $('#name').addEventListener('input', (e) => { write(e.target.value); if (!hero) choose(nearest(), false); }); $('#who').addEventListener('submit', (e) => { e.preventDefault(); $('#name').blur(); said(`The cards now say ${label}`); });
 
-Promise.all([load('tiles.webp'), load('word.webp'), load('word-white.svg'), document.fonts.load('100px J', 'YOUR NAME'), ...ROLES.map((r) => load(`card-${r.id}.webp`))]).then(([tiles, colour, white, , ...arts]) => {
-  const [tc, tx] = sheet(tiles.width, tiles.height); tx.drawImage(tiles, 0, 0); weave(tx, tc.width, tc.height); const tileT = tex(tc, true); write('');
-  CARDS = ROLES.map((r, i) => { const [s, L] = wordStrap(r, white, colour); return new Card(r, i, tex(arts[i]), s, L, tileT); }); size(); settle(); addEventListener('resize', size);
+Promise.all([load('tiles.webp'), load('word.webp'), load('word-white.svg'), document.fonts.load('100px J', 'YOUR NAME'), ...ROLES.map((r) => load(`card-${r.id}.webp`))]).then(async ([tiles, colour, white, , ...arts]) => {
+  const [tc, tx] = sheet(tiles.width, tiles.height); tx.drawImage(tiles, 0, 0); weave(tx, tc.width, tc.height); const tileT = tex(tc, true); write(''); await breathe();
+  const all = [], pics = [tileT, nameT]; for (const [i, r] of ROLES.entries()) { const [s, L] = wordStrap(r, white, colour), art = tex(arts[i]); all.push(new Card(r, i, art, s, L, tileT)); pics.push(s, art); await breathe(); } CARDS = all; size(); settle(); addEventListener('resize', size);
   window.__app = { CARDS, R, cam, scene, choose, spin, write, next, run: tick, get held() { return held; }, get cur() { return hero ? hero.i : -1; }, get flow() { return flow; } };
-  if (!TEST) tick(performance.now()); document.body.classList.add('on'); if (!TEST) { going = true; requestAnimationFrame(loop); watch(); } tell('play-ready');
+  for (const t of pics) { R.initTexture(t); await breathe(); }
+  for (const to of [back, null]) { R.setRenderTarget(to); const done = R.compileAsync(scene, cam); R.setRenderTarget(null); await done; await breathe(); }
+  if (!TEST) tick(performance.now()); await breathe(); document.body.classList.add('on'); if (!TEST) { going = true; requestAnimationFrame(loop); watch(); } tell('play-ready');
 });

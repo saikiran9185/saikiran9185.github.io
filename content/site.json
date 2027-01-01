@@ -3165,10 +3165,10 @@
           "shape": "4 / 3",
           "items": [
             {
-              "src": "media/synesthesia/shirt/bones.webp",
-              "alt": "A blue sticker bending in the air, with its five bones drawn in orange",
-              "lead": "It bends",
-              "text": "Each sticker has five bones, so it lags behind your hand and springs back."
+              "src": "media/synesthesia/shirt/lift.webp",
+              "alt": "A blue sticker held in the air in front of the T-shirt",
+              "lead": "It lifts",
+              "text": "Pull a sticker off the wall and it floats along with your hand."
             },
             {
               "src": "media/synesthesia/shirt/folds.webp",
