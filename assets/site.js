@@ -407,8 +407,12 @@
       case 'wordmark':    // the wordmark, drawn from its own paths. The pointer turns it into outlines, like Outline mode in Illustrator, and shows the points of the letter under it.
         return `<figure class="blk b-anat" data-src="${esc(b.src)}"><div class="wm" role="img" aria-label="${esc(b.alt)}"></div><div class="wm-row"><p class="wm-say">${esc(b.hint)}</p></div>`
           + `<ul>${b.parts.map((i) => `<li><img src="${esc(i.src)}" alt="" width="1040" height="192" loading="lazy" decoding="async"><b>${esc(i.name)}</b><p>${esc(i.text)}</p></li>`).join('')}</ul></figure>`;
-      case 'rows':        // pictures in rows, every one whole: the widths follow their own shapes, and `h` is the height of the row in squares, with room for the names. `set`: many small ones of one size in that many columns, filled from the top down, under one name; in pairs on a phone
-        return `<figure class="blk b-rows">${b.rows.map((r) => r.set ? `<figure class="rw-set" style="--h:${r.h};--n:${r.set};--k:${Math.ceil(r.items.length / r.set)}"><div>${r.items.map((i) => `<img src="${esc(i.src)}" alt="${esc(i.alt || i.caption)}" width="${i.w}" height="${i.h}" loading="lazy" decoding="async">`).join('')}</div><figcaption>${esc(r.caption)}</figcaption></figure>` : `<div class="rw" style="--h:${r.h}">${r.items.map((i) => `<figure style="--ar:${(i.w / i.h).toFixed(4)}"><img src="${esc(i.src)}" alt="${esc(i.alt || i.caption)}" width="${i.w}" height="${i.h}" loading="lazy" decoding="async"><figcaption>${esc(i.caption)}</figcaption></figure>`).join('')}</div>`).join('')}</figure>`;
+      case 'rows':        // pictures in rows, every one whole: the widths follow their own shapes, and `h` is the height of the row in squares, with room for the names
+        return `<figure class="blk b-rows">${b.rows.map((r) => `<div class="rw" style="--h:${r.h}">${r.items.map((i) => `<figure style="--ar:${(i.w / i.h).toFixed(4)}"><img src="${esc(i.src)}" alt="${esc(i.alt || i.caption)}" width="${i.w}" height="${i.h}" loading="lazy" decoding="async"><figcaption>${esc(i.caption)}</figcaption></figure>`).join('')}</div>`).join('')}</figure>`;
+      case 'boxes': {     // a bento grid that takes the shape of its pictures (boxes.js). `works` are the kinds of work with their pictures, `start` the ones on the grid at first, `n` how many boxes, `h` the height in squares.
+        const key = (d, n, p) => `<button type="button" data-d="${d}" aria-label="${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg></button>`;
+        return `<figure class="blk b-boxes" style="--h:${b.h.wide};--hp:${b.h.phone}" data-cfg="${esc(JSON.stringify({ n: b.n, start: b.start, works: b.works }))}"><div class="bx-g" role="group" aria-label="${esc(b.label)}"></div><figcaption><p class="bx-n"></p><div class="bx-b">${key('ArrowLeft', 'Another kind of work, back', 'M19 12H5M11 6l-6 6 6 6')}${key('ArrowRight', 'Another kind of work', 'M5 12h14M13 6l6 6-6 6')}${key('ArrowUp', 'Another version, back', 'M12 19V5M6 11l6-6 6 6')}${key('ArrowDown', 'Another version', 'M12 5v14M6 13l6 6 6-6')}<button type="button" class="bx-p" hidden>Pause</button></div><p class="bx-h"><span class="wide">${esc(b.hint)}</span><span class="small">${esc(b.phoneHint)}</span></p></figcaption></figure>`;
+      }
       case 'heat': {      // one square per person, like a GitHub graph
         const avg = (r) => (r.n.reduce((a, v) => a + v, 0) / r.n.length).toFixed(2);
         return `<figure class="blk b-heat">${head(b)}<table><thead><tr><th></th><th colspan="${b.rows[0].n.length}"><span>${esc(b.from)}</span><span>${esc(b.to)}</span></th><th scope="col">Average</th></tr></thead>`
@@ -933,6 +937,10 @@
       import('./anatomy.js?v=1233a').then((m) => m.start(an, JSON.parse(an.dataset.cfg), reduced)).catch((err) => console.error(err));
     });
 
+    $$('.b-boxes', root).forEach((bx) => {
+      const near = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; near.disconnect(); import('./boxes.js?v=1238a').then((m) => bx.isConnected && m.start(bx, JSON.parse(bx.dataset.cfg), { reduced, scroller: caseScroll })).catch((err) => console.error(err)); }, { root: caseScroll, rootMargin: '1400px 0px' });
+      near.observe(bx);
+    });
     $$('.b-anat', root).forEach(async (fig) => {
       const wm = $('.wm', fig), say = $('.wm-say', fig), hint = say.textContent, svg = await fetch(fig.dataset.src).then((r) => r.text());
       wm.innerHTML = svg.replace('<svg', '<svg class="wm-a"') + svg.replace('<svg', '<svg class="wm-b"');      // colour, and the same wordmark as outlines. A round light around the pointer swaps one for the other

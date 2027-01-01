@@ -2922,15 +2922,14 @@
             {
               "name": "Ridhima Aery",
               "src": "media/synesthesia/team/ridhima-aery.webp",
-              "flower": "media/synesthesia/team/trust.svg",
-              "color": "#1298FF"
+              "flower": "media/synesthesia/team/care.svg",
+              "color": "#F698FF"
             },
             {
               "name": "Shivang Patel",
-              "role": "Kirigami Coordinator. Postcards and tote bag",
               "src": "media/synesthesia/team/shivang-patel.webp",
-              "flower": "media/synesthesia/team/care.svg",
-              "color": "#F698FF"
+              "flower": "media/synesthesia/team/trust.svg",
+              "color": "#1298FF"
             }
           ]
         },
@@ -3070,327 +3069,892 @@
         },
         {
           "type": "text",
-          "title": "Where it was used",
-          "body": "On posters, banners, T-shirts and awards, and on the ground. The Designo Imprints team painted the wordmark and a long strip of colour on the path to our entrance.",
+          "title": "One look, everywhere",
+          "body": "Posters, banners, signs, wristbands, merch and awards all speak the same language. So does the ground: the Designo Imprints team painted the wordmark and a long strip of colour on the path to our entrance.",
           "big": true
         },
         {
-          "type": "rows",
-          "rows": [
+          "type": "boxes",
+          "label": "Every piece, in a grid that takes the shape of its pictures",
+          "hint": "Drag a picture sideways for another kind of work, up or down for another version. Click one to make it big.",
+          "phoneHint": "Swipe a picture sideways for another kind of work. Tap one to make it big, then swipe it any way.",
+          "n": {
+            "wide": 9,
+            "phone": 8
+          },
+          "h": {
+            "wide": 12,
+            "phone": 40
+          },
+          "start": [
+            "place",
+            "close",
+            "way",
+            "wrist",
+            "poster",
+            "cards",
+            "title",
+            "merch",
+            "tote"
+          ],
+          "works": [
             {
-              "h": 7,
+              "id": "place",
+              "label": "In place",
               "items": [
                 {
                   "src": "media/synesthesia/city-light.webp",
                   "w": 1600,
                   "h": 1200,
-                  "caption": "Poster stand, mockup"
+                  "c": "#514f47",
+                  "name": "Main poster in the street",
+                  "kind": "Mockup"
                 },
                 {
                   "src": "media/synesthesia/road.webp",
                   "w": 913,
                   "h": 1185,
-                  "caption": "Painted path, photo"
+                  "c": "#848687",
+                  "name": "Painted path",
+                  "kind": "Photo"
+                },
+                {
+                  "src": "media/synesthesia/works/notice-1.webp",
+                  "w": 1800,
+                  "h": 857,
+                  "c": "#9d9885",
+                  "name": "Notice board",
+                  "kind": "Mockup"
                 },
                 {
                   "src": "media/synesthesia/photo-frame.webp",
                   "w": 1600,
                   "h": 1161,
-                  "caption": "Photo frame, 3D render"
-                }
-              ]
-            },
-            {
-              "h": 6,
-              "items": [
+                  "c": "#687354",
+                  "name": "Photo frame",
+                  "kind": "3D render"
+                },
                 {
-                  "src": "media/synesthesia/t-shirt.webp",
-                  "w": 1600,
-                  "h": 1067,
-                  "caption": "T-shirt, mockup"
+                  "src": "media/synesthesia/works/indoor.webp",
+                  "w": 1500,
+                  "h": 1125,
+                  "c": "#888988",
+                  "name": "Poster stand",
+                  "kind": "Mockup"
+                },
+                {
+                  "src": "media/synesthesia/works/notice-2.webp",
+                  "w": 1800,
+                  "h": 857,
+                  "c": "#ac8c8f",
+                  "name": "Notice board",
+                  "kind": "Mockup"
                 },
                 {
                   "src": "media/synesthesia/roll-up.webp",
                   "w": 1600,
                   "h": 1200,
-                  "caption": "Roll-up and banner, mockup"
+                  "c": "#95938f",
+                  "name": "Roll-up and banner",
+                  "kind": "Mockup"
+                }
+              ]
+            },
+            {
+              "id": "way",
+              "label": "Direction banners",
+              "items": [
+                {
+                  "src": "media/synesthesia/pieces/way-designathon-left.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#dc9d42",
+                  "name": "Designathon",
+                  "kind": "Direction banner, left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-designathon-right.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#dc9d42",
+                  "name": "Designathon",
+                  "kind": "Direction banner, right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-glass-workshop-left.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#628e89",
+                  "name": "Glass Workshop",
+                  "kind": "Direction banner, left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-glass-workshop-right.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#628e89",
+                  "name": "Glass Workshop",
+                  "kind": "Direction banner, right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-kirigami-workshop-left.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#4e91d1",
+                  "name": "Kirigami Workshop",
+                  "kind": "Direction banner, left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-kirigami-workshop-right.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#4e91d1",
+                  "name": "Kirigami Workshop",
+                  "kind": "Direction banner, right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-scrap-to-sculpture-left.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#87a95c",
+                  "name": "Scrap to Sculpture",
+                  "kind": "Direction banner, left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-scrap-to-sculpture-right.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#87a95c",
+                  "name": "Scrap to Sculpture",
+                  "kind": "Direction banner, right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-gear-carnage-left.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#c982ad",
+                  "name": "Gear Carnage",
+                  "kind": "Direction banner, left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-gear-carnage-right.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#ca82ae",
+                  "name": "Gear Carnage",
+                  "kind": "Direction banner, right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-wall-carpet-art-left.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#c66950",
+                  "name": "Wall Carpet Art",
+                  "kind": "Direction banner, left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-wall-carpet-art-right.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#c66950",
+                  "name": "Wall Carpet Art",
+                  "kind": "Direction banner, right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-concept-to-reality-left.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#937ed0",
+                  "name": "Concept to Reality",
+                  "kind": "Direction banner, left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/way-concept-to-reality-right.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#937ed0",
+                  "name": "Concept to Reality",
+                  "kind": "Direction banner, right"
+                }
+              ]
+            },
+            {
+              "id": "wrist",
+              "label": "Wristbands",
+              "items": [
+                {
+                  "src": "media/synesthesia/pieces/wristband-black.webp",
+                  "w": 2400,
+                  "h": 191,
+                  "c": "#615d5a",
+                  "name": "Wristband",
+                  "kind": "Black"
+                },
+                {
+                  "src": "media/synesthesia/pieces/wristband-orange.webp",
+                  "w": 2400,
+                  "h": 191,
+                  "c": "#f5804b",
+                  "name": "Wristband",
+                  "kind": "Orange"
+                },
+                {
+                  "src": "media/synesthesia/pieces/wristband-amber.webp",
+                  "w": 2400,
+                  "h": 191,
+                  "c": "#f6c649",
+                  "name": "Wristband",
+                  "kind": "Amber"
+                },
+                {
+                  "src": "media/synesthesia/pieces/wristband-pink.webp",
+                  "w": 2400,
+                  "h": 191,
+                  "c": "#f0b0f4",
+                  "name": "Wristband",
+                  "kind": "Pink"
+                },
+                {
+                  "src": "media/synesthesia/pieces/wristband-blue.webp",
+                  "w": 2400,
+                  "h": 191,
+                  "c": "#58b2f4",
+                  "name": "Wristband",
+                  "kind": "Blue"
+                },
+                {
+                  "src": "media/synesthesia/pieces/wristband-green.webp",
+                  "w": 2400,
+                  "h": 191,
+                  "c": "#8abf4a",
+                  "name": "Wristband",
+                  "kind": "Green"
+                },
+                {
+                  "src": "media/synesthesia/pieces/wristband-teal.webp",
+                  "w": 2400,
+                  "h": 191,
+                  "c": "#4ccec3",
+                  "name": "Wristband",
+                  "kind": "Teal"
+                },
+                {
+                  "src": "media/synesthesia/pieces/wristband-violet.webp",
+                  "w": 2400,
+                  "h": 191,
+                  "c": "#a888f4",
+                  "name": "Wristband",
+                  "kind": "Violet"
+                },
+                {
+                  "src": "media/synesthesia/pieces/wristband-sand.webp",
+                  "w": 2400,
+                  "h": 191,
+                  "c": "#decfc0",
+                  "name": "Wristband",
+                  "kind": "Sand"
+                }
+              ]
+            },
+            {
+              "id": "merch",
+              "label": "Merch",
+              "items": [
+                {
+                  "src": "media/synesthesia/works/id-cards.webp",
+                  "w": 1600,
+                  "h": 1368,
+                  "c": "#62635f",
+                  "name": "ID cards",
+                  "kind": "Mockup"
+                },
+                {
+                  "src": "media/synesthesia/t-shirt.webp",
+                  "w": 1600,
+                  "h": 1067,
+                  "c": "#c081c4",
+                  "name": "T-shirt",
+                  "kind": "Mockup"
+                },
+                {
+                  "src": "media/synesthesia/works/stickers.webp",
+                  "w": 794,
+                  "h": 1123,
+                  "c": "#7f7b77",
+                  "name": "Sticker sheet",
+                  "kind": "A4, kiss-cut"
                 },
                 {
                   "src": "media/synesthesia/award.webp",
                   "w": 1600,
                   "h": 1200,
-                  "caption": "Award, 3D render"
+                  "c": "#acaaaf",
+                  "name": "Award",
+                  "kind": "3D render"
                 }
               ]
             },
             {
-              "h": 7,
+              "id": "title",
+              "label": "Instagram posts",
               "items": [
                 {
-                  "src": "media/synesthesia/pieces/tote-bag.webp",
-                  "w": 1200,
-                  "h": 1200,
-                  "caption": "Tote bag by Shivang Patel, mockup"
+                  "src": "media/synesthesia/pieces/title-gear-carnage.webp",
+                  "w": 1400,
+                  "h": 583,
+                  "c": "#b46c8a",
+                  "name": "Gear Carnage",
+                  "kind": "Instagram, three posts in a row"
                 },
                 {
-                  "src": "media/synesthesia/pieces/tote-print.webp",
-                  "w": 1200,
-                  "h": 1200,
-                  "caption": "Tote bag, print"
+                  "src": "media/synesthesia/pieces/title-ceramic-workshop.webp",
+                  "w": 1400,
+                  "h": 583,
+                  "c": "#ce7052",
+                  "name": "Ceramic Workshop",
+                  "kind": "Instagram, three posts in a row"
                 },
+                {
+                  "src": "media/synesthesia/pieces/title-concept-to-reality.webp",
+                  "w": 1400,
+                  "h": 583,
+                  "c": "#9676e4",
+                  "name": "Concept to Reality",
+                  "kind": "Instagram, three posts in a row"
+                },
+                {
+                  "src": "media/synesthesia/pieces/title-designathon.webp",
+                  "w": 1400,
+                  "h": 583,
+                  "c": "#eca927",
+                  "name": "Designathon",
+                  "kind": "Instagram, three posts in a row"
+                },
+                {
+                  "src": "media/synesthesia/pieces/title-glass-workshop.webp",
+                  "w": 1400,
+                  "h": 583,
+                  "c": "#729994",
+                  "name": "Glass Workshop",
+                  "kind": "Instagram, three posts in a row"
+                },
+                {
+                  "src": "media/synesthesia/pieces/title-kirigami-workshop.webp",
+                  "w": 1400,
+                  "h": 583,
+                  "c": "#3ea4c1",
+                  "name": "Kirigami Workshop",
+                  "kind": "Instagram, three posts in a row"
+                },
+                {
+                  "src": "media/synesthesia/pieces/title-scrap-to-sculpture.webp",
+                  "w": 1400,
+                  "h": 583,
+                  "c": "#76a947",
+                  "name": "Scrap to Sculpture",
+                  "kind": "Instagram, three posts in a row"
+                }
+              ]
+            },
+            {
+              "id": "poster",
+              "label": "Main poster",
+              "items": [
+                {
+                  "src": "media/synesthesia/works/main-poster.webp",
+                  "w": 1100,
+                  "h": 1556,
+                  "c": "#4a4843",
+                  "name": "Main poster",
+                  "kind": "A1 print"
+                },
+                {
+                  "src": "media/synesthesia/works/all-events.webp",
+                  "w": 1080,
+                  "h": 1350,
+                  "c": "#605d5b",
+                  "name": "All events",
+                  "kind": "Instagram post"
+                },
+                {
+                  "src": "media/synesthesia/works/banner-10.webp",
+                  "w": 1500,
+                  "h": 1500,
+                  "c": "#67625d",
+                  "name": "Wall banner",
+                  "kind": "10 × 10 ft"
+                },
+                {
+                  "src": "media/synesthesia/works/standee.webp",
+                  "w": 760,
+                  "h": 1520,
+                  "c": "#5d5854",
+                  "name": "Roll-up",
+                  "kind": "3 × 6 ft"
+                },
+                {
+                  "src": "media/synesthesia/works/first-look.webp",
+                  "w": 1080,
+                  "h": 1350,
+                  "c": "#4e4c46",
+                  "name": "First look",
+                  "kind": "Instagram post"
+                }
+              ]
+            },
+            {
+              "id": "long",
+              "label": "Long banners",
+              "items": [
+                {
+                  "src": "media/synesthesia/pieces/long-kirigami-workshop.webp",
+                  "w": 1900,
+                  "h": 374,
+                  "c": "#2693bb",
+                  "name": "Kirigami Workshop",
+                  "kind": "Long banner"
+                },
+                {
+                  "src": "media/synesthesia/pieces/long-scrap-to-sculpture.webp",
+                  "w": 1900,
+                  "h": 374,
+                  "c": "#5ea038",
+                  "name": "Scrap to Sculpture",
+                  "kind": "Long banner"
+                },
+                {
+                  "src": "media/synesthesia/pieces/long-gear-carnage.webp",
+                  "w": 1900,
+                  "h": 374,
+                  "c": "#ce7eae",
+                  "name": "Gear Carnage",
+                  "kind": "Long banner"
+                },
+                {
+                  "src": "media/synesthesia/pieces/long-wall-carpet-art.webp",
+                  "w": 1900,
+                  "h": 374,
+                  "c": "#c15230",
+                  "name": "Wall Carpet Art",
+                  "kind": "Long banner"
+                },
+                {
+                  "src": "media/synesthesia/pieces/long-concept-to-reality.webp",
+                  "w": 1900,
+                  "h": 374,
+                  "c": "#7e5bd6",
+                  "name": "Concept to Reality",
+                  "kind": "Long banner"
+                },
+                {
+                  "src": "media/synesthesia/pieces/long-designathon.webp",
+                  "w": 1900,
+                  "h": 374,
+                  "c": "#eaa21d",
+                  "name": "Designathon",
+                  "kind": "Long banner"
+                },
+                {
+                  "src": "media/synesthesia/pieces/long-glass-workshop.webp",
+                  "w": 1900,
+                  "h": 374,
+                  "c": "#568b85",
+                  "name": "Glass Workshop",
+                  "kind": "Long banner"
+                }
+              ]
+            },
+            {
+              "id": "cards",
+              "label": "Postcards",
+              "items": [
                 {
                   "src": "media/synesthesia/pieces/postcard-front.webp",
                   "w": 1350,
                   "h": 900,
-                  "caption": "Postcard by Shivang Patel, front"
-                }
-              ]
-            },
-            {
-              "h": 6,
-              "items": [
+                  "c": "#dfd6c3",
+                  "name": "Postcard, front",
+                  "kind": "By Shivang Patel"
+                },
                 {
                   "src": "media/synesthesia/pieces/postcard-back.webp",
                   "w": 1350,
                   "h": 900,
-                  "caption": "Postcard, back"
+                  "c": "#e6dcd0",
+                  "name": "Postcard, back",
+                  "kind": "By Shivang Patel"
+                },
+                {
+                  "src": "media/synesthesia/pieces/card-dark-1.webp",
+                  "w": 1350,
+                  "h": 900,
+                  "c": "#251e1d",
+                  "name": "Dark card",
+                  "kind": "Purple flower"
                 },
                 {
                   "src": "media/synesthesia/pieces/postcard-back-2.webp",
                   "w": 1350,
                   "h": 900,
-                  "caption": "Postcard, back with the black logo"
-                },
-                {
-                  "src": "media/synesthesia/pieces/wristbands.webp",
-                  "w": 1440,
-                  "h": 1200,
-                  "alt": "Nine wristbands: black with the coloured logo, and eight colours with the white logo",
-                  "caption": "Wristbands"
-                }
-              ]
-            },
-            {
-              "h": 6,
-              "items": [
-                {
-                  "src": "media/synesthesia/pieces/card-dark-1.webp",
-                  "w": 1350,
-                  "h": 900,
-                  "caption": "Dark card, purple flower"
+                  "c": "#e6dcd1",
+                  "name": "Postcard, black logo",
+                  "kind": "By Shivang Patel"
                 },
                 {
                   "src": "media/synesthesia/pieces/card-dark-2.webp",
                   "w": 1350,
                   "h": 900,
-                  "caption": "Dark card, red flower"
-                },
-                {
-                  "src": "media/synesthesia/pieces/title-banners.webp",
-                  "w": 1440,
-                  "h": 1200,
-                  "alt": "Seven banners, each with the name of one event",
-                  "caption": "Title banners"
+                  "c": "#231e18",
+                  "name": "Dark card",
+                  "kind": "Red flower"
                 }
               ]
             },
             {
-              "h": 15,
+              "id": "close",
+              "label": "Posters, up close",
               "items": [
                 {
-                  "src": "media/synesthesia/pieces/long-banners.webp",
-                  "w": 1094,
-                  "h": 1600,
-                  "caption": "Long banners for the seven events"
+                  "src": "media/synesthesia/works/close-glass.webp",
+                  "w": 1200,
+                  "h": 1360,
+                  "c": "#26a099",
+                  "name": "Glass Workshop",
+                  "kind": "Poster, up close"
                 },
                 {
-                  "src": "media/synesthesia/pieces/long-banners-qr.webp",
-                  "w": 1311,
-                  "h": 1600,
-                  "alt": "Seven long banners, each with a QR code at the right end",
-                  "caption": "The same banners with a QR code"
+                  "src": "media/synesthesia/works/close-gear.webp",
+                  "w": 1240,
+                  "h": 660,
+                  "c": "#7b3a57",
+                  "name": "Gear Carnage",
+                  "kind": "Poster, up close"
+                },
+                {
+                  "src": "media/synesthesia/works/close-designathon.webp",
+                  "w": 600,
+                  "h": 660,
+                  "c": "#c3992b",
+                  "name": "Designathon",
+                  "kind": "Poster, up close"
+                },
+                {
+                  "src": "media/synesthesia/works/close-kirigami.webp",
+                  "w": 600,
+                  "h": 660,
+                  "c": "#368bda",
+                  "name": "Kirigami Workshop",
+                  "kind": "Poster, up close"
                 }
               ]
             },
             {
-              "h": 5,
-              "set": 7,
-              "caption": "Direction banners. Each event has one for the left and one for the right.",
+              "id": "feed",
+              "label": "Instagram feed",
               "items": [
                 {
-                  "src": "media/synesthesia/pieces/way-designathon-left.webp",
-                  "w": 640,
-                  "h": 360,
-                  "alt": "Designathon, banner with an arrow to the left"
+                  "src": "media/synesthesia/works/feed-1.webp",
+                  "w": 1700,
+                  "h": 691,
+                  "c": "#26251d",
+                  "name": "Instagram feed",
+                  "kind": "Three posts in a row"
                 },
                 {
-                  "src": "media/synesthesia/pieces/way-designathon-right.webp",
-                  "w": 640,
-                  "h": 360,
-                  "alt": "Designathon, banner with an arrow to the right"
+                  "src": "media/synesthesia/works/feed-2.webp",
+                  "w": 1700,
+                  "h": 693,
+                  "c": "#2e2d27",
+                  "name": "Instagram feed",
+                  "kind": "Three posts in a row"
                 },
                 {
-                  "src": "media/synesthesia/pieces/way-glass-workshop-left.webp",
-                  "w": 640,
-                  "h": 360,
-                  "alt": "Glass Workshop, banner with an arrow to the left"
+                  "src": "media/synesthesia/works/feed-3.webp",
+                  "w": 1700,
+                  "h": 693,
+                  "c": "#37362f",
+                  "name": "Instagram feed",
+                  "kind": "Three posts in a row"
                 },
                 {
-                  "src": "media/synesthesia/pieces/way-glass-workshop-right.webp",
-                  "w": 640,
-                  "h": 360,
-                  "alt": "Glass Workshop, banner with an arrow to the right"
+                  "src": "media/synesthesia/works/feed-4.webp",
+                  "w": 1700,
+                  "h": 693,
+                  "c": "#2e2d27",
+                  "name": "Instagram feed",
+                  "kind": "Three posts in a row"
                 },
                 {
-                  "src": "media/synesthesia/pieces/way-kirigami-workshop-left.webp",
-                  "w": 640,
-                  "h": 360,
-                  "alt": "Kirigami Workshop, banner with an arrow to the left"
-                },
-                {
-                  "src": "media/synesthesia/pieces/way-kirigami-workshop-right.webp",
-                  "w": 640,
-                  "h": 360,
-                  "alt": "Kirigami Workshop, banner with an arrow to the right"
-                },
-                {
-                  "src": "media/synesthesia/pieces/way-scrap-to-sculpture-left.webp",
-                  "w": 640,
-                  "h": 360,
-                  "alt": "Scrap to Sculpture, banner with an arrow to the left"
-                },
-                {
-                  "src": "media/synesthesia/pieces/way-scrap-to-sculpture-right.webp",
-                  "w": 640,
-                  "h": 360,
-                  "alt": "Scrap to Sculpture, banner with an arrow to the right"
-                },
-                {
-                  "src": "media/synesthesia/pieces/way-gear-carnage-left.webp",
-                  "w": 640,
-                  "h": 360,
-                  "alt": "Gear Carnage, banner with an arrow to the left"
-                },
-                {
-                  "src": "media/synesthesia/pieces/way-gear-carnage-right.webp",
-                  "w": 640,
-                  "h": 360,
-                  "alt": "Gear Carnage, banner with an arrow to the right"
-                },
-                {
-                  "src": "media/synesthesia/pieces/way-wall-carpet-art-left.webp",
-                  "w": 640,
-                  "h": 360,
-                  "alt": "Wall Carpet Art, banner with an arrow to the left"
-                },
-                {
-                  "src": "media/synesthesia/pieces/way-wall-carpet-art-right.webp",
-                  "w": 640,
-                  "h": 360,
-                  "alt": "Wall Carpet Art, banner with an arrow to the right"
-                },
-                {
-                  "src": "media/synesthesia/pieces/way-concept-to-reality-left.webp",
-                  "w": 640,
-                  "h": 360,
-                  "alt": "Concept to Reality, banner with an arrow to the left"
-                },
-                {
-                  "src": "media/synesthesia/pieces/way-concept-to-reality-right.webp",
-                  "w": 640,
-                  "h": 360,
-                  "alt": "Concept to Reality, banner with an arrow to the right"
+                  "src": "media/synesthesia/works/feed-5.webp",
+                  "w": 1700,
+                  "h": 693,
+                  "c": "#212019",
+                  "name": "Instagram feed",
+                  "kind": "Three posts in a row"
                 }
               ]
             },
             {
-              "h": 5,
-              "set": 7,
-              "caption": "Room signs, A3",
+              "id": "web",
+              "label": "Website banners",
               "items": [
                 {
-                  "src": "media/synesthesia/pieces/room-designathon-left.webp",
-                  "w": 640,
-                  "h": 453,
-                  "alt": "Designathon, sign with an arrow to the left"
+                  "src": "media/synesthesia/works/web-gear-carnage.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#c674a6",
+                  "name": "Gear Carnage",
+                  "kind": "Website banner"
                 },
                 {
-                  "src": "media/synesthesia/pieces/room-designathon-right.webp",
-                  "w": 640,
-                  "h": 453,
-                  "alt": "Designathon, sign with an arrow to the right"
+                  "src": "media/synesthesia/works/web-wall-carpet-art.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#c1573b",
+                  "name": "Wall Carpet Art",
+                  "kind": "Website banner"
                 },
                 {
-                  "src": "media/synesthesia/pieces/room-glass-workshop-left.webp",
-                  "w": 640,
-                  "h": 453,
-                  "alt": "Glass Workshop, sign with an arrow to the left"
+                  "src": "media/synesthesia/works/web-concept-to-reality.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#8a72ce",
+                  "name": "Concept to Reality",
+                  "kind": "Website banner"
                 },
                 {
-                  "src": "media/synesthesia/pieces/room-glass-workshop-right.webp",
-                  "w": 640,
-                  "h": 453,
-                  "alt": "Glass Workshop, sign with an arrow to the right"
+                  "src": "media/synesthesia/works/web-designathon.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#d9912a",
+                  "name": "Designathon",
+                  "kind": "Website banner"
                 },
                 {
-                  "src": "media/synesthesia/pieces/room-kirigami-workshop-left.webp",
-                  "w": 640,
-                  "h": 453,
-                  "alt": "Kirigami Workshop, sign with an arrow to the left"
+                  "src": "media/synesthesia/works/web-glass-workshop.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#4a7c78",
+                  "name": "Glass Workshop",
+                  "kind": "Website banner"
                 },
                 {
-                  "src": "media/synesthesia/pieces/room-kirigami-workshop-right.webp",
-                  "w": 640,
-                  "h": 453,
-                  "alt": "Kirigami Workshop, sign with an arrow to the right"
+                  "src": "media/synesthesia/works/web-kirigami-workshop.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#418cd1",
+                  "name": "Kirigami Workshop",
+                  "kind": "Website banner"
                 },
                 {
-                  "src": "media/synesthesia/pieces/room-scrap-to-sculpture-left.webp",
-                  "w": 640,
-                  "h": 453,
-                  "alt": "Scrap to Sculpture, sign with an arrow to the left"
+                  "src": "media/synesthesia/works/web-scrap-to-sculpture.webp",
+                  "w": 1600,
+                  "h": 900,
+                  "c": "#7aa14b",
+                  "name": "Scrap to Sculpture",
+                  "kind": "Website banner"
+                }
+              ]
+            },
+            {
+              "id": "tote",
+              "label": "Tote bag",
+              "items": [
+                {
+                  "src": "media/synesthesia/pieces/tote-bag.webp",
+                  "w": 1400,
+                  "h": 1279,
+                  "c": "#7b746b",
+                  "name": "Tote bag",
+                  "kind": "By Shivang Patel, mockup"
                 },
                 {
-                  "src": "media/synesthesia/pieces/room-scrap-to-sculpture-right.webp",
-                  "w": 640,
-                  "h": 453,
-                  "alt": "Scrap to Sculpture, sign with an arrow to the right"
+                  "src": "media/synesthesia/pieces/tote-print.webp",
+                  "w": 1400,
+                  "h": 1400,
+                  "c": "#352f2e",
+                  "name": "Tote bag, print",
+                  "kind": "By Shivang Patel"
+                }
+              ]
+            },
+            {
+              "id": "qr",
+              "label": "Long banners with QR",
+              "items": [
+                {
+                  "src": "media/synesthesia/pieces/long-qr-wall-carpet-art.webp",
+                  "w": 2000,
+                  "h": 328,
+                  "c": "#c86142",
+                  "name": "Wall Carpet Art",
+                  "kind": "Long banner with QR"
                 },
                 {
-                  "src": "media/synesthesia/pieces/room-gear-carnage-left.webp",
-                  "w": 640,
-                  "h": 453,
-                  "alt": "Gear Carnage, sign with an arrow to the left"
+                  "src": "media/synesthesia/pieces/long-qr-concept-to-reality.webp",
+                  "w": 2000,
+                  "h": 328,
+                  "c": "#896ad9",
+                  "name": "Concept to Reality",
+                  "kind": "Long banner with QR"
                 },
                 {
-                  "src": "media/synesthesia/pieces/room-gear-carnage-right.webp",
-                  "w": 640,
-                  "h": 453,
-                  "alt": "Gear Carnage, sign with an arrow to the right"
+                  "src": "media/synesthesia/pieces/long-qr-designathon.webp",
+                  "w": 2000,
+                  "h": 330,
+                  "c": "#ecab35",
+                  "name": "Designathon",
+                  "kind": "Long banner with QR"
                 },
                 {
-                  "src": "media/synesthesia/pieces/room-wall-carpet-art-left.webp",
-                  "w": 640,
-                  "h": 453,
-                  "alt": "Wall Carpet Art, sign with an arrow to the left"
+                  "src": "media/synesthesia/pieces/long-qr-glass-workshop.webp",
+                  "w": 2000,
+                  "h": 328,
+                  "c": "#679590",
+                  "name": "Glass Workshop",
+                  "kind": "Long banner with QR"
                 },
                 {
-                  "src": "media/synesthesia/pieces/room-wall-carpet-art-right.webp",
-                  "w": 640,
-                  "h": 453,
-                  "alt": "Wall Carpet Art, sign with an arrow to the right"
+                  "src": "media/synesthesia/pieces/long-qr-kirigami-workshop.webp",
+                  "w": 2000,
+                  "h": 329,
+                  "c": "#3d99cc",
+                  "name": "Kirigami Workshop",
+                  "kind": "Long banner with QR"
                 },
+                {
+                  "src": "media/synesthesia/pieces/long-qr-scrap-to-sculpture.webp",
+                  "w": 2000,
+                  "h": 328,
+                  "c": "#6ba64a",
+                  "name": "Scrap to Sculpture",
+                  "kind": "Long banner with QR"
+                },
+                {
+                  "src": "media/synesthesia/pieces/long-qr-gear-carnage.webp",
+                  "w": 2000,
+                  "h": 328,
+                  "c": "#d485b4",
+                  "name": "Gear Carnage",
+                  "kind": "Long banner with QR"
+                }
+              ]
+            },
+            {
+              "id": "room",
+              "label": "Room signs",
+              "items": [
                 {
                   "src": "media/synesthesia/pieces/room-concept-to-reality-left.webp",
-                  "w": 640,
-                  "h": 453,
-                  "alt": "Concept to Reality, sign with an arrow to the left"
+                  "w": 1600,
+                  "h": 1132,
+                  "c": "#7664a8",
+                  "name": "Concept to Reality",
+                  "kind": "Room sign, left"
                 },
                 {
                   "src": "media/synesthesia/pieces/room-concept-to-reality-right.webp",
-                  "w": 640,
-                  "h": 453,
-                  "alt": "Concept to Reality, sign with an arrow to the right"
+                  "w": 1600,
+                  "h": 1132,
+                  "c": "#7664a8",
+                  "name": "Concept to Reality",
+                  "kind": "Room sign, right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-designathon-left.webp",
+                  "w": 1600,
+                  "h": 1132,
+                  "c": "#e2a539",
+                  "name": "Designathon",
+                  "kind": "Room sign, left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-designathon-right.webp",
+                  "w": 1600,
+                  "h": 1132,
+                  "c": "#e2a539",
+                  "name": "Designathon",
+                  "kind": "Room sign, right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-glass-workshop-left.webp",
+                  "w": 1600,
+                  "h": 1132,
+                  "c": "#6b8b86",
+                  "name": "Glass Workshop",
+                  "kind": "Room sign, left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-glass-workshop-right.webp",
+                  "w": 1600,
+                  "h": 1132,
+                  "c": "#6b8b86",
+                  "name": "Glass Workshop",
+                  "kind": "Room sign, right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-kirigami-workshop-left.webp",
+                  "w": 1600,
+                  "h": 1132,
+                  "c": "#5198bd",
+                  "name": "Kirigami Workshop",
+                  "kind": "Room sign, left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-kirigami-workshop-right.webp",
+                  "w": 1600,
+                  "h": 1132,
+                  "c": "#5198bd",
+                  "name": "Kirigami Workshop",
+                  "kind": "Room sign, right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-scrap-to-sculpture-left.webp",
+                  "w": 1600,
+                  "h": 1132,
+                  "c": "#7ca34e",
+                  "name": "Scrap to Sculpture",
+                  "kind": "Room sign, left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-scrap-to-sculpture-right.webp",
+                  "w": 1600,
+                  "h": 1132,
+                  "c": "#7ca34e",
+                  "name": "Scrap to Sculpture",
+                  "kind": "Room sign, right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-gear-carnage-left.webp",
+                  "w": 1600,
+                  "h": 1132,
+                  "c": "#bd5898",
+                  "name": "Gear Carnage",
+                  "kind": "Room sign, left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-gear-carnage-right.webp",
+                  "w": 1600,
+                  "h": 1132,
+                  "c": "#bd5899",
+                  "name": "Gear Carnage",
+                  "kind": "Room sign, right"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-wall-carpet-art-left.webp",
+                  "w": 1600,
+                  "h": 1132,
+                  "c": "#ae573f",
+                  "name": "Wall Carpet Art",
+                  "kind": "Room sign, left"
+                },
+                {
+                  "src": "media/synesthesia/pieces/room-wall-carpet-art-right.webp",
+                  "w": 1600,
+                  "h": 1132,
+                  "c": "#ae573f",
+                  "name": "Wall Carpet Art",
+                  "kind": "Room sign, right"
                 }
               ]
             }
