@@ -3000,7 +3000,7 @@
         },
         {
           "type": "text",
-          "title": "One colour and one flower for each event",
+          "at": "posters", "title": "One colour and one flower for each event",
           "body": "The colour floods the poster and its flower becomes the pattern. The grid, border and wordmark stay the same, so all the posters read as one fest.",
           "big": true
         },
@@ -3050,7 +3050,7 @@
         },
         {
           "type": "text",
-          "title": "Anatomy of the wordmark",
+          "at": "wordmark", "title": "Anatomy of the wordmark",
           "body": "Every letter has a different voice: pixel, slab, condensed or hand-drawn. Together they spell one name.",
           "big": true
         },
@@ -3079,7 +3079,7 @@
         },
         {
           "type": "text",
-          "title": "One look, everywhere",
+          "at": "grid", "title": "One look, everywhere",
           "body": "Posters, banners, signs, wristbands, merch and awards all speak the same language. So does the ground: the Designo Imprints team painted the wordmark and a long strip of colour on the path to our entrance.",
           "big": true
         },
@@ -3972,7 +3972,7 @@
         },
         {
           "type": "text",
-          "title": "Who is who",
+          "at": "id-cards", "title": "Who is who",
           "body": "The ID card colour tells you who someone is. Pull a card, click it to bring it closer, or type your name on it.",
           "big": true
         },
@@ -3996,7 +3996,7 @@
         },
         {
           "type": "text",
-          "title": "Stick it on",
+          "at": "stickers", "title": "Stick it on",
           "body": "We designed fourteen stickers, and a T-shirt for every role. Pull a sticker and drop it on the shirt: a new one takes its place on the wall. Then scroll to the next T-shirt. Each one keeps its own stickers, and at the end they all hang together.",
           "big": true
         },

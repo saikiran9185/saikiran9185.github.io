@@ -382,7 +382,7 @@
     const cap = b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : '';
     switch (b.type) {
       case 'text':
-        return `<section class="blk b-text${b.big ? ' big' : ''}"><h3>${esc(b.title || '')}</h3>${b.body ? `<p>${esc(b.body)}</p>` : ''}</section>`;
+        return `<section class="blk b-text${b.big ? ' big' : ''}"${b.at ? ` data-at="${esc(b.at)}"` : ''}><h3>${esc(b.title || '')}</h3>${b.body ? `<p>${esc(b.body)}</p>` : ''}</section>`;
       case 'quote':
         return `<blockquote class="blk b-quote">${esc(b.text)}</blockquote>`;
       case 'flow':      // full-width pictures, one under the other, never cropped
@@ -734,6 +734,18 @@
     } catch { /* sandboxed */ }
     observeBlocks();
     onCaseScroll();
+  }
+
+  // A link to one section, used by the small works on itch.io: ?to=posters#synesthesia. "at" in content/site.json gives a text its name.
+  // Pictures above may still be loading, so the place is kept until the visitor moves the page.
+  function goTo(at) {
+    const el = at && $$('[data-at]', caseBody).find((x) => x.dataset.at === at);
+    if (!el) return;
+    const top = (n) => (n ? n.offsetTop + top(n.offsetParent) : 0);      // where it rests, also while it is still sliding in
+    const put = () => { const y = top(el) - top(caseScroll) - 96; if (Math.abs(y - caseScroll.scrollTop) > 2) caseScroll.scrollTo({ top: y, behavior: 'instant' }); };
+    const ro = new ResizeObserver(put), moves = ['wheel', 'touchstart', 'pointerdown', 'keydown'], stop = () => { ro.disconnect(); clearTimeout(timer); moves.forEach((t) => removeEventListener(t, stop, true)); }, timer = setTimeout(stop, 6000);
+    moves.forEach((t) => addEventListener(t, stop, { capture: true, passive: true }));
+    put(); ro.observe(caseBody);
   }
 
   function findSource() {
@@ -1421,7 +1433,7 @@
       if (!byId[id]) home();
       applyTheme();
       setTimeout(() => document.documentElement.classList.add('live'), 50);
-      if (byId[id]) { openCase(id, 0, null, true); setTimeout(home, 1500); }       // a direct link: the project first, the front page behind it a moment later
+      if (byId[id]) { openCase(id, 0, null, true); goTo(new URLSearchParams(location.search).get('to')); setTimeout(home, 1500); }       // a direct link: the project first, the front page behind it a moment later
     })
     .catch((err) => {
       $('.headline').textContent = 'Could not load content/site.json.';

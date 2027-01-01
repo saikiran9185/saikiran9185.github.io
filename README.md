@@ -64,6 +64,8 @@ media/<project>/      images, videos and GIFs for each project
 `image`, `video` (plays muted while on screen), `text` (live type that cycles through `fonts`).
 
 ### Block types (in the case study)
+A `text` with `"at": "posters"` can be opened by a link: `/?to=posters#synesthesia`.
+
 `text`, `quote`, `image`, `video`, `gallery`, `compare` (before/after slider), `switcher` (pick a variant),
 `stats` (numbers count up), `grid` (mosaic, `span` out of 6), `swatches` (full-width colour panels),
 `bars` (small bar chart), `versus` (before/after table), `tester` (type tester), `figma` (embed a Figma prototype by share link),
