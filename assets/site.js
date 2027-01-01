@@ -938,7 +938,7 @@
     });
 
     $$('.b-boxes', root).forEach((bx) => {
-      const near = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; near.disconnect(); import('./boxes.js?v=1238a').then((m) => bx.isConnected && m.start(bx, JSON.parse(bx.dataset.cfg), { reduced, scroller: caseScroll })).catch((err) => console.error(err)); }, { root: caseScroll, rootMargin: '1400px 0px' });
+      const near = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; near.disconnect(); import('./boxes.js?v=1239a').then((m) => bx.isConnected && m.start(bx, JSON.parse(bx.dataset.cfg), { reduced, scroller: caseScroll })).catch((err) => console.error(err)); }, { root: caseScroll, rootMargin: '1400px 0px' });
       near.observe(bx);
     });
     $$('.b-anat', root).forEach(async (fig) => {

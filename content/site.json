@@ -3076,7 +3076,7 @@
         {
           "type": "boxes",
           "label": "Every piece, in a grid that takes the shape of its pictures",
-          "hint": "Drag a picture sideways for another kind of work, up or down for another version. Click one to make it big.",
+          "hint": "Scroll or drag on a picture: sideways for another kind of work, up or down for another version. Click one to make it big. Next to the pictures, scrolling moves the page.",
           "phoneHint": "Swipe a picture sideways for another kind of work. Tap one to make it big, then swipe it any way.",
           "n": {
             "wide": 9,

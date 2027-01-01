@@ -931,9 +931,9 @@ body.editing [data-edit] { outline: 1.5px dashed var(--accent); outline-offset: 
 /* Boxes: a bento grid. boxes.js makes every box exactly as big as the picture in it, with the same gap everywhere. */
 .bx-g { position: relative; height: calc(var(--g) * var(--h)); }
 .bx { position: absolute; left: 0; top: 0; overflow: hidden; border-radius: 10px; contain: layout paint style; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; } .bx[hidden] { display: none; }
-.bx.mine { touch-action: none; } .bx.held { cursor: grabbing; } .bx:focus-visible { outline: 3px solid var(--c-accent); outline-offset: -3px; z-index: 50 !important; }
+.bx { transition: box-shadow .35s ease; } .bx.fly { box-shadow: 0 20px 70px rgba(0,0,0,.6); } .bx.turn { overflow: visible; contain: layout style; background: none !important; } .bx.turn img { border-radius: 10px; } .bx.mine { touch-action: none; } .bx.held { cursor: grabbing; } .bx:focus-visible { outline: 3px solid var(--c-accent); outline-offset: -3px; z-index: 50 !important; }
 .bx img { position: absolute; left: 0; top: 0; max-width: none; border-radius: 0; transform-origin: 0 0; pointer-events: none; }
-.b-boxes.mv .bx { will-change: transform, width, height; } .b-boxes.mv .bx img { will-change: transform; }
+.b-boxes.mv .bx img { will-change: transform; }
 .b-boxes > figcaption { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 24px; margin: 0; padding-top: 22px; } .b-boxes figcaption p { margin: 0; }
 .bx-n { min-width: 0; font-size: 19px; line-height: 24px; color: var(--c-muted); display: flex; flex-wrap: wrap; gap: 0 12px; } .bx-n b { color: var(--c-fg); font-weight: 550; }
 .bx-b { display: flex; align-items: center; margin-right: -10px; } .bx-b button { min-width: 44px; height: 44px; padding: 0; border: 0; background: none; font: inherit; color: var(--c-fg); cursor: pointer; display: grid; place-items: center; transition: color .2s ease; } .bx-b button:hover { color: var(--c-accent); } .bx-b button.go { color: var(--c-accent); } .bx-b button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: -4px; } .bx-b button[hidden] { display: none; }
@@ -962,7 +962,7 @@ body.editing [data-edit] { outline: 1.5px dashed var(--accent); outline-offset: 
   .b-anat ul { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; } .b-anat li { padding: 0; } .b-anat li b { font-size: 32px; margin-top: 14px; }
   .on-grid .b-team, .on-grid .b-team:has(li:nth-child(5)), .on-grid .b-team:has(li:nth-child(6)) { grid-template-columns: 1fr 1fr; gap: 36px 20px; overflow-x: clip; padding-inline: 14px; margin-inline: -14px; } .on-grid .b-team strong, .on-grid .b-team:has(li:nth-child(6)) strong { font-size: 32px; line-height: 27px; margin-top: 14px; }
   .on-grid .b-team li:first-child:nth-last-child(5) { grid-column: 1 / -1; width: calc(50% - 10px); }      /* the head alone, then the four two by two */
-  .bx-g { height: calc(var(--g) * var(--hp)); } .bx { border-radius: 7px; } .b-boxes > figcaption { grid-template-columns: 1fr; } .bx-b { margin-left: -11px; } .bx-b .bx-p { margin-left: auto; } .b-boxes .wide { display: none; } .b-boxes .small { display: inline; }
+  .bx-g { height: calc(var(--g) * var(--hp)); } .bx, .bx.turn img { border-radius: 7px; } .b-boxes > figcaption { grid-template-columns: 1fr; } .bx-b { margin-left: -11px; } .bx-b .bx-p { margin-left: auto; } .b-boxes .wide { display: none; } .b-boxes .small { display: inline; }
   .rw { display: block; height: auto; } .rw figure { margin-bottom: 22px; } .on-grid .rw figcaption { padding-top: 10px; }
   .on-grid .b-stats .has .l { font-size: 40px; line-height: 1; margin-top: 18px; } .who { white-space: normal; } .who-p { display: none; } .on-grid .b-stats .has .tx, .on-grid .b-stats .has:nth-child(2) .tx { max-width: none; margin-top: 14px; } .s-pic { margin-top: 18px; }
 }

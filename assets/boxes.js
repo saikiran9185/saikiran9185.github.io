@@ -1,18 +1,18 @@
 // `boxes`: a bento grid that takes the shape of its pictures. Every box is exactly as wide and high as the picture in it, so nothing is cut and nothing stays empty, and the gap is the same everywhere.
-// From one grid to the next it moves like sliding doors (see `join`).
+// From one grid to the next: the picture that changes turns over like a mirror, in the direction of the hand; a picture that gets another place turns with it; all others glide. A picture that is clicked is lifted and flies to the big place, above the others. A picture is always whole, and there is only one of it.
 // Any work can come into any box: sideways brings another kind of work, up and down another one of the same kind. A click makes a picture big and the others make room.
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const mod = (a, n) => ((a % n) + n) % n, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
-const KEEP = 22, KEEP_BIG = 11, KEY = { ArrowLeft: ['x', -1], ArrowRight: ['x', 1], ArrowUp: ['y', -1], ArrowDown: ['y', 1] }, BEAT = ['x', 'y', 'big', 'x', 'y', 'x', 'big', 'y'];
+const KEEP = 40, KEEP_BIG = 60, KEY = { ArrowLeft: ['x', -1], ArrowRight: ['x', 1], ArrowUp: ['y', -1], ArrowDown: ['y', 1] }, BEAT = ['x', 'y', 'big', 'x', 'y', 'x', 'big', 'y'];
 
 export function start(root, cfg, { reduced, scroller, still = false }) {
   const stage = root.querySelector('.bx-g'), say = root.querySelector('.bx-n'), pause = root.querySelector('.bx-p'), phone = matchMedia('(max-width: 760px)'), stop = new AbortController(), on = { signal: stop.signal };
   const works = cfg.works, at = works.map(() => 0), pic = (i) => works[i.f].items[i.i], ar = (i) => pic(i).w / pic(i).h, strip = (f) => works[f].items[0].w / works[f].items[0].h > 4;
-  let W = 0, H = 0, gap = 6, round = 10, grid = null, move = null, ghosts = new Map(), count = 0, big = null, mine = false, sel = null, over = null, shown = [], playing = !reduced, seen = false, warm = false, hot = -1e9, lastUser = -1e9, beat = 0, turn = 0, raf = 0, last = 0;
+  let W = 0, H = 0, gap = 6, round = 10, grid = null, move = null, big = null, mine = false, sel = null, over = null, shown = [], playing = !reduced, seen = false, warm = false, hot = -1e9, lastUser = -1e9, beat = 0, turn = 0, raf = 0, last = 0;
 
   const boxes = cfg.start.map((id) => {
     const el = document.createElement('div'), f = works.findIndex((w) => w.id === id), it = { f, i: 0 }; el.className = 'bx'; el.tabIndex = 0; el.setAttribute('role', 'button'); el.hidden = true; stage.append(el);
-    return { el, it, p: 0, pv: 0, t: 0, s: 0, ax: 'x', line: new Map([[0, it]]), pics: new Map(), rect: [0, 0, 0, 0], drag: null, then: null };
+    return { el, it, face: it, rect: [0, 0, 0, 0], size: [0, 0], lay: [1, 1], th: 0, ax: 'x', turn: false, pics: new Map(), drag: null };      // face: the picture one sees now · rect: its place · size: how big it is when it looks straight at you · th: how far it is turned, in degrees
   });
 
   // ---- pictures. A box keeps its colour while its picture is on the way, so there is never a dark hole.
@@ -29,32 +29,49 @@ export function start(root, cfg, { reduced, scroller, still = false }) {
   }
   const around = (b) => { for (const ax of ['x', 'y']) for (const k of [1, -1]) load(near(b, ax, k)); };
 
-  // ---- the grid, and the change that is on its way: `move` goes from the grid that is there (t = 0) to the next one (t = 1)
+  // ---- the grid, and the change that is on its way: `move` goes from how it looks now (t = 0) to the next grid (t = 1)
   const solve = (items, still, b, top = big) => bento({ ars: items.map(ar), W, H, gap, big: top ? shown.indexOf(top) : -1, from: grid, still, stay: b ? shown.indexOf(b) : -1, grow: still === KEEP_BIG && !!top });
   const key = () => `${W}|${H}|${shown.map((b) => ar(b.it).toFixed(3))}|${shown.indexOf(big)}`; let now = '';
-  function begin(g, b, hand) {
-    let from = grid.tree, h = grid.H; if (move) { const m = moment(move.u, W, move.h, W, move.g.H, move.t), name = (n) => (n.kids ? { d: n.d, r: n.r, kids: n.kids.map(name) } : { id: n.id, r: n.r }); from = tidy(name(m.tree)); h = m.tree.r[3]; }
-    const act = b ? shown.indexOf(b) : -1, j = join(from, g.tree, shown.length, (i) => g.at[i][2] * g.at[i][3] / (W * H) + (i === act ? 10 : 0)); if (!j) { move = null; clear(); grid = g; return; }
-    const used = new Set(), names = (n) => { if (n.kids) { n.kids.forEach((k) => names(k.n)); return; } if (typeof n.id === 'string') used.add(n.id); if (n.side !== 'old' || typeof n.id === 'string') return; const o = shown[n.id], el = document.createElement('div'), i = o.line.get(Math.round(o.p)) || o.it; el.className = 'bx'; el.ariaHidden = 'true'; el.style.backgroundColor = pic(i).c; stage.append(el); n.id = `g${count++}`; used.add(n.id); ghosts.set(n.id, { el, it: i, p: 0, t: 0, ax: 'x', line: new Map([[0, i]]), pics: new Map(), rect: [...o.rect], to: o.rect }); };
-    names(j.u); for (const [id, o] of ghosts) if (!used.has(id)) { o.el.remove(); ghosts.delete(id); } for (const [i, o] of shown.entries()) if (!j.stay.has(i) && o !== b) { o.p = o.t = o.pv = o.s = 0; o.line = new Map([[0, o.it]]); for (const m of o.pics.values()) { m.w = 0; m.set = false; } }      // it closes at its old place (a copy does that) and opens at the new one
-    move = { u: j.u, g, h, stay: j.stay, t: 0, v: 0, s: 0, goal: 1, hand: hand || null, last: grid }; if (!hand) grid = g; shown.forEach((o, i) => { o.to = g.at[i]; });
+  const same = (a, b) => a.f === b.f && a.i === b.i, snap = (b) => ({ rect: [...b.rect], size: fit(b), face: b.face, th: b.th, ax: b.ax, turn: b.turn });
+  const cos = (b) => Math.max(.0001, Math.abs(Math.cos(b.th * Math.PI / 180))), fit = (b) => { const c = cos(b), X = b.ax === 'x', [, , w, h] = b.rect, z = b.turn || b.th ? Math.min(1, b.size[0] > .01 && b.size[1] > .01 ? 1 : 0, w / (Math.max(.01, b.size[0]) * (X ? c : 1)), h / (Math.max(.01, b.size[1]) * (X ? 1 : c))) : 1; return [b.size[0] * z, b.size[1] * z]; };      // how big a turned picture can be in its place
+  // Who can glide: the biggest group of boxes that stay left / right / above / below each other all the way. The others have to turn.
+  function calm(from, to, act, fly = 0) {
+    const n = to.length, all = (1 << n) - 1 & ~fly, ok = new Int32Array(n), sep = (a, b, x) => a[x] + a[x + 2] + gap <= b[x] + .6, area = to.map((r, i) => r[2] * r[3] / (W * H) + .05 + (i === act ? 9 : 0));
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i === j || [0, 1].some((x) => (sep(from[i], from[j], x) && sep(to[i], to[j], x)) || (sep(from[j], from[i], x) && sep(to[j], to[i], x)))) ok[i] |= 1 << j;
+    let best = 0, top = -1; for (let s = all; s; s = s - 1 & all) { let a = 0, good = true; for (let i = 0; i < n && good; i++) if (s >> i & 1) { if ((ok[i] & s) !== s) good = false; a += area[i]; } if (good && a > top) { top = a; best = s; } } return best;
   }
-  const clear = () => { for (const g of ghosts.values()) g.el.remove(); ghosts.clear(); };
-  function relay(b, still = KEEP) { const k = key(); if (k === now) return; now = k; const g = solve(shown.map((o) => o.it), still, b); if (!grid) { grid = g; move = null; clear(); shown.forEach((o, i) => { o.to = g.at[i]; }); } else begin(g, b); }      // the same shapes: the grid stays and only the picture moves
-  function plan(b, k) { const d = b.drag; return d.plan[k] ||= { k, it: d.next[k], g: solve(shown.map((o) => (o === b ? d.next[k] : o.it)), KEEP, b) }; }
+  function begin(g, b, ax, k, { items = shown.map((o) => o.it), from = shown.map(snap), hand = null, lift = false } = {}) {
+    const act = b ? shown.indexOf(b) : -1, fly = (move && !move.hand ? move.fly : 0) & ~(lift || act < 0 ? 0 : 1 << act) | (lift ? 1 << act : 0);      // one that is still in the air stays there
+    move = { g, items, from, ax, k, hand, fly, glide: calm(from.map((f) => f.rect), g.at, act, fly), top: lift ? act : move?.top ?? -1, t: 0, v: 0, s: 0, goal: 1 }; if (!hand) grid = g;
+  }
+  function relay(b, still, ax, k, lift = false) { const was = now; now = key(); const g = now === was && grid ? grid : solve(shown.map((o) => o.it), still, b); if (grid) begin(g, b, ax, k, { lift }); else { grid = g; move = null; rest(); } }
+  function plan(b, k) { const d = b.drag; return d.plan[k] ||= { it: d.next[k], g: ar(d.next[k]).toFixed(3) === ar(b.it).toFixed(3) ? grid : solve(shown.map((o) => (o === b ? d.next[k] : o.it)), KEEP, b) }; }
+  const rest = () => shown.forEach((b, i) => { const r = grid.at[i]; b.rect = r; b.size = [r[2], r[3]]; b.lay = b.size; b.face = b.it; b.th = 0; b.turn = false; b.up = 0; });
+  function place(m) {
+    const t = m.t, first = t < .5, held = [], air = (i) => m.fly >> i & 1, go = (i) => !air(i) && !(m.glide >> i & 1);
+    shown.forEach((b, i) => {
+      const f = m.from[i], r = m.g.at[i], full = [r[2], r[3]]; b.turn = go(i) || !same(f.face, m.items[i]); b.up = air(i) ? (i === m.top ? 2 : 1) : 0;
+      if (b.turn) { b.face = first ? f.face : m.items[i]; b.size = first ? f.size : full; b.ax = first && f.th ? f.ax : m.ax; b.th = first ? mix(f.th, 90 * (Math.sign(f.th) || m.k), (t * 2) ** 1.7) : mix(0, -90 * m.k, (2 - t * 2) ** 1.7); } else { b.face = m.items[i]; b.size = [mix(f.size[0], full[0], t), mix(f.size[1], full[1], t)]; b.ax = f.ax; b.th = mix(f.th, 0, t); }
+      b.lay = b.turn ? [...b.size] : [Math.max(f.size[0], full[0]), Math.max(f.size[1], full[1])];      // it is laid out once, as big as it gets on the way, and only ever made smaller: so it stays sharp
+      if (!go(i)) { b.rect = f.rect.map((v, n) => mix(v, r[n], t)); if (!air(i)) held.push(b.rect); }
+    });
+    // One that changes its place turns on the spot, and is as big as the gliding ones around it let it be.
+    shown.forEach((b, i) => {
+      if (!go(i)) return; const [x, y, w, h] = first ? m.from[i].rect : m.g.at[i], cx = x + w / 2, cy = y + h / 2, c = cos(b), hw = Math.max(.01, b.size[0] / 2 * (b.ax === 'x' ? c : 1)), hh = Math.max(.01, b.size[1] / 2 * (b.ax === 'x' ? 1 : c));
+      let z = 1; for (const o of held) z = Math.min(z, Math.max((o[0] - gap - cx) / hw, (cx - o[0] - o[2] - gap) / hw, (o[1] - gap - cy) / hh, (cy - o[1] - o[3] - gap) / hh)); z = Math.max(0, z); b.size = [b.size[0] * z, b.size[1] * z]; b.rect = [cx - hw * z, cy - hh * z, hw * z * 2, hh * z * 2];
+    });
+  }
 
-  function draw(b, rest) {
-    const dpr = devicePixelRatio || 1, r = rest ? (v) => Math.round(v * dpr) / dpr : (v) => v, [x0, y0, w0, h0] = b.rect, x = r(x0), y = r(y0), w = r(x0 + w0) - x, h = r(y0 + h0) - y, s = b.el.style, used = new Set();
-    const thin = Math.min(w, h); s.visibility = thin < .7 ? 'hidden' : ''; s.borderRadius = thin < round * 2 && !rest ? `${thin / 2}px` : ''; s.transform = `translate3d(${x}px,${y}px,0)`; s.width = `${w}px`; s.height = `${h}px`;
-    for (const n of new Set([Math.floor(b.p), Math.ceil(b.p)])) {
-      const i = b.line.get(n); if (!i) continue; const m = image(b, i), a = ar(i), off = n - b.p; used.add(m);
-      if (rest) { m.w = w; m.h = h; } else if (!m.w) { const t = b.to; m.w = Math.max(t[2], t[3] * a); m.h = m.w / a; }      // sharp at rest; only scaled while it moves
-      if (rest || !m.set) { m.im.style.width = `${m.w}px`; m.im.style.height = `${m.h}px`; m.set = true; }
-      const c = Math.max(w / m.w, h / m.h), sx = Math.max(w / m.w, c * .985), sy = Math.max(h / m.h, c * .985);      // it fills its box at every moment, and ends whole
-      m.im.style.transform = `translate3d(${(w - m.w * sx) / 2 + (b.ax === 'x' ? off * (w + gap) : 0)}px,${(h - m.h * sy) / 2 + (b.ax === 'y' ? off * (h + gap) : 0)}px,0) scale(${sx},${sy})`;
-      if (m.im.parentNode !== b.el) b.el.append(m.im);
+  function draw(b, still) {
+    const dpr = devicePixelRatio || 1, q = still ? (v) => Math.round(v * dpr) / dpr : (v) => v, [x0, y0, w0, h0] = b.rect, x = q(x0), y = q(y0), w = q(x0 + w0) - x, h = q(y0 + h0) - y, s = b.el.style, flat = !b.turn && Math.abs(b.th) < .01, m = image(b, b.face);
+    b.el.classList.toggle('turn', !flat); b.el.classList.toggle('fly', !!b.up && !still); s.zIndex = b.up || ''; s.transform = `translate3d(${x}px,${y}px,0)`; s.width = `${w}px`; s.height = `${h}px`;
+    const [lw, lh] = still ? [w, h] : b.lay; if (still ? m.w !== w || m.h !== h : m.w < lw - .5 || m.w > lw * 4 + 1 || Math.abs(m.w / m.h / (lw / lh) - 1) > .03) { m.w = Math.max(1, lw); m.h = Math.max(1, lh); m.im.style.width = `${m.w}px`; m.im.style.height = `${m.h}px`; }
+    if (flat) { m.im.style.transform = `translate3d(0,0,0) scale(${w / m.w},${h / m.h})`; m.im.style.opacity = ''; s.visibility = ''; } else {
+      const n = Math.abs(Math.sin(b.th * Math.PI / 180)), X = b.ax === 'x', [fw, fh] = fit(b), side = (X ? fw : fh) / 2;
+      s.visibility = Math.min(fw, fh) < 3 || cos(b) < .01 ? 'hidden' : ''; m.im.style.opacity = (1 - .45 * n).toFixed(3);
+      m.im.style.transform = `translate3d(${w / 2}px,${h / 2}px,0) perspective(${Math.max(fw, fh) * 2.4 + 1}px) translateZ(${-side * n}px) rotate${X ? 'Y' : 'X'}(${X ? -b.th : b.th}deg) scale(${fw / m.w},${fh / m.h}) translate(${-m.w / 2}px,${-m.h / 2}px)`;      // its near edge never comes out of its place
     }
-    for (const [k, m] of b.pics) if (!used.has(m)) { m.im.remove(); if (rest) b.pics.delete(k); else m.w = 0, m.set = false; }
+    if (m.im.parentNode !== b.el) b.el.append(m.im); for (const [k, o] of b.pics) if (o !== m) { o.im.remove(); o.w = 0; if (still) b.pics.delete(k); }
   }
   const words = (b) => { const i = pic(b.it); return `<b>${esc(i.name)}</b><span>${esc(i.kind)}</span>`; };
   function name() { const b = over || sel || shown[0], t = words(b); if (say.dataset.t !== t) { say.dataset.t = t; say.innerHTML = t; } }
@@ -66,39 +83,30 @@ export function start(root, cfg, { reduced, scroller, still = false }) {
   const wake = () => { if (!raf && grid && !still) { last = 0; raf = next(frame); } };
   function frame(t) { raf = 0; if (!root.isConnected) return stop.abort(); const dt = last ? Math.min(.034, (t - last) / 1000) : 1 / 60; last = t; if (tick(dt, reduced || document.hidden)) raf = next(frame); }
   function tick(dt, jump) {
-    let busy = false; const P = 5.2, S = move?.hand ? 24 : 4.8, soft = 1 - Math.exp(-dt * 11);      // calm enough to see which way it goes, and it starts softly
-    for (const b of shown) {
-      if (b.drag?.ax) { busy = true; b.s = b.p; continue; } if (b.p === b.t) { b.s = b.t; continue; } b.s += (b.t - b.s) * soft;
-      if (jump) { b.p = b.t; b.pv = 0; } else for (let n = 0; n < 2; n++) { b.pv += ((b.s - b.p) * P * P - 2 * P * b.pv) * dt / 2; b.p += b.pv * dt / 2; }
-      if (Math.abs(b.t - b.p) < .0012 && Math.abs(b.pv) < .03) { b.p = b.t; b.pv = 0; } if (b.p !== b.t) { busy = true; continue; }
-      b.p = b.t = b.s = 0; b.line = new Map([[0, b.it]]); if (b.then) { const [ax, k] = b.then; b.then = null; queueMicrotask(() => go([[b, ax, k]])); }
+    const b = shown.find((o) => o.drag?.ax), d = b?.drag, soft = 1 - Math.exp(-dt * 11), S = 5;      // calm enough to see which way it goes, and it starts softly
+    if (d && Math.abs(d.q) > .003 && (move?.hand !== b || move.k !== Math.sign(d.q))) { const k = Math.sign(d.q), p = plan(b, k); begin(p.g, b, d.ax, k, { items: shown.map((o) => (o === b ? p.it : o.it)), from: d.base, hand: b }); }
+    const m = move; if (m) {
+      if (m.hand) { m.t = m.s = Math.min(1, Math.abs(d.q)); m.v = 0; } else {
+        m.s += (m.goal - m.s) * soft; if (jump) { m.t = m.goal; m.v = 0; } else for (let n = 0; n < 2; n++) { m.v += ((m.s - m.t) * S * S - 2 * S * m.v) * dt / 2; m.t = clamp(m.t + m.v * dt / 2, 0, 1); }
+        if (Math.abs(m.goal - m.t) < .0007 && Math.abs(m.v) < .02) { m.t = m.goal; m.v = 0; }
+      }
+      place(m); if (!m.hand && m.t === m.goal) { move = null; if (m.goal === 1) rest(); else if (m.from.some((f, i) => f.th || f.rect.some((v, n) => Math.abs(v - grid.at[i][n]) > .5))) begin(grid, null, m.ax, m.k); else rest(); }      // let go on the way: back to where it was
     }
-    // the change follows one spring; under the hand it follows the finger
-    const b = shown.find((o) => o.drag?.ax), q = b ? b.p - b.t : 0, k = Math.sign(q);
-    if (b && !move && Math.abs(q) > .01) { const pl = plan(b, k); if (pl.g.at.some((r, i) => r.some((v, n) => Math.abs(v - grid.at[i][n]) > .5))) begin(pl.g, b, { b, k }); }
-    if (move) {
-      const m = move; if (m.hand) m.goal = b === m.hand.b && k === m.hand.k ? Math.min(1, Math.abs(q)) : 0;
-      m.s = m.hand ? m.goal : m.s + (m.goal - m.s) * soft; if (jump) { m.t = m.goal; m.v = 0; } else for (let n = 0; n < 2; n++) { m.v += ((m.s - m.t) * S * S - 2 * S * m.v) * dt / 2; m.t = clamp(m.t + m.v * dt / 2, 0, 1); }
-      if (Math.abs(m.goal - m.t) < .0007 && Math.abs(m.v) < .02) { m.t = m.goal; m.v = 0; }
-      if (!m.hand && m.t === 1 || m.t === 0 && m.goal === 0) { move = null; clear(); shown.forEach((o, i) => { o.to = grid.at[i]; }); } else { busy = true; for (const [id, side, r] of moment(m.u, W, m.h, W, m.g.H, m.t).at) { const o = typeof id === 'string' ? ghosts.get(id) : shown[id]; if (o) o.rect = r; } }
-    }
-    if (!move) shown.forEach((o, i) => { o.rect = grid.at[i]; });
-    root.classList.toggle('mv', busy); for (const o of shown) draw(o, !busy); for (const o of ghosts.values()) draw(o, false); return busy;
+    const busy = !!move || !!d; root.classList.toggle('mv', busy); for (const o of shown) draw(o, !busy); return busy;
   }
 
   // ---- a change: new pictures in one or more boxes, and the grid that fits them
   function go(list, user, late) {
     if (user) { lastUser = performance.now(); say.setAttribute('aria-live', 'polite'); } else say.removeAttribute('aria-live');
-    list = list.filter(([b, ax, k]) => { if (b.drag?.ax) return false; if (b.p !== b.t && b.ax !== ax) { b.then = [ax, k]; return false; } return true; }); if (!list.length) return;
+    list = list.filter(([b]) => !b.drag?.ax); if (!list.length || shown.some((o) => o.drag?.ax)) return;
     const wait = late ? [] : list.map(([b, ax, k]) => load(near(b, ax, k))).filter((l) => !l.ok);
     if (wait.length) { Promise.race([Promise.all(wait.map((l) => l.done)), new Promise((r) => setTimeout(r, 1200))]).then(() => root.isConnected && go(list, user, true)); return; }
-    let any = false; for (const [b, ax, k] of list) { const i = near(b, ax, k); if (i.f === b.it.f && i.i === b.it.i) continue; any = true; b.ax = ax; b.t += k; b.line.set(b.t, i); b.it = i; at[i.f] = i.i; sel = b; tell(b); light(ax, k); }
-    if (any) { relay(list.at(-1)[0]); name(); wake(); }
+    for (const [b, ax, k] of list) { const i = near(b, ax, k); if (same(i, b.it)) continue; b.it = i; at[i.f] = i.i; sel = b; tell(b); light(ax, k); relay(b, KEEP, ax, k); } name(); wake();
   }
   function grow(b, user) {
     if (user) { lastUser = performance.now(); mine = true; }
     const was = big; sel = b; if (phone.matches && strip(b.it.f)) big = null; else big = user && big === b ? null : b; if (!user) mine = false;
-    for (const o of [was, b]) if (o) tell(o); relay(b, KEEP_BIG); name(); wake();
+    for (const o of [was, b]) if (o) tell(o); relay(b, KEEP_BIG, 'x', 1, true); name(); wake();
   }
 
   // ---- the hand
@@ -109,29 +117,33 @@ export function start(root, cfg, { reduced, scroller, still = false }) {
       const d = b.drag; if (!d || d.id !== e.pointerId) return;
       if (!d.ax) {
         const dx = e.clientX - d.x, dy = e.clientY - d.y; if (Math.hypot(dx, dy) < 7) return; const ax = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
-        if (b.p !== b.t) { b.line = new Map([[0, b.it]]); b.p = b.t = b.s = 0; b.pv = 0; } b.then = null; b.ax = d.ax = ax; dragged = true; d.at = ax === 'x' ? e.clientX : e.clientY; d.t = e.timeStamp; d.next = { [-1]: near(b, ax, -1), 1: near(b, ax, 1) };
-        b.line.set(b.t - 1, d.next[-1]); b.line.set(b.t + 1, d.next[1]); d.full = Math.max(160, ax === 'x' ? b.rect[2] : b.rect[3]); sel = b; el.setPointerCapture(e.pointerId); el.classList.add('held'); lastUser = performance.now();
+        d.ax = ax; dragged = true; d.q = 0; d.at = ax === 'x' ? e.clientX : e.clientY; d.t = e.timeStamp; d.next = { [-1]: near(b, ax, -1), 1: near(b, ax, 1) }; d.base = shown.map(snap); move = null;      // from how it looks right now
+        d.full = Math.max(160, ax === 'x' ? b.rect[2] : b.rect[3]); sel = b; el.setPointerCapture(e.pointerId); el.classList.add('held'); lastUser = performance.now();
       }
-      const p = d.ax === 'x' ? e.clientX : e.clientY, by = (d.at - p) / d.full, dt = Math.max(1, e.timeStamp - d.t); d.sp = mix(d.sp, by / dt * 1000, .4); d.at = p; d.t = e.timeStamp; b.p = clamp(b.p + by, b.t - 1, b.t + 1); wake();
+      const p = d.ax === 'x' ? e.clientX : e.clientY, by = (d.at - p) / d.full, dt = Math.max(1, e.timeStamp - d.t); d.sp = mix(d.sp, by / dt * 1000, .4); d.at = p; d.t = e.timeStamp; d.q = clamp(d.q + by, -1, 1); wake();
     }, on);
     const up = (e) => {
       const d = b.drag; if (!d || d.id !== e.pointerId) return; b.drag = null; el.classList.remove('held'); if (!d.ax) return; lastUser = performance.now();
-      const q = b.p - b.t, sp = e.timeStamp - d.t > 90 ? 0 : d.sp, far = q + clamp(sp * .16, -.6, .6), k = Math.abs(far) > .22 && Math.sign(far) === Math.sign(q || far) && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 18 ? Math.sign(far) : 0; b.pv = clamp(sp, -6, 6);
-      if (k) { b.s = b.t + k; const m = move?.hand ? move : null; b.drag = d; const pl = plan(b, k); b.drag = null; b.t += k; b.it = pl.it; at[b.it.f] = b.it.i; light(b.ax, k); now = key(); if (m && m.hand.k === k) { m.hand = null; m.goal = 1; grid = m.g; } else if (pl.g.at.some((r, i) => r.some((v, n) => Math.abs(v - grid.at[i][n]) > .5))) begin(pl.g, b); tell(b); say.setAttribute('aria-live', 'polite'); } else if (move?.hand) { move.hand = null; move.goal = 0; } name(); wake();
+      const q = d.q, sp = e.timeStamp - d.t > 90 ? 0 : d.sp, far = q + clamp(sp * .16, -.6, .6), k = Math.abs(far) > .22 && Math.sign(far) === Math.sign(q || far) && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 18 ? Math.sign(far) : 0;
+      b.drag = d; if (k && !(move?.hand === b && move.k === k)) { const p = plan(b, k); begin(p.g, b, d.ax, k, { items: shown.map((o) => (o === b ? p.it : o.it)), from: d.base, hand: b }); } const p = k && plan(b, k); b.drag = null;
+      if (move) { move.hand = null; move.v = k ? clamp(Math.abs(sp), 0, 3) : 0; move.goal = k ? 1 : 0; } else begin(grid, null, d.ax, 1);
+      if (k) { b.it = p.it; at[b.it.f] = b.it.i; grid = p.g; now = key(); light(d.ax, k); tell(b); say.setAttribute('aria-live', 'polite'); } name(); wake();
     };
     for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(t, up, on);
     el.addEventListener('click', () => { if (dragged) { dragged = false; return; } grow(b, true); }, on);
     // the arrow keys turn to another project on the rest of the page, so they stop here
     el.addEventListener('keydown', (e) => { if (e.metaKey || e.altKey || e.ctrlKey) return; const k = KEY[e.key]; if (k) { e.preventDefault(); e.stopPropagation(); go([[b, ...k]], true); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); grow(b, true); } }, on);
     el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { over = b; name(); } }, on); el.addEventListener('pointerleave', () => { if (over === b) { over = null; name(); } }, on);
-    // Two fingers sideways always move the picture. Up and down belong to the page, except on a picture that somebody made big.
-    const wh = { last: 0, sum: 0, done: 0, as: '' };
-    el.addEventListener('wheel', (e) => {
-      if (e.ctrlKey) return; const t = performance.now(), side = Math.abs(e.deltaX) > Math.abs(e.deltaY); if (t - wh.last > 170) Object.assign(wh, { sum: 0, done: 0, as: side ? 'x' : mine && b === big ? 'y' : '' });
-      wh.last = t; if (!wh.as) return; e.preventDefault(); wh.sum += (wh.as === 'x' ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 16 : 1);
-      if (Math.abs(wh.sum) > (wh.done ? 260 : 24) && t - wh.done > 380) { go([[b, wh.as, Math.sign(wh.sum)]], true); wh.done = t; wh.sum = 0; }
-    }, { passive: false, signal: stop.signal });
   });
+  // Two fingers (or a wheel) on the pictures move the picture under the pointer, in all four directions. Next to the pictures they scroll the page. A scroll belongs to where it began, so the page does not stop halfway when the pictures come under the pointer.
+  const wh = { last: -1e9, mine: false, b: null, x: 0, y: 0, done: -1e9, low: 0, top: 0 };
+  scroller.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return; const t = performance.now(), on = stage.contains(e.target), u = e.deltaMode === 1 ? 16 : 1, dx = e.deltaX * u, dy = e.deltaY * u, d = Math.max(Math.abs(dx), Math.abs(dy));
+    if (t - wh.last > 170) Object.assign(wh, { mine: on, x: 0, y: 0, done: -1e9, low: 1e9, top: 0 }); wh.last = t; if (!wh.mine) return; e.preventDefault(); if (!on) return;
+    const wait = t - wh.done; wh.low = Math.min(wh.low, d); wh.top = Math.max(wh.top, d); if (wait < 450 || (wait < 1e8 && !(d > wh.low * 1.6 + 6) && !(wait > 950 && d > wh.top * .7))) { wh.x = wh.y = 0; return; }      // one push is one picture: what a trackpad rolls on by itself does not count
+    wh.x += dx; wh.y += dy; const ax = Math.abs(wh.x) > Math.abs(wh.y) ? 'x' : 'y', n = wh[ax]; if (Math.abs(n) < 24) return;
+    const r = stage.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, far = (b) => Math.hypot(Math.max(b.rect[0] - px, 0, px - b.rect[0] - b.rect[2]), Math.max(b.rect[1] - py, 0, py - b.rect[1] - b.rect[3])), b = shown.reduce((a, c) => (far(c) < far(a) ? c : a)); go([[b, ax, Math.sign(n)]], true); Object.assign(wh, { done: t, x: 0, y: 0, low: d, top: d });
+  }, { passive: false, signal: stop.signal });
   root.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && (e.movementX || e.movementY)) { const first = performance.now() - hot > 4000; hot = performance.now(); if (first && over) around(over); } }, on);
   root.querySelectorAll('[data-d]').forEach((a) => a.addEventListener('click', () => { const b = sel || big || shown[0]; go([[b, ...KEY[a.dataset.d]]], true); }, on));
 
@@ -141,25 +153,25 @@ export function start(root, cfg, { reduced, scroller, still = false }) {
     const a = BEAT[beat++ % BEAT.length], k = way(), was = key(); if (a === 'y') return go([[beat % 8 === 5 && big ? big : pick(), 'y', k]]);
     const list = []; for (let n = 0; n < 9 && list.length < 5; n++) { const b = pick(); if (!list.includes(b) && !(a === 'big' && (b === big || strip(b.it.f)))) list.push(b); } if (!list.length) return; let best = null, i = 0;
     const look = () => {
-      if (!root.isConnected || key() !== was || move) return; const b = list[i++], it = a === 'x' ? near(b, 'x', k) : b.it, g = solve(shown.map((o) => (o === b ? it : o.it)), a === 'x' ? KEEP : KEEP_BIG, b, a === 'x' ? big : b), j = join(grid.tree, g.tree, shown.length, (n) => g.at[n][2] * g.at[n][3] / (W * H) + (shown[n] === b ? 10 : 0));
-      const moved = j ? g.at.reduce((z, r, n) => z + (j.stay.has(n) ? 0 : r[2] * r[3] / (W * H) + .04), 0) + i * .015 : 9; if (!best || moved < best.moved) best = { moved, b };
+      if (!root.isConnected || key() !== was || move) return; const b = list[i++], it = a === 'x' ? near(b, 'x', k) : b.it, g = solve(shown.map((o) => (o === b ? it : o.it)), a === 'x' ? KEEP : KEEP_BIG, b, a === 'x' ? big : b), me = shown.indexOf(b), fly = a === 'big' ? 1 << me : 0, glide = calm(grid.at, g.at, me, fly) | fly;
+      const moved = g.at.reduce((z, r, n) => z + (glide >> n & 1 ? 0 : r[2] * r[3] / (W * H) + .04), 0) + i * .015; if (!best || moved < best.moved) best = { moved, b };
       if (i < list.length) { if (still) look(); else setTimeout(look, 60); } else if (still || (playing && performance.now() - lastUser > 7000 && !shown.some((o) => o.drag))) { if (a === 'x') go([[best.b, 'x', k]]); else grow(best.b); }
     };
     look();
   }
   const io = new IntersectionObserver((es) => { seen = es.at(-1).isIntersecting; if (seen && !warm) { warm = true; setTimeout(() => shown.forEach((b) => load(near(b, 'x', 1))), 900); } }, { root: scroller, rootMargin: '-18% 0px' }); io.observe(stage);
-  const clock = still ? 0 : setInterval(() => { if (!root.isConnected) return stop.abort(); const t = performance.now(); if (!playing || !seen || document.hidden || raf || t - lastUser < 7000 || t - hot < 3500 || root.querySelector(':focus-visible')) return; play(); }, 4200);
+  const clock = still ? 0 : setInterval(() => { if (!root.isConnected) return stop.abort(); const t = performance.now(); if (!playing || !seen || document.hidden || raf || t - lastUser < 7000 || t - hot < 6000 || root.querySelector(':focus-visible')) return; play(); }, 4200);
   stop.signal.addEventListener('abort', () => { clearInterval(clock); io.disconnect(); ro.disconnect(); });
   const label = () => { pause.textContent = playing ? 'Pause' : 'Play'; }; if (reduced) pause.hidden = true; else { label(); pause.hidden = false; pause.addEventListener('click', () => { playing = !playing; lastUser = hot = -1e9; label(); }, on); }
 
   function measure() {
     const c = getComputedStyle(stage), w = parseFloat(c.width), h = parseFloat(c.height); if (!w || !h || (w === W && h === H)) return; const small = phone.matches, n = Math.min(boxes.length, small ? cfg.n.phone : w < 1000 ? cfg.n.wide - 1 : cfg.n.wide);
     if (shown.length !== n) { shown = boxes.slice(0, n); boxes.forEach((b, i) => { b.el.hidden = i >= n; }); const was = new Set(); for (const b of shown) { if (was.has(b.it.f)) b.it = near(b, 'x', 1); was.add(b.it.f); } if (big && !shown.includes(big)) big = null; if (!big) big = shown[0]; if (small && strip(big.it.f)) big = null; if (!sel || !shown.includes(sel)) sel = shown[0]; grid = null; }
-    W = w; H = h; gap = small ? 4 : clamp(Math.round(w / 250), 5, 9); root.style.setProperty('--gap', `${gap}px`); round = small ? 7 : 10; grid = move = null; clear(); now = ''; relay();
-    for (const b of shown) { b.p = b.t = b.pv = b.s = 0; b.line = new Map([[0, b.it]]); b.drag = b.then = null; load(b.it); tell(b); } tick(.016, true); tick(.016, true); name();
+    W = w; H = h; gap = small ? 4 : clamp(Math.round(w / 250), 5, 9); root.style.setProperty('--gap', `${gap}px`); round = small ? 7 : 10; grid = move = null; now = ''; for (const b of shown) b.drag = null; relay();
+    for (const b of shown) { load(b.it); tell(b); } tick(.016, true); name();
   }
   measure(); const ro = new ResizeObserver(() => measure()); ro.observe(stage); root.classList.add('ready');
-  return { boxes, works, go, grow, play, tick, load, near, get shown() { return shown; }, get grid() { return grid; }, get big() { return big; }, get move() { return move; }, ghosts, pic, ar };
+  return { boxes, works, go, grow, play, tick, load, near, get shown() { return shown; }, get grid() { return grid; }, get big() { return big; }, get move() { return move; }, pic, ar };
 }
 
 // The sizes of a bento grid in which every box has exactly the shape of its picture: no empty space, nothing cut, one gap everywhere.
@@ -185,6 +197,7 @@ function places(e, W, gap) {      // from the whole down: the place and size of 
   }
   return Hs[n];
 }
+const GROW = 1.6, MOST = 2.4, FIRM = 160;      // a click: how much bigger at least, how big is big enough (in usual boxes), how firmly
 const LIM = .01;      // to end on the line of the page, all pictures together may be up to 1% taller or flatter
 function exact(e, ars, W, H, gap) { let s = 1; for (let k = 0; k < 4; k++) { heights(e, ars, gap, s); const h = places(e, W, gap); if (!(h > 0)) break; s = Math.min(1 + LIM, Math.max(1 - LIM, s * H / h)); } heights(e, ars, gap, s); places(e, W, gap); return s; }
 
@@ -192,7 +205,7 @@ function exact(e, ars, W, H, gap) { let s = 1; for (let k = 0; k < 4; k++) { hei
 function order(e, n) { const o = new Int32Array(2 * n), st = []; for (const v of e) { if (v >= 0) { st.push(1 << v); continue; } const r = st.pop(), l = st.pop(); for (let i = 0; i < n; i++) if (l >> i & 1) o[(v === ROW ? 0 : n) + i] |= r; st.push(l | r); } return o; }
 // ars: width / height of every picture · big: the one that should be large (or -1) · from: {e, at} the grid there is now · still: how much the boxes want to keep their place · stay: the one under the hand
 export function bento({ ars, W, H, gap, big = -1, from = null, still = 1, stay = -1, grow = false, tries = 3600 }) {
-  const n = ars.length, len = 2 * n - 1, mean = (W * H) / (n + (big >= 0 ? 2.4 : 0)); const must = grow && from && big >= 0 ? Math.min(1.8 * from.at[big][2] * from.at[big][3], 3 * mean) / (W * H) : 0; let seed = 7; for (const a of ars) seed = (seed * 31 + Math.round(a * 1000) + big + 2) >>> 0;
+  const n = ars.length, len = 2 * n - 1, mean = (W * H) / (n + (big >= 0 ? 2.4 : 0)); const must = grow && from && big >= 0 ? Math.min(GROW * from.at[big][2] * from.at[big][3], MOST * mean) / (W * H) : 0; let seed = 7; for (const a of ars) seed = (seed * 31 + Math.round(a * 1000) + big + 2) >>> 0;
   const rnd = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }, any = (k) => Math.floor(rnd() * k);
   const bits = new Int32Array(len), apart = new Int32Array(n), size = new Float64Array(n), was = from?.e?.length === len ? order(from.e, n) : null, thin = W < 700 ? 24 : W * .034, least = W < 700 ? W * .2 : W * .085;
   let lid = 1e9; function cost(e) {
@@ -204,7 +217,7 @@ export function bento({ ars, W, H, gap, big = -1, from = null, still = 1, stay =
     }
     if (must) {      // a picture that was clicked has to grow clearly and become the biggest: this comes before keeping places
       let other = 0; for (let v = 0; v < n; v++) if (v !== big && size[v] > other) other = size[v];
-      const a = Math.log(must / size[big]), b = Math.log(1.12 * other / size[big]); if (a > 0) c += 3 + 45 * a; if (b > 0) c += 3 + 30 * b;
+      const a = Math.log(must / size[big]), b = Math.log(1.12 * other / size[big]); if (a > 0) c += FIRM * (.1 + a); if (b > 0) c += FIRM * (.1 + b);
     }
     if (was && c < lid) {      // boxes that no longer stand side by side, or on top of each other, in the old order: as few as possible have to change their place
       let sp = 0; for (let i = 0; i < n; i++) apart[i] = 0;
@@ -212,7 +225,8 @@ export function bento({ ars, W, H, gap, big = -1, from = null, still = 1, stay =
         if (e[i] >= 0) { bits[sp++] = 1 << e[i]; continue; } const r = bits[--sp], l = bits[--sp], k = e[i] === ROW ? 0 : n; bits[sp++] = l | r;
         for (let m = l; m; m &= m - 1) { const v = 31 - Math.clz32(m & -m), d = r & ~was[k + v]; apart[v] |= d; for (let z = d; z; z &= z - 1) apart[31 - Math.clz32(z & -z)] |= 1 << v; }
       }
-      for (let left = (1 << n) - 1; ;) { let top = -1, score = 0; for (let v = 0; v < n; v++) if (left >> v & 1) { let z = apart[v] & left, k = 0; while (z) { k++; z &= z - 1; } if (k && (k = k * (v === stay ? .01 : 1) / (size[v] + .06)) > score) { score = k; top = v; } } if (top < 0) break; left &= ~(1 << top); c += still * (size[top] + .05); }
+      for (let left = (1 << n) - 1 & ~(grow && big >= 0 ? 1 << big : 0); ;) {      // (the one that was clicked flies, so its way costs nothing)
+        let top = -1, score = 0; for (let v = 0; v < n; v++) if (left >> v & 1) { let z = apart[v] & left, k = 0; while (z) { k++; z &= z - 1; } if (k && (k = k * (v === stay ? .01 : 1) / (size[v] + .06)) > score) { score = k; top = v; } } if (top < 0) break; left &= ~(1 << top); c += still * (size[top] + .05); }
     }
     return c;
   }
@@ -242,61 +256,5 @@ export function bento({ ars, W, H, gap, big = -1, from = null, still = 1, stay =
     const e = []; for (let i = 0; i < n; i++) { e.push((i + k) % n); if (i) e.push(any(2) ? ROW : COL); } const r = search(Int8Array.from(e), tries, 1.2); if (!top || r[1] < top[1]) top = r;
   }
   const e = top[0], s = exact(e, ars, W, H, gap), at = []; for (let i = 0; i < len; i++) if (e[i] >= 0) at[e[i]] = [X[i], Y[i], Ws[i], Hs[i]];
-  let root = null; { const st = []; for (let i = 0; i < len; i++) { const r = [X[i], Y[i], Ws[i], Hs[i]]; if (e[i] >= 0) st.push({ id: e[i], r }); else { const y = st.pop(), x = st.pop(); st.push({ d: e[i], kids: [x, y], r }); } } root = tidy(st[0]); }
-  return { e, at, tree: root, H: Hs[len - 1], s, cost: top[1] };
-}
-
-// ---- From one grid to the next, like sliding doors. Boxes that keep their place push and stretch; a box that changes its place closes here and opens there.
-// So every moment in between is a complete grid too: nothing overlaps, and no hole opens.
-// A tree is {d, kids, r} or {id, r}; r = [x, y, width, height].
-const long = (d) => (d === ROW ? 2 : 3);
-function tidy(n) {      // no row directly in a row, no part with one child, nothing that is closed
-  if (n.kids === undefined) return n; const kids = [];
-  for (const k0 of n.kids) { const k = tidy(k0); if (!k || k.r[2] < .5 || k.r[3] < .5) continue; if (k.kids && k.d === n.d) kids.push(...k.kids); else kids.push(k); }
-  return kids.length > 1 ? { d: n.d, kids, r: n.r } : kids[0] || null;
-}
-function outline(n, keep) {      // the tree with only the boxes of `keep`, as words: two grids with the same words can be pushed into each other
-  const go = (m) => { if (!m.kids) return keep(m.id) ? { s: String(m.id) } : null; const k = []; for (const c of m.kids) { const o = go(c); if (!o) continue; if (o.d === m.d) k.push(...o.k); else k.push(o); } return k.length > 1 ? { d: m.d, k, s: `${m.d === ROW ? 'r' : 'c'}(${k.map((o) => o.s)})` } : k[0] || null; };
-  return go(n)?.s || '';
-}
-export function join(a, b, n, weight, gap) {
-  const inA = new Set(), ids = (m) => { if (m.kids) m.kids.forEach(ids); else inA.add(m.id); }; ids(a); const both = []; for (let i = 0; i < n; i++) if (inA.has(i)) both.push(i);
-  const sets = []; for (let m = 1; m < 1 << both.length; m++) { let w = 0; for (let j = 0; j < both.length; j++) if (m >> j & 1) w += weight(both[j]); sets.push([w, m]); } sets.sort((x, y) => y[0] - x[0]);
-  for (const [, m] of sets) {      // as many boxes as possible keep their place
-    const stay = new Set(both.filter((_, j) => m >> j & 1)), keep = (id) => stay.has(id); if (outline(a, keep) !== outline(b, keep)) continue;
-    const u = merge(a, b, keep, gap); if (u) return { u, stay };
-  }
-  return null;
-}
-function merge(a, b, keep) {
-  const count = (n) => { if (n.n !== undefined && n.k0 === keep) return n.n; n.k0 = keep; return (n.n = n.kids ? n.kids.reduce((s, k) => s + count(k), 0) : keep(n.id) ? 1 : 0); };
-  const space = (kids, i, d) => (i ? kids[i].r[d === ROW ? 0 : 1] - kids[i - 1].r[d === ROW ? 0 : 1] - kids[i - 1].r[long(d)] : 0);
-  const solo = (n, side) => (n.kids ? { d: n.d, e: n.r[long(n.d)], kids: n.kids.map((k, i) => { const s = k.r[long(n.d)], g = space(n.kids, i, n.d); return { n: solo(k, side), s0: s, s1: s, g0: g, g1: g }; }) } : { id: n.id, side });
-  const one = (n, other, old) => ({ d: n.d, kids: n.kids.map((k, i) => { const s = k.r[long(n.d)], g = space(n.kids, i, n.d), live = count(k) > 0, c = live ? (old ? go(k, other) : go(other, k)) : solo(k, old ? 'old' : 'new'); return old ? { n: c, s0: s, s1: live ? 1 : 0, g0: g, g1: 0 } : { n: c, s0: live ? 1 : 0, s1: s, g0: 0, g1: g }; }) });
-  const part = (d, kids) => (kids.length === 1 ? kids[0] : { d, kids, r: d === ROW ? [kids[0].r[0], kids[0].r[1], kids.at(-1).r[0] + kids.at(-1).r[2] - kids[0].r[0], kids[0].r[3]] : [kids[0].r[0], kids[0].r[1], kids[0].r[2], kids.at(-1).r[1] + kids.at(-1).r[3] - kids[0].r[1]] });
-  let fail = false; const u = go(a, b); return fail ? null : u;
-  function go(a, b) {
-    if (fail) return null; if (!a.kids && !b.kids) return { id: a.id, side: 'both' };
-    if (a.kids && a.kids.filter((k) => count(k)).length === 1) return one(a, b, true);
-    if (b.kids && b.kids.filter((k) => count(k)).length === 1) return one(b, a, false);
-    if (!a.kids || !b.kids || a.d !== b.d) { fail = true; return null; }
-    const cuts = (n) => { let c = 0; return n.kids.map((k) => (c += count(k))); }, ca = cuts(a), cb = cuts(b), all = ca.at(-1), shared = [...new Set(ca)].filter((c) => c && cb.includes(c)), kids = []; let ia = 0, ib = 0, done = 0, pa = -1, pb = -1;      // pa, pb: the last box that stands there in the old and in the new grid
-    const add = (n, i0, i1, s0, s1) => { kids.push({ n, s0, s1, g0: i0 === null ? 0 : space(a.kids, i0, a.d), g1: i1 === null ? 0 : space(b.kids, i1, b.d) }); };
-    const dead = () => { while (ia < a.kids.length && !count(a.kids[ia])) { add(solo(a.kids[ia], 'old'), ia, null, a.kids[ia].r[long(a.d)], 0); ia++; } }, born = () => { while (ib < b.kids.length && !count(b.kids[ib])) { add(solo(b.kids[ib], 'new'), null, ib, 0, b.kids[ib].r[long(b.d)]); ib++; } };
-    for (const c of shared) {
-      dead(); born(); const a0 = ia, b0 = ib; while (ca[ia] < c) ia++; while (cb[ib] < c) ib++; ia++; ib++; const A = a.kids.slice(a0, ia), B = b.kids.slice(b0, ib); if (A.length > 1 && B.length > 1) { fail = true; return null; }
-      const x = part(a.d, A), y = part(b.d, B); add(go(x, y), a0, b0, x.r[long(a.d)], y.r[long(b.d)]); if (fail) return null; done = c;
-    }
-    dead(); born(); if (done !== all) { fail = true; return null; } return { d: a.d, kids };
-  }
-}
-// every box at the moment t of the change; `shape` also gives the tree itself, to start the next change from there
-export function moment(u, W0, H0, W1, H1, t) {
-  const at = [], go = (n, x, y, w, h) => {
-    if (!n.kids) { at.push([n.id, n.side, [x, y, w, h]]); return { id: n.id, side: n.side, r: [x, y, w, h] }; }
-    const E = n.d === ROW ? w : h, tight = n.e ? Math.min(1, E / n.e) : 1, S0 = n.kids.reduce((s, k) => s + k.s0, 0), S1 = n.kids.reduce((s, k) => s + k.s1, 0); let G = 0; for (const k of n.kids) G += (k.g0 + (k.g1 - k.g0) * t) * tight; const room = Math.max(0, E - G), kids = []; let p = 0;
-    for (const k of n.kids) { p += (k.g0 + (k.g1 - k.g0) * t) * tight; const s = room * (k.s0 / S0 * (1 - t) + k.s1 / S1 * t); kids.push(n.d === ROW ? go(k.n, x + p, y, s, h) : go(k.n, x, y + p, w, s)); p += s; }
-    return { d: n.d, kids, r: [x, y, w, h] };
-  };
-  const tree = go(u, 0, 0, W0 + (W1 - W0) * t, H0 + (H1 - H0) * t); return { at, tree };
+  return { e, at, H: Hs[len - 1], s, cost: top[1] };
 }
