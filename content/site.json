@@ -2895,6 +2895,13 @@
           "type": "team",
           "people": [
             {
+              "name": "Saikiran Chepuri",
+              "role": "Visual Head",
+              "src": "media/synesthesia/team/saikiran-chepuri.webp",
+              "flower": "media/synesthesia/team/growth.svg",
+              "color": "#5BAD00"
+            },
+            {
               "name": "Vansh Saha",
               "src": "media/synesthesia/team/vansh-saha.webp",
               "flower": "media/synesthesia/team/warmth.svg",

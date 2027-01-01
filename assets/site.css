@@ -917,6 +917,7 @@ body.editing [data-edit] { outline: 1.5px dashed var(--accent); outline-offset: 
 /* The team: everybody stands on one line, in front of a flower. The flower turns a quarter when it arrives and when the pointer is on the person. */
 .b-team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
 .on-grid .b-team { grid-template-columns: repeat(4, calc(var(--g) * 4.5)); justify-content: space-between; gap: 0; }
+.on-grid .b-team:has(li:nth-child(5)) { grid-template-columns: repeat(5, calc(var(--g) * 3.6)); }      /* five people: a little smaller, still one line */
 .tm { position: relative; aspect-ratio: 9 / 10; } .tm img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
 .tm .tm-p { left: -11.111%; width: 122.222%; max-width: none; }      /* arms may reach half a square past the flower */
 .tm-f { aspect-ratio: 1; transition: rotate 1.4s var(--ease); } .b-team.rv:not(.in) .tm-f { rotate: -90deg; } .b-team li:is(:hover, .hi) .tm-f { rotate: 90deg; }
@@ -946,7 +947,8 @@ body.editing [data-edit] { outline: 1.5px dashed var(--accent); outline-offset: 
   .b-play.steps { --ph: min(calc(var(--page, 100vw) * 1.86), 100svh - 84px); height: calc(var(--ph) + 90px + var(--steps) * min(30svh, 200px)); } .b-play.steps .pl-pin { top: 60px; }
   .wm { height: auto; } .wm svg { height: auto; } .wm-row { height: auto; min-height: 56px; margin-top: 18px; } .wm-say b { font-size: 34px; } .wm-say span { display: block; margin: 2px 0 0; } .wm.lit { --r: calc(var(--g) * 3.4); }
   .b-anat ul { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; } .b-anat li { padding: 0; } .b-anat li b { font-size: 32px; margin-top: 14px; }
-  .on-grid .b-team { grid-template-columns: 1fr 1fr; gap: 36px 20px; overflow-x: clip; padding-inline: 14px; margin-inline: -14px; } .on-grid .b-team strong { font-size: 32px; line-height: 27px; margin-top: 14px; }
+  .on-grid .b-team, .on-grid .b-team:has(li:nth-child(5)) { grid-template-columns: 1fr 1fr; gap: 36px 20px; overflow-x: clip; padding-inline: 14px; margin-inline: -14px; } .on-grid .b-team strong { font-size: 32px; line-height: 27px; margin-top: 14px; }
+  .on-grid .b-team li:first-child:nth-last-child(5) { grid-column: 1 / -1; width: calc(50% - 10px); }      /* the head alone, then the four two by two */
   .rw { display: block; height: auto; } .rw figure { margin-bottom: 22px; } .on-grid .rw figcaption { padding-top: 10px; }
   .on-grid .b-stats .has .l { font-size: 40px; line-height: 1; margin-top: 18px; } .who { white-space: normal; } .who-p { display: none; } .on-grid .b-stats .has .tx, .on-grid .b-stats .has:nth-child(2) .tx { max-width: none; margin-top: 14px; } .s-pic { margin-top: 18px; }
 }
