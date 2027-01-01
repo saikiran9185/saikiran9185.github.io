@@ -135,7 +135,7 @@ export function start(root, cfg, { reduced, scroller, still = false }) {
   scroller.addEventListener('wheel', (e) => {
     if (e.ctrlKey) return; const t = performance.now(), on = stage.contains(e.target), u = e.deltaMode === 1 ? 16 : 1, dx = e.deltaX * u, dy = e.deltaY * u, d = Math.max(Math.abs(dx), Math.abs(dy));
     if (t - wh.last > 170) Object.assign(wh, { mine: on, x: 0, y: 0, done: -1e9, low: 1e9, top: 0 }); wh.last = t; if (!wh.mine) return; e.preventDefault(); if (!on) return;
-    const wait = t - wh.done; wh.low = Math.min(wh.low, d); wh.top = Math.max(wh.top, d); if (wait < 300 || (wait < 1e8 && !(d > wh.low * 1.6 + 6) && !(wait > 620 && d > wh.top * .7))) { wh.x = wh.y = 0; return; }      // one push is one picture: what a trackpad rolls on by itself does not count
+    const wait = t - wh.done; wh.low = wait < 300 ? d : Math.min(wh.low, d); wh.top = Math.max(wh.top, d); if (wait < 300 || (wait < 1e8 && !(d > wh.low * 1.6 + 6) && !(wait > 620 && d > wh.top * .7))) { wh.x = wh.y = 0; return; }      // one push is one picture: what a trackpad rolls on by itself does not count
     wh.x += dx; wh.y += dy; const ax = Math.abs(wh.x) > Math.abs(wh.y) ? 'x' : 'y', n = wh[ax]; if (Math.abs(n) < 24) return;
     const r = stage.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, far = (b) => Math.hypot(Math.max(b.rect[0] - px, 0, px - b.rect[0] - b.rect[2]), Math.max(b.rect[1] - py, 0, py - b.rect[1] - b.rect[3])), b = shown.reduce((a, c) => (far(c) < far(a) ? c : a)); go([[b, ax, Math.sign(n)]], true); Object.assign(wh, { done: t, x: 0, y: 0, low: d, top: d });
   }, { passive: false, signal: stop.signal });

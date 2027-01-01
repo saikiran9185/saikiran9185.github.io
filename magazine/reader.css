@@ -26,7 +26,7 @@ canvas:focus-visible { outline: 2px solid #1A5FFF; outline-offset: -4px; }
 .foot button:hover:not(:disabled) { border-color: var(--fg); }
 .foot button:disabled { opacity: .35; cursor: default; }
 .foot .word { width: auto; height: 44px; border: 0; border-radius: 0; padding: 0 4px; display: inline-flex; align-items: center; text-decoration: underline; white-space: nowrap; }
-.foot #zoom { min-width: 76px; }
+.foot #zoom { min-width: 76px; } .foot #pdf { flex: none; } .foot #pdf[hidden] { display: none; }
 #where { min-width: 86px; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
 input[type="range"] { width: min(28vw, 320px); accent-color: var(--fg); height: 30px; min-width: 0; }
 :focus-visible { outline: 2px solid #1A5FFF; outline-offset: 3px; }
@@ -36,14 +36,18 @@ input[type="range"] { width: min(28vw, 320px); accent-color: var(--fg); height: 
 .plain canvas, .plain .hint, .plain .foot { display: none; }
 .flat img { display: block; width: min(100%, 760px); height: auto; margin: 0 auto 12px; }
 .flat p { text-align: center; padding: 24px; }
+@media (max-width: 860px) { input[type="range"] { display: none; } }
+@media (max-width: 760px) { .foot #share { display: none; } }
 @media (max-width: 700px) {
-  input[type="range"] { display: none; }
+  #pdf span { display: none; }
   .foot { gap: 10px; justify-content: space-between; }
   #where { min-width: 70px; }
   /* The link to the next magazine takes the place of Zoom on the last page. */
   #more { display: none !important; } .end #more { display: block !important; line-height: 44px; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .end #zoom { display: none; }
   .bar h1 { font-size: 15px; }
 }
+@media (max-width: 370px) { .foot { gap: 6px; } .foot #zoom { min-width: 0; } #where { min-width: 62px; } }
+@media (max-width: 343px) { .foot #zoom { display: none; } }
 /* The window with the embed code. */
 dialog { border: 0; border-radius: 6px; padding: 28px; width: min(560px, calc(100vw - 32px)); background: #fff; color: var(--fg); }
 dialog::backdrop { background: rgba(22, 23, 26, .55); }

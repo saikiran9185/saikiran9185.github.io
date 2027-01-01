@@ -46,6 +46,11 @@ async function boot() {
   }
   share(issue, project);
 
+  // The whole magazine as one file: media/magazines/<project>/<project>.pdf. `pdf` in `issues` is its size in MB.
+  const file = issue.pdf && { href: src(1).replace(/\/01\.[a-z]+/, `/${issue.id}.pdf`), name: `${project.title} - Saikiran Chepuri.pdf`, size: issue.pdf < 1 ? 'less than 1 MB' : `${Math.round(issue.pdf)} MB` };
+  const pdf = $('#pdf'); pdf.hidden = !file;
+  if (file) { pdf.href = file.href; pdf.download = file.name; pdf.title = `The whole magazine, ${file.size}`; pdf.setAttribute('aria-label', `Download the magazine as a PDF, ${file.size}`); }
+
   // The fold-out: `at` is its left page, `flap` the width of a flap in mm, `back` the colour of the outside of the flaps.
   const fold = issue.fold && { at: issue.fold.at, w: H * issue.fold.flap / issue.size[1], back: issue.fold.back || '#ffffff', src: (side) => src(1).replace('/01.', side < 0 ? '/fold-left.' : '/fold-right.') };
 
@@ -54,8 +59,9 @@ async function boot() {
     document.body.classList.add('plain');
     $('#flat').hidden = false;
     const flat = (url, alt, w) => `<img src="${url}" alt="${alt}" loading="lazy" width="1200" height="${Math.round(1200 * H / w)}">`;
-    $('#flat').innerHTML = Array.from({ length: count }, (_, i) => (fold?.at === i + 1 ? flat(fold.src(-1), 'Fold-out, left flap', fold.w) : '')
+    $('#flat').innerHTML = (file ? '<p><a id="flat-pdf">Download the PDF</a></p>' : '') + Array.from({ length: count }, (_, i) => (fold?.at === i + 1 ? flat(fold.src(-1), 'Fold-out, left flap', fold.w) : '')
       + flat(src(i + 1), `Page ${i + 1}`, W) + (fold?.at === i ? flat(fold.src(1), 'Fold-out, right flap', fold.w) : '')).join('');
+    if (file) Object.assign($('#flat-pdf'), { href: file.href, download: file.name });
   }
 }
 
@@ -513,15 +519,18 @@ function read({ count, src, fold }) {
   };
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 
-  let roll = 0, rollAt = 0;
+  const wh = { last: -1e9, done: -1e9, low: 1e9, top: 0, sum: 0 };      // one push turns one page; what a trackpad rolls on by itself does not count
   canvas.addEventListener('wheel', (e) => {
     if (embed && zoomed === 1 && !e.ctrlKey && !e.metaKey && Math.abs(e.deltaY) >= Math.abs(e.deltaX)) return;   // the website around it keeps scrolling
     e.preventDefault();
     if (e.ctrlKey || e.metaKey) return zoomTo(zoomed * Math.exp(-e.deltaY * .01), spot(e));
     if (zoomed > 1) { const u = 2 * cam.d * tanV / canvas.clientHeight; panX += e.deltaX * u; panY -= e.deltaY * u; limit(); return wake(); }
-    const now = e.timeStamp; if (now - rollAt < 420) return;
-    roll += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if (Math.abs(roll) > 50) { step(Math.sign(roll)); quiet(); roll = 0; rollAt = now; }
+    const now = e.timeStamp, by = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 16 : 1), d = Math.abs(by), wait = now - wh.done;
+    if (now - wh.last > 170) Object.assign(wh, { done: -1e9, low: 1e9, top: 0, sum: 0 });
+    wh.last = now; wh.low = wait < 300 ? d : Math.min(wh.low, d); wh.top = Math.max(wh.top, d);
+    if (now - wh.done < 300 || (wh.done > 0 && !(d > wh.low * 1.6 + 6) && !(wait > 620 && d > wh.top * .7))) { wh.sum = 0; return; }
+    wh.sum += by;
+    if (Math.abs(wh.sum) > 30) { step(Math.sign(wh.sum)); quiet(); Object.assign(wh, { done: now, low: d, top: d, sum: 0 }); }
   }, { passive: false });
 
   $('#prev').onclick = () => step(-1);

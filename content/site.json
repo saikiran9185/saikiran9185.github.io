@@ -196,7 +196,8 @@
       "photo": "media/lota-spray/bottle.webp",
       "fit": "object",
       "bg": "#DEDEDF",
-      "v": 1798373784
+      "v": 1798373784,
+      "pdf": 4.5
     },
     {
       "id": "ruby",
@@ -204,7 +205,8 @@
       "ext": "webp",
       "photo": "media/ruby/box-cover.webp",
       "bg": "#2A1410",
-      "v": 12272
+      "v": 1798816795,
+      "pdf": 2.4
     },
     {
       "id": "real-juice",
@@ -212,7 +214,8 @@
       "ext": "webp",
       "photo": "media/real-juice/trio-cover.webp",
       "bg": "#FFB3BF",
-      "v": 12272
+      "v": 1798816795,
+      "pdf": 0.7
     },
     {
       "id": "salt-pepper",
@@ -221,7 +224,8 @@
       "photo": "media/salt-pepper/sealed-cover.webp",
       "pos": "38% 50%",
       "bg": "#BFC0BD",
-      "v": 1798346252
+      "v": 1798346252,
+      "pdf": 9.8
     },
     {
       "id": "synesthesia",
@@ -230,7 +234,8 @@
       "photo": "media/synesthesia/stick-it-on.webp",
       "pos": "50% 62%",
       "bg": "#00C6B4",
-      "v": 12272
+      "v": 1798816795,
+      "pdf": 4.9
     },
     {
       "id": "pramaan",
@@ -239,14 +244,16 @@
       "photo": "media/pramaan/cover-phones-cover.webp",
       "fit": "bottom",
       "bg": "#433270",
-      "v": 12272
+      "v": 1798816795,
+      "pdf": 0.9
     },
     {
       "id": "telugu-type",
       "pages": 8,
       "ext": "webp",
       "bg": "#C8006E",
-      "v": 12272
+      "v": 1798816795,
+      "pdf": 0.5
     },
     {
       "id": "dielineforge",
@@ -254,7 +261,8 @@
       "ext": "webp",
       "photo": "media/dielineforge/app-cover.webp",
       "bg": "#E4E4E0",
-      "v": 12272
+      "v": 1798816795,
+      "pdf": 0.3
     },
     {
       "id": "zova",
@@ -278,7 +286,8 @@
         "flap": 254.5,
         "back": "#15191D"
       },
-      "v": 1798387915
+      "v": 1798387915,
+      "pdf": 9.6
     },
     {
       "id": "calligraphy-day",

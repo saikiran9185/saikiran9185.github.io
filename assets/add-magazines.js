@@ -1,5 +1,6 @@
 // Run by "Add my magazines.command". Uses only what macOS already has.
 // PDF pages -> media/magazines/<project>/01.jpg, 02.jpg ... and the page count in content/site.json.
+// The PDF itself goes along as <project>.pdf: it is what people get from "Download PDF" in the magazine.
 ObjC.import('Quartz'); ObjC.import('AppKit');
 const fm = $.NSFileManager.defaultManager;
 const read = (p) => ObjC.unwrap($.NSString.stringWithContentsOfFileEncodingError(p, $.NSUTF8StringEncoding, null));
@@ -48,11 +49,14 @@ function run(argv) {
     fm.removeItemAtPathError(tmp, null); fm.createDirectoryAtPathWithIntermediateDirectoriesAttributesError(tmp, true, $(), null);
     let shape = 0;
     jobs.forEach(([p, part], i) => { shape = draw(p, part, `${tmp}/${String(i + 1).padStart(2, '0')}.jpg`); });
+    fm.copyItemAtPathToPathError(inbox + '/' + f, `${tmp}/${id}.pdf`, null);
+    const mb = Number(ObjC.unwrap(fm.attributesOfItemAtPathError(`${tmp}/${id}.pdf`, null).objectForKey($.NSFileSize))) / 1e6;
     fm.removeItemAtPathError(out, null); fm.moveItemAtPathToPathError(tmp, out, null);
     let x = data.issues.find((y) => y.id === id);
     if (!x) { x = { id }; data.issues.push(x); const t = data.projects.find((p) => p.id === id).tiles.find((y) => y.type === 'image'); if (t) x.photo = t.src; }
-    x.pages = jobs.length; x.ext = 'jpg'; x.v = Math.floor(Date.now() / 1000); changed = true;
-    say(`ADDED ${id}: ${jobs.length} pages`);
+    x.pages = jobs.length; x.ext = 'jpg'; x.v = Math.floor(Date.now() / 1000); x.pdf = Math.max(.1, Math.round(mb * 10) / 10); changed = true;
+    say(`ADDED ${id}: ${jobs.length} pages, and the PDF to download (${x.pdf} MB)`);
+    if (mb > 25) say(`  Note: this PDF is big, so it downloads slowly. Export it smaller, under 25 MB is good.`);
     if (jobs.length % 2) say(`  Note: ${jobs.length} is an odd number, so the back cover will be blank. For print, use 8, 12, 16, 20 or 24 pages.`);
     if (Math.abs(shape - 297 / 225) > .03) say(`  Note: these pages are not 225 x 297 mm in shape, so the website stretches them to fit.`);
   }

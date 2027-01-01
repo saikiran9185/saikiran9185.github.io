@@ -169,9 +169,14 @@ The button opens `magazine/?p=<project>`, where the project's magazine is a 3D o
 
 **Embed:** the Embed button in a magazine gives the code for other websites. `&embed=1` is the clean view without the links above; `#10` opens it at page 10.
 
+**Download PDF:** every magazine has a PDF, `media/magazines/<project>/<project>.pdf`. `pdf` in `issues` is its size in MB; without it the button is not shown.
+On these PDFs two pages lie side by side, like the open magazine, so no picture is cut at the fold. `magazine/make/make-magazines.py` makes them
+(`pip install pymupdf pillow fonttools`, then `python magazine/make/make-magazines.py ruby`). It also draws the pages of the five simple magazines
+(RUBY, Réal, Synesthesia, Pramaan, DielineForge), so the PDF and the 3D magazine always match. One push on a trackpad turns one page.
+
 **Put your own magazine in:** design it at 225 x 297 mm with 8, 12, 16, 20 or 24 pages, export a PDF, name it after the
 project (`ruby.pdf`), drop it in `My magazines/` and double-click `Add my magazines.command`. It makes
-`media/magazines/<project>/01.jpg, 02.jpg ...` and updates the page count. `My magazines/` is not published.
+`media/magazines/<project>/01.jpg, 02.jpg ...`, updates the page count, and your PDF becomes the one people download. `My magazines/` is not published.
 
 In `content/site.json`:
 
